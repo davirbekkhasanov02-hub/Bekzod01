@@ -1,0 +1,4315 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Australian parrots and their adaptation to habitat change - IELTS reading practice test</title>
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <!-- Bootstrap & Font Awesome from CDN -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+
+body {
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    padding-top: 0;
+    background-color: #f5f5f5;
+}
+.navbar-default {
+    background-color: #ffffff;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 0;
+}
+.navbar-brand {
+    font-weight: 600;
+    color: #2c3e50 !important;
+}
+.navbar-nav > li > a {
+    font-weight: 500;
+}
+.navbar-nav > .active > a {
+    background-color: #f5a623 !important;
+    color: #fff !important;
+}
+.navbar-form .btn {
+    margin-left: 5px;
+}
+.test-container {
+    display: flex;
+    flex-direction: row;
+    height: calc(100vh - 50px);
+    padding: 0;
+    margin: 0;
+    padding-bottom: 0;
+}
+.panel-container {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    border: none;
+    background-color: #fff;
+    box-shadow: none;
+}
+.panel-left {
+    flex: 1;
+    min-width: 300px;
+    border-right: 1px solid #eee;
+    overflow-y: auto;
+    padding: 15px 20px 80px 20px;
+    background-color: #f5f5dc;
+    color: #000000;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+.panel-right {
+    flex: 1;
+    min-width: 300px;
+    overflow-y: auto;
+    padding: 15px 20px 80px 20px;
+    background-color: #fffef7;
+    color: #000000;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+.readingPassage h2 {
+    margin-top: 5px;
+    margin-bottom: 1px;
+}
+.passage-header {
+    margin-bottom: 20px;
+    border-bottom: 2px solid #333;
+    padding-bottom: 10px;
+}
+.passage-header h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 10px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #000000;
+}
+.passage-instruction {
+    font-size: 16px;
+    margin: 0;
+    font-style: italic;
+    color: #000000;
+}
+.passage-title {
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+    margin: 0 0 10px 0;
+    line-height: 1.4;
+    color: #000000;
+    text-transform: uppercase;
+}
+.passage-caption {
+    font-size: 18px;
+    font-style: italic;
+    text-align: center;
+    margin: 0 0 20px 0;
+    line-height: 1.4;
+    color: #444444;
+}
+.readingPassage p {
+    text-align: justify;
+    font-size: 18px;
+    line-height: 1.8;
+    color: #000000;
+    margin-bottom: 12px;
+}
+.readingPassage strong {
+    color: #000000;
+    font-weight: 700;
+}
+.panel-container.magnify .readingPassage p {
+    font-size: 22px;
+    line-height: 1.7;
+}
+.panel-container.magnify .readingPassage h2 {
+    font-size: 28px;
+}
+.panel-container.magnify .panel-right p,
+.panel-container.magnify .panel-right label,
+.panel-container.magnify .panel-right {
+    font-size: 20px !important;
+}
+.panel-container.magnify .panel-right h2 {
+    font-size: 26px !important;
+}
+.exam-content h2 {
+    margin-top: 0;
+    color: #000000;
+    font-weight: 700;
+    font-size: 22px;
+}
+.exam-section {
+    margin-bottom: 5px;
+    font-size: 17px;
+}
+.exam-section p {
+    line-height: 1.7;
+    color: #000000;
+    margin-bottom: 8px;
+    font-size: 17px;
+}
+.exam-section strong {
+    color: #000000;
+    font-weight: 700;
+}
+.workspace {
+    text-align: right;
+    margin-bottom: 5px;
+}
+.workspace-text {
+    width: 100%;
+    min-height: 120px;
+    padding: 8px;
+    font-size: 13px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    resize: vertical;
+}
+.controller-section {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: #FAEBD7;
+    border-top: 3px solid #27ae60;
+    border-bottom: 3px solid #27ae60;
+    box-shadow: 0 -2px 5px rgba(216, 43, 43, 0.12);
+    z-index: 1000;
+}
+/* Friendly 5-minute popup styles */
+.mini-popup-container {
+    position: fixed;
+    right: 12px;
+    bottom: 90px; /* sits above bottom navbar */
+    z-index: 2001;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none; /* don't block interactions */
+}
+.mini-popup {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 200px;
+    max-width: 320px;
+    background: linear-gradient(135deg,#eafaf1,#dff7ea);
+    border: 1px solid #27ae60;
+    color: #114022;
+    padding: 10px 12px;
+    border-radius: 8px;
+    box-shadow: 0 8px 18px rgba(39,174,96,0.12);
+    font-weight: 600;
+    font-size: 14px;
+    animation: popupIn 220ms ease;
+}
+.mini-popup .icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #27ae60;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+.mini-popup .message {
+    line-height: 1.1;
+}
+@keyframes popupFadeOut {
+    from { opacity: 1; transform: translateY(0); }
+    to   { opacity: 0; transform: translateY(-8px); }
+}
+@keyframes popupIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+/* Download button style (matches other circular controls) */
+.btn-download {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(145deg,#6bbf7a,#2fa65a);
+    color: #fff;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 16px;
+    flex-shrink: 0;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    border: 1px solid rgba(255,255,255,0.15);
+}
+.btn-download:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(46,204,113,0.12); }
+
+/* Download success overlay (transparent, centered) */
+.download-success-overlay {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3000;
+    pointer-events: none; /* keep non-blocking */
+    background: #ffffff; /* opaque for visibility */
+    border-radius: 14px;
+    padding: 28px 36px; /* larger box */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.18);
+}
+.download-success-icon {
+    width: 110px; /* bigger icon */
+    height: 110px;
+    border-radius: 50%;
+    background: #28a745; /* solid green */
+    border: 4px solid rgba(255,255,255,0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 48px; /* larger check */
+    animation: popIn 260ms ease;
+}
+@keyframes popIn { from { transform: scale(0.8); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+.controller-inner {
+    width: 100%;
+    margin: 0;
+    padding: 5px 3px 3px 3px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.controller-lower {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    flex: 1;
+}
+
+.controller-lower .question-buttons {
+    order: 2;
+}
+
+.controller-lower .legend {
+    order: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.controller-lower .submit-right {
+    order: 3;
+    margin-left: auto;
+}
+
+.controller-row-2 {
+    display: none;
+}
+
+.controller-upper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.controller-upper .controller-button {
+    order: 1;
+}
+
+.controller-upper .btn-logo {
+    order: 2;
+}
+
+.controller-upper .btn-zoom {
+    order: 3;
+}
+
+.controller-upper .clock {
+    order: 4;
+}
+
+.controller-upper .legend {
+    display: none;
+}
+.controller-button {
+    display: flex;
+    flex-shrink: 0;
+}
+.controller-button .btn {
+    margin: 0;
+}
+.legend {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    flex-shrink: 0;
+}
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.legend .aq,
+.legend .uaq {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+.legend .aq {
+    background-color: #3498db;
+    border: 1px solid #2980b9;
+}
+.legend .uaq {
+    background-color: #fff9e6;
+    border: 1px solid #f1c40f;
+}
+.legend-text {
+    font-size: 11px;
+    white-space: nowrap;
+}
+.clock {
+    font-weight: 900;
+    font-size: 24px;
+    min-width: 80px;
+    text-align: right;
+    flex-shrink: 0;
+    transition: color 0.3s ease;
+}
+.clock.timer-warning {
+    color: #e74c3c;
+}
+.clock.timer-overtime {
+    color: #c0392b;
+    animation: pulseTimer 1.5s ease-in-out infinite;
+}
+@keyframes pulseTimer {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.15);
+        opacity: 0.85;
+    }
+}
+.btn-zoom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: #3498db;
+    color: #fff;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 18px;
+    flex-shrink: 0;
+    transition: background-color 0.3s;
+    position: relative;
+}
+
+.btn-theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(145deg, #5b7c99, #4a6380);
+    color: #ffd700;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 16px;
+    flex-shrink: 0;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.2), 0 2px 8px rgba(0,0,0,0.15);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-theme-toggle i {
+    filter: drop-shadow(0 0 3px rgba(255, 215, 0, 0.5));
+    transition: all 0.4s ease;
+}
+
+.btn-theme-toggle:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.2), 0 4px 16px rgba(0,0,0,0.25);
+    background: linear-gradient(145deg, #6b8ca9, #5a7390);
+}
+
+.btn-theme-toggle:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* Dark mode - Sun icon */
+body.dark-mode .btn-theme-toggle {
+    background: linear-gradient(145deg, #ffb347, #ff9a1f);
+    color: #fff;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1), 0 2px 12px rgba(255, 165, 0, 0.4);
+}
+
+body.dark-mode .btn-theme-toggle i {
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.6));
+}
+
+body.dark-mode .btn-theme-toggle:hover {
+    background: linear-gradient(145deg, #ffc357, #ffaa2f);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1), 0 4px 16px rgba(255, 165, 0, 0.5);
+}
+
+body.dark-mode .btn-theme-toggle i::before {
+    content: "\f185"; /* fa-sun-o */
+}
+
+.btn-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: transparent;
+    border-radius: 50%;
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: all 0.4s ease;
+    overflow: hidden;
+    border: 2px solid transparent;
+    box-shadow: 0 0 10px rgba(52, 152, 219, 0.3);
+    animation: logoGlow 3s ease-in-out infinite;
+}
+
+@keyframes logoGlow {
+    0%, 100% {
+        box-shadow: 0 0 10px rgba(52, 152, 219, 0.3), 0 0 20px rgba(52, 152, 219, 0.2);
+        border-color: rgba(52, 152, 219, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(52, 152, 219, 0.6), 0 0 30px rgba(52, 152, 219, 0.4), 0 0 40px rgba(52, 152, 219, 0.2);
+        border-color: rgba(52, 152, 219, 0.6);
+    }
+}
+
+.btn-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.4s ease;
+}
+
+.btn-logo:hover {
+    transform: scale(1.15) rotate(5deg);
+    text-decoration: none;
+    box-shadow: 0 0 25px rgba(52, 152, 219, 0.8), 0 0 40px rgba(52, 152, 219, 0.6), 0 0 60px rgba(52, 152, 219, 0.4);
+    border-color: rgba(52, 152, 219, 0.9);
+}
+
+.btn-logo:hover img {
+    transform: scale(1.1);
+}
+
+.btn-logo:active {
+    transform: scale(0.95) rotate(-5deg);
+    box-shadow: 0 0 15px rgba(52, 152, 219, 0.5);
+}
+
+/* Back Button Styles */
+.btn-back {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    border-radius: 50%;
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+    color: #fff;
+    font-size: 18px;
+    box-shadow: 0 2px 8px rgba(52, 152, 219, 0.4);
+}
+
+.btn-back:hover {
+    background: linear-gradient(135deg, #2980b9, #1c6ea4);
+    transform: scale(1.1) translateX(-3px);
+    text-decoration: none;
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.6);
+}
+
+.btn-back:active {
+    transform: scale(0.95);
+}
+
+.zoom-level-indicator {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 16px;
+    height: 16px;
+    background-color: #2ecc71;
+    color: #fff;
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #fff;
+}
+.btn-zoom[data-zoom-level="0"] .zoom-level-indicator {
+    display: none;
+}
+.btn-zoom:hover {
+    background-color: #2980b9;
+    color: #fff;
+    text-decoration: none;
+}
+.btn-zoom:active {
+    background-color: #21618c;
+}
+.panel-container.zoom-level-1 .readingPassage p {
+    font-size: 20px !important;
+}
+.panel-container.zoom-level-1 .readingPassage h2,
+.panel-container.zoom-level-1 .passage-title {
+    font-size: 26px !important;
+}
+.panel-container.zoom-level-1 .passage-caption {
+    font-size: 20px !important;
+}
+.panel-container.zoom-level-1 .exam-section p,
+.panel-container.zoom-level-1 .exam-section {
+    font-size: 19px !important;
+}
+.panel-container.zoom-level-1 .exam-content h2 {
+    font-size: 24px !important;
+}
+.panel-container.zoom-level-2 .readingPassage p {
+    font-size: 22px !important;
+}
+.panel-container.zoom-level-2 .readingPassage h2,
+.panel-container.zoom-level-2 .passage-title {
+    font-size: 28px !important;
+}
+.panel-container.zoom-level-2 .passage-caption {
+    font-size: 22px !important;
+}
+.panel-container.zoom-level-2 .exam-section p,
+.panel-container.zoom-level-2 .exam-section {
+    font-size: 21px !important;
+}
+.panel-container.zoom-level-2 .exam-content h2 {
+    font-size: 26px !important;
+}
+.panel-container.zoom-level-3 .readingPassage p {
+    font-size: 24px !important;
+}
+.panel-container.zoom-level-3 .readingPassage h2,
+.panel-container.zoom-level-3 .passage-title {
+    font-size: 30px !important;
+}
+.panel-container.zoom-level-3 .passage-caption {
+    font-size: 24px !important;
+}
+.panel-container.zoom-level-3 .exam-section p,
+.panel-container.zoom-level-3 .exam-section {
+    font-size: 23px !important;
+}
+.panel-container.zoom-level-3 .exam-content h2 {
+    font-size: 28px !important;
+}
+.panel-container.magnify .panel-left p,
+.panel-container.magnify .panel-left h2,
+.panel-container.magnify .panel-left strong,
+.panel-container.magnify .panel-right,
+.panel-container.magnify .panel-right p,
+.panel-container.magnify .panel-right label {
+    font-size: 18px !important;
+}
+.panel-container.magnify .panel-left h2,
+.panel-container.magnify .panel-right h2 {
+    font-size: 22px !important;
+}
+.question-buttons {
+    list-style: none;
+    display: flex;
+    flex-wrap: nowrap;
+    padding-left: 5px;
+    margin-bottom: 0;
+    gap: 3px;
+}
+.question-buttons li {
+    margin: 0;
+    cursor: pointer;
+}
+.question-buttons li a {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    line-height: 40px;
+    text-align: center;
+    border: 1px solid #e0e0e0;
+    background-color: #ffffff;
+    color: #000000;
+    font-weight: 700;
+    font-size: 17px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    transition: all 0.2s ease;
+    text-decoration: none;
+    -webkit-font-smoothing: subpixel-antialiased;
+    -moz-osx-font-smoothing: auto;
+    text-rendering: geometricPrecision;
+}
+.question-buttons li a:hover {
+    transform: scale(1.1);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    text-decoration: none;
+}
+.question-buttons li a:active {
+    transform: scale(0.95);
+}
+.question-buttons li a:focus {
+    outline: none;
+    text-decoration: none;
+}
+@keyframes questionHighlight {
+    0% {
+        background-color: transparent;
+        transform: scale(1);
+    }
+    50% {
+        background-color: #ffeb3b;
+        transform: scale(1.02);
+    }
+    100% {
+        background-color: transparent;
+        transform: scale(1);
+    }
+}
+.question-highlight-animation {
+    animation: questionHighlight 2s ease-in-out;
+    border-left: 4px solid #3498db;
+    padding-left: 16px;
+    margin-left: -20px;
+}
+
+.question-container {
+    transition: all 0.3s ease;
+}
+
+/* Style for text inputs in questions 10-13 */
+input[type="text"] {
+    background-color: #f5f5dc;
+    border: 2px solid #d4d4a8;
+    padding: 4px 8px;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+    min-width: 80px;
+    width: 80px;
+    max-width: 300px;
+}
+
+/* Compact auto-expanding input for Questions 8-13 */
+.compact-input {
+    background-color: #ffb347; /* default orange */
+    border: 2px solid #d99a3a;
+    padding: 3px 6px;
+    border-radius: 4px;
+    transition: background-color 0.18s ease, border-color 0.18s ease, width 0.12s ease;
+    min-width: 60px;
+    width: 60px;
+    max-width: 260px;
+    font-weight: 600;
+    display: inline-block;
+    vertical-align: middle;
+}
+.compact-input:focus {
+    outline: none;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+/* Turn green when user has entered content */
+.compact-input.filled {
+    background-color: #d4edda !important; /* green */
+    border-color: #28a745 !important;
+}
+
+/* Mini answer box for paragraph letters (Questions 1-6) */
+.mini-answer {
+    background-color: #fff59d; /* soft yellow */
+    border: 2px solid #e6d475;
+    padding: 2px 6px;
+    border-radius: 3px;
+    min-width: 40px;
+    width: 40px;
+    text-align: center;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 8px;
+}
+/* Small dropdown used for TRUE/FALSE/NOT GIVEN answers */
+.tfng-select {
+    margin-left: 8px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 2px solid #d4d4a8;
+    background-color: #fff;
+    min-width: 140px;
+    font-weight: 600;
+}
+input[type="text"]:focus {
+    background-color: #f5f5dc;
+    border-color: #b8b87a;
+    outline: none;
+}
+
+/* Green background when input has content */
+input[type="text"].filled {
+    background-color: #d4edda !important;
+    border-color: #28a745 !important;
+}
+
+input[type="text"].filled:focus {
+    background-color: #d4edda !important;
+    border-color: #28a745 !important;
+}
+.mcq-container {
+    margin-bottom: 20px;
+}
+.question-buttons li.answered a {
+    background-color: #3498db;
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(52,152,219,0.4);
+}
+.question-buttons li.unanswered a {
+    background-color: #ffffff;
+    border-color: transparent;
+    color: #333333;
+}
+#stopwatch time {
+    font-variant-numeric: tabular-nums;
+}
+.ads {
+    margin: 10px auto;
+    padding: 10px;
+    border: 1px dashed #ddd;
+    color: #888;
+    font-size: 12px;
+}
+.adsTitle {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+.formatbar {
+    border: 1px solid #AEAEAE;
+    background-color: #f1f1f1;
+    position: relative;
+    display: none;
+    width: 180px;
+    padding: 2px 4px;
+    border-radius: 3px;
+}
+.formatbar img {
+    cursor: pointer;
+    margin-right: 3px;
+}
+.highlight-blue {
+    background-color: #d6eaff;
+}
+.highlight-green {
+    background-color: #d5f5e3;
+}
+.highlight-pink {
+    background-color: #ffdde2;
+}
+.highlight-passage {
+    background-color: #90EE90;
+}
+.highlight-question {
+    background-color: #FFB347;
+}
+
+/* Dark mode highlights - darker backgrounds to maintain text visibility */
+body.dark-mode .highlight-passage {
+    background-color: #2d5016;
+    color: #c9c9c9 !important;
+}
+
+body.dark-mode .highlight-question {
+    background-color: #6b4423;
+    color: #c9c9c9 !important;
+}
+
+.reading-test-section.magnify .readingPassage p,
+.exam-content.magnify {
+    font-size: 16px;
+}
+.review-outer {
+    max-height: 60vh;
+    overflow-y: auto;
+}
+.review-container {
+    margin-bottom: 8px;
+}
+.review-textboxes {
+    text-transform: uppercase;
+}
+/* Tablet and below - vertical splitter layout */
+@media (max-width: 992px) {
+    .test-container {
+        height: calc(100vh - 50px);
+        flex-direction: column;
+    }
+    .panel-container {
+        flex-direction: column;
+        height: 100%;
+    }
+    .panel-left {
+        width: 100%;
+        min-width: unset;
+        height: 50%;
+        min-height: 150px;
+        max-height: none;
+        border-right: none;
+        border-bottom: 1px solid #eee;
+        flex: 1;
+    }
+    .panel-right {
+        width: 100%;
+        min-width: unset;
+        height: 50%;
+        min-height: 150px;
+        max-height: none;
+        flex: 1;
+    }
+    .splitter-horizontal {
+        width: 100%;
+        height: 18px;
+        flex: 0 0 18px;
+        cursor: row-resize;
+        background: #535353 url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAECAYAAACmW+4nAAAAPklEQVQImWNgQAL/sYD/aGxGRkaQCAMDAwMT0Eb0CBMDA8N/JCWMjIxIqqAAIyMjkiADAwMDEwMDA8N/AADpuQ8D3cqkzAAAAABJRU5ErkJggg==') center center no-repeat;
+    }
+    
+    /* Adjust controller for tablets */
+    .controller-section {
+        padding: 10px 12px;
+    }
+    
+    .question-buttons {
+        gap: 8px;
+    }
+    
+    .question-buttons button {
+        width: 38px;
+        height: 38px;
+        font-size: 15px;
+    }
+}
+/* Splitter Styles */
+.splitter-horizontal {
+    flex: 0 0 auto;
+    width: 18px;
+    background: #535353 url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAOCAYAAAAvf9xAAAAAP0lEQVQImWNgYGBgYGRk/A8EjIyMDCBKAUQxMDAwMKJIMjAwMKCIMzIyMjAyMjIwMjIyMDIyMjD8//+fgQEAfBUPA6GqR+4AAAAASUVORK5CYII=') center center no-repeat;
+    cursor: col-resize;
+    height: 100%;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+.splitter-horizontal:hover {
+    background-color: #666;
+}
+.splitter-horizontal:active {
+    background-color: #777;
+}
+* {
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+/* Mobile devices */
+@media (max-width: 768px) {
+    .test-container {
+        height: 100vh;
+        padding-bottom: 0;
+    }
+    
+    .panel-container {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        padding-bottom: 85px;
+    }
+    
+    .panel-left {
+        width: 100%;
+        min-width: unset;
+        height: calc(50% - 9px);
+        min-height: 150px;
+        max-height: none;
+        border-right: none;
+        border-bottom: 1px solid #eee;
+        flex: 1 1 auto;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+    
+    .panel-right {
+        width: 100%;
+        min-width: unset;
+        height: calc(50% - 9px);
+        min-height: 150px;
+        max-height: none;
+        flex: 1 1 auto;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+    
+    .splitter-horizontal {
+        width: 100%;
+        height: 18px;
+        flex: 0 0 18px;
+        cursor: row-resize;
+        background: #535353 url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAECAYAAACmW+4nAAAAPklEQVQImWNgQAL/sYD/aGxGRkaQCAMDAwMT0Eb0CBMDA8N/JCWMjIxIqqAAIyMjkiADAwMDEwMDA8N/AADpuQ8D3cqkzAAAAABJRU5ErkJggg==') center center no-repeat;
+    }
+    
+    /* Hide desktop layout, show mobile layout */
+    .controller-upper {
+        display: none !important;
+    }
+    
+    .controller-lower {
+        display: flex !important;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: 100%;
+    }
+    
+    /* Two-row layout for navbar */
+    .controller-inner {
+        padding: 4px 6px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+    }
+    
+    /* First row: Question numbers only */
+    .question-buttons {
+        display: flex !important;
+        flex-direction: row;
+        gap: 2px;
+        flex-wrap: nowrap;
+        overflow-x: visible;
+        width: 100%;
+        justify-content: space-between;
+        list-style: none;
+        margin: 0;
+        padding: 0 2px;
+        order: 1;
+    }
+    
+    .question-buttons li {
+        width: 28px;
+        height: 28px;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 0;
+        line-height: 1;
+        flex-shrink: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+    }
+    
+    .question-buttons li a {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+    }
+    
+    /* Hide legend on mobile */
+    .controller-lower .legend {
+        display: none !important;
+    }
+    
+    /* Ensure question highlight animation works on mobile */
+    .question-highlight-animation {
+        animation: questionHighlight 2s ease-in-out !important;
+        border-left: 3px solid #3498db !important;
+        padding-left: 12px !important;
+        margin-left: -15px !important;
+    }
+    
+    /* Second row wrapper: Magnifier, Timer, Submit - horizontal layout */
+    .controller-row-2 {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        order: 2;
+        margin: 0;
+        padding: 0;
+    }
+    
+    /* Logo */
+    .controller-row-2 .btn-logo {
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+        margin-right: 2px;
+    }
+    
+    /* Back Button on mobile */
+    .controller-row-2 .btn-back {
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+        margin-right: 2px;
+        font-size: 16px;
+    }
+    
+    /* Magnifier */
+    .controller-row-2 .btn-zoom {
+        padding: 4px 7px;
+        font-size: 11px;
+        min-height: 30px;
+        width: 30px;
+        height: 30px;
+        flex-shrink: 0;
+        margin-right: 2px;
+    }
+    
+    /* Theme toggle - smaller on mobile */
+    .controller-row-2 .btn-theme-toggle {
+        width: 30px !important;
+        height: 30px !important;
+        font-size: 13px !important;
+        flex-shrink: 0;
+        margin-right: 2px;
+    }
+    
+    /* Timer - bigger and bolder on mobile */
+    .controller-row-2 .clock {
+        font-size: 16px;
+        font-weight: 700;
+        padding: 6px 10px;
+        min-width: 70px;
+        flex-shrink: 0;
+        border: 5px solid #27ae60;
+        border-radius: 4px;
+        background-color: #fff;
+    }
+    
+    .controller-row-2 .clock time {
+        font-weight: 700;
+        letter-spacing: 0.5px;
+    }
+    
+    /* Submit button */
+    .controller-row-2 .controller-button {
+        flex-shrink: 0;
+    }
+    
+    .controller-row-2 .btn-submit {
+        padding: 5px 12px;
+        font-size: 12px;
+        min-height: 30px;
+        white-space: nowrap;
+    }
+    
+    .zoom-level-indicator {
+        width: 14px;
+        height: 14px;
+        font-size: 9px;
+        line-height: 14px;
+        top: -5px;
+        right: -5px;
+    }
+    
+    /* Optimize text sizes for mobile */
+    .readingPassage {
+        font-size: 16px;
+        line-height: 1.6;
+        padding: 12px;
+    }
+    
+    .exam-content {
+        padding: 12px;
+    }
+    
+    .exam-content .question-title {
+        font-size: 17px;
+    }
+    
+    .exam-content .mcq-option label {
+        font-size: 15px;
+    }
+    
+    /* Adjust zoom levels for mobile */
+    .zoom-level-1 .readingPassage {
+        font-size: 17px !important;
+    }
+    
+    .zoom-level-2 .readingPassage {
+        font-size: 19px !important;
+    }
+    
+    .zoom-level-3 .readingPassage {
+        font-size: 21px !important;
+    }
+    
+    .zoom-level-1 .exam-content .question-title {
+        font-size: 18px !important;
+    }
+    
+    .zoom-level-2 .exam-content .question-title {
+        font-size: 19px !important;
+    }
+    
+    .zoom-level-3 .exam-content .question-title {
+        font-size: 20px !important;
+    }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+    .test-container {
+        padding-bottom: 0;
+    }
+    
+    .panel-container {
+        padding-bottom: 80px;
+    }
+    
+    .controller-inner {
+        padding: 5px 6px;
+    }
+    
+    .question-buttons {
+        gap: 1px;
+        padding: 0 1px;
+    }
+    
+    .question-buttons li {
+        width: 26px;
+        height: 26px;
+        font-size: 10px;
+        flex-shrink: 1;
+    }
+    
+    .clock {
+        font-size: 12px;
+        padding: 4px 7px;
+        min-width: 55px;
+    }
+    
+    .btn-submit {
+        padding: 4px 10px;
+        font-size: 11px;
+        min-height: 30px;
+    }
+    
+    .btn-zoom {
+        padding: 4px 7px;
+        font-size: 11px;
+        min-height: 30px;
+    }
+    
+    .panel-left, .panel-right {
+        padding: 10px;
+    }
+    
+    .readingPassage {
+        font-size: 15px;
+        line-height: 1.55;
+    }
+    
+    .exam-content .question-title {
+        font-size: 16px;
+    }
+    
+    .exam-content .mcq-option label {
+        font-size: 14px;
+    }
+}
+
+/* Fullscreen tip notification */
+#fullscreen-tip {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 99999;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    padding: 0;
+    animation: tipFadeIn 0.5s ease-out;
+    max-width: 450px;
+    width: 90%;
+    transition: opacity 0.5s ease;
+}
+
+#fullscreen-tip .tip-content {
+    padding: 30px;
+    text-align: center;
+    border: 3px solid #27ae60;
+    border-radius: 15px;
+}
+
+#fullscreen-tip kbd {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 5px;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    font-size: 15px;
+    box-shadow: 0 3px 8px rgba(52, 152, 219, 0.4);
+    display: inline-block;
+    margin: 0 3px;
+}
+
+#fullscreen-tip button:hover {
+    background: #229954 !important;
+    transform: scale(1.05);
+    transition: all 0.3s ease;
+}
+
+@keyframes tipFadeIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -60%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+@media (max-width: 480px) {
+    #fullscreen-tip {
+        max-width: 320px;
+    }
+    
+    #fullscreen-tip .tip-content {
+        padding: 20px;
+    }
+    
+    #fullscreen-tip h4 {
+        font-size: 16px;
+    }
+    
+    #fullscreen-tip p {
+        font-size: 13px;
+    }
+    
+    #fullscreen-tip kbd {
+        font-size: 13px;
+        padding: 4px 10px;
+    }
+}
+
+/* Dark Mode Styles - Professional eye-friendly colors */
+body.dark-mode {
+    background-color: #2a2a2e;
+    color: #b8b8b8;
+}
+
+body.dark-mode .test-container {
+    background-color: #35353a;
+}
+
+/* Softer text colors to reduce eye strain */
+body.dark-mode .readingPassage {
+    background-color: #2f2f34;
+    color: #c9c9c9;
+}
+
+body.dark-mode .readingPassage p,
+body.dark-mode .readingPassage div,
+body.dark-mode .readingPassage span {
+    color: #c9c9c9 !important;
+}
+
+/* Passage caption in dark mode */
+body.dark-mode .passage-caption {
+    color: #a0a0a0 !important;
+}
+
+/* Headings slightly brighter but not harsh */
+body.dark-mode .readingPassage h1,
+body.dark-mode .readingPassage h2,
+body.dark-mode .readingPassage h3,
+body.dark-mode .readingPassage h4,
+body.dark-mode .readingPassage h5,
+body.dark-mode .readingPassage h6,
+body.dark-mode .readingPassage strong,
+body.dark-mode .readingPassage b {
+    color: #d4d4d4 !important;
+}
+
+body.dark-mode .exam-content {
+    background-color: #323237;
+    color: #b8b8b8;
+}
+
+body.dark-mode .exam-content p,
+body.dark-mode .exam-content div,
+body.dark-mode .exam-content span,
+body.dark-mode .exam-content label {
+    color: #c0c0c0 !important;
+}
+
+body.dark-mode .exam-content h1,
+body.dark-mode .exam-content h2,
+body.dark-mode .exam-content h3,
+body.dark-mode .exam-content h4,
+body.dark-mode .exam-content h5,
+body.dark-mode .exam-content h6,
+body.dark-mode .exam-content strong,
+body.dark-mode .exam-content b {
+    color: #d4d4d4 !important;
+}
+
+body.dark-mode .controller-inner {
+    background-color: #35353a;
+    border-top-color: #27ae60;
+    border-bottom-color: #27ae60;
+}
+
+body.dark-mode .question-buttons li a {
+    background-color: #464650;
+    color: #c0c0c0;
+}
+
+body.dark-mode .question-buttons li.answered a {
+    background-color: #2980b9;
+}
+
+body.dark-mode .question-buttons li.checked a {
+    background-color: #c0392b;
+}
+
+body.dark-mode input[type="text"],
+body.dark-mode select {
+    background-color: #3a3a40;
+    color: #c9c9c9;
+    border-color: #4f4f56;
+}
+
+body.dark-mode input[type="text"].filled {
+    background-color: #1e4d2b !important;
+    border-color: #27ae60 !important;
+    color: #c9c9c9 !important;
+}
+
+body.dark-mode .clock {
+    background-color: #424247;
+    color: #c9c9c9;
+}
+
+body.dark-mode .splitter {
+    background-color: #27ae60;
+}
+
+body.dark-mode .question-title {
+    color: #d4d4d4 !important;
+}
+
+body.dark-mode .mcq-option {
+    background-color: #3a3a40;
+    border-color: #4f4f56;
+}
+
+body.dark-mode .mcq-option:hover {
+    background-color: #424247;
+}
+
+body.dark-mode .mcq-option label {
+    color: #c0c0c0 !important;
+}
+
+body.dark-mode select option {
+    background-color: #3a3a40;
+    color: #c9c9c9;
+}
+
+/* Dark mode for modals */
+body.dark-mode .modal-content {
+    background-color: #323237;
+    color: #c9c9c9;
+}
+
+body.dark-mode .modal-header,
+body.dark-mode .modal-footer {
+    border-color: #4f4f56;
+}
+
+body.dark-mode .modal-title {
+    color: #d4d4d4;
+}
+
+body.dark-mode .table {
+    color: #c9c9c9;
+}
+
+body.dark-mode .table-bordered {
+    border-color: #4f4f56;
+}
+
+body.dark-mode .table-bordered > thead > tr > th,
+body.dark-mode .table-bordered > tbody > tr > th,
+body.dark-mode .table-bordered > tfoot > tr > th,
+body.dark-mode .table-bordered > thead > tr > td,
+body.dark-mode .table-bordered > tbody > tr > td,
+body.dark-mode .table-bordered > tfoot > tr > td {
+    border-color: #4f4f56;
+}
+
+body.dark-mode .table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: #2a2a2f;
+}
+
+body.dark-mode .close {
+    color: #c9c9c9;
+    opacity: 0.8;
+}
+
+body.dark-mode .close:hover {
+    color: #ffffff;
+}
+
+/* Dark mode - adjust correct answer colors in tables */
+body.dark-mode #resultTableBody td[style*="color: #28a745"] {
+    color: #4caf50 !important;
+}
+
+body.dark-mode #resultTableBody td[style*="color: #dc3545"] {
+    color: #f44336 !important;
+}
+
+</style>
+
+<!-- Desktop-only navbar sizing adjustments -->
+<style>
+@media (min-width: 993px) {
+    .controller-section {
+        padding-top: 4px; /* tighter navbar */
+        padding-bottom: 6px; /* tighter navbar */
+    }
+    .controller-inner {
+        padding: 4px 8px; /* smaller inner padding to reduce height */
+    }
+    .controller-upper .btn,
+    .controller-upper .controller-button .btn,
+    .controller-lower .btn {
+        font-size: 16px;
+        padding: 10px 14px;
+    }
+    .btn-download, .btn-zoom, .btn-theme-toggle, .btn-logo, .btn-back {
+        width: 52px;
+        height: 52px;
+        border-radius: 10px;
+    }
+    .btn-back {
+        font-size: 22px;
+    }
+    .btn-logo img { width: 100%; height: 100%; }
+    .question-buttons li a {
+        width: 56px;
+        height: 56px;
+        line-height: 56px;
+        font-size: 26px;
+        padding: 0; /* remove inner padding so number sits closer to border */
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box; /* ensure border doesn't increase outer size */
+        letter-spacing: -0.5px; /* tighten glyph spacing for large digits */
+    }
+    .question-buttons li a:hover { transform: scale(1.08); }
+    .clock {
+        font-size: 28px;
+        min-width: 110px;
+        padding: 6px 10px;
+    }
+    .controller-lower .legend { transform: translateY(-2px); }
+    /* Increase main reading and question text for desktop (PC) only */
+    .readingPassage {
+        font-size: 20px;
+        line-height: 1.75;
+    }
+    .readingPassage p {
+        font-size: 20px;
+    }
+    .readingPassage h2, .passage-title {
+        font-size: 30px;
+    }
+    .exam-content, .exam-content p {
+        font-size: 18px;
+        line-height: 1.6;
+    }
+    .exam-content h2 {
+        font-size: 26px;
+    }
+    .question-title, .mcq-option label {
+        font-size: 18px;
+    }
+}
+</style>
+
+<!-- Passage Navigation Bar Styles -->
+<style>
+.passage-nav-bar {
+    display: flex;
+    width: 100%;
+    background: #e0e0e0;
+    border-bottom: 3px solid #0d7377;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.passage-nav-tab {
+    flex: 1;
+    padding: 12px 20px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 15px;
+    color: #666;
+    background: white;
+    border: none;
+    border-right: 1px solid #ccc;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.passage-nav-tab:last-child {
+    border-right: none;
+}
+
+.passage-nav-tab:hover {
+    background: #f0f0f0;
+    color: #333;
+}
+
+.passage-nav-tab.active {
+    background: #0d7377;
+    color: white;
+}
+
+.passage-nav-tab.active:hover {
+    background: #0a5c5f;
+}
+
+/* Completed state - green */
+.passage-nav-tab.completed {
+    background: #27ae60;
+    color: white;
+}
+
+.passage-nav-tab.completed:hover {
+    background: #219a52;
+}
+
+.passage-nav-tab.completed.active {
+    background: #1e8449;
+}
+
+/* Dark mode support */
+body.dark-mode .passage-nav-bar {
+    background: #1a1a1a;
+    border-bottom-color: #444;
+}
+
+body.dark-mode .passage-nav-tab {
+    background: #2d2d2d;
+    color: #aaa;
+    border-right-color: #444;
+}
+
+body.dark-mode .passage-nav-tab:hover {
+    background: #3d3d3d;
+    color: #fff;
+}
+
+body.dark-mode .passage-nav-tab.active {
+    background: #0d7377;
+    color: white;
+}
+
+body.dark-mode .passage-nav-tab.completed {
+    background: #27ae60;
+    color: white;
+}
+
+@media (max-width: 600px) {
+    .passage-nav-tab {
+        padding: 10px 8px;
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+<body style="padding-top: 0;">
+
+<!-- Passage Navigation Bar -->
+<div class="passage-nav-bar" id="passageNavBar">
+    <button class="passage-nav-tab active" data-passage="1" onclick="switchPassage(1)">Passage 1</button>
+    <button class="passage-nav-tab" data-passage="2" onclick="switchPassage(2)">Passage 2</button>
+    <button class="passage-nav-tab" data-passage="3" onclick="switchPassage(3)">Passage 3</button>
+</div>
+
+<!-- <nav class="navbar navbar-default">
+    <div class="container">
+        <div class="navbar-header">
+            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <a class="navbar-brand" href="#">Mini-ielts.com</a>
+        </div>
+        <div class="navbar-collapse collapse">
+            <ul class="nav navbar-nav">
+                <li><a href="#"><i class="fa fa-headphones" aria-hidden="true"></i> Listening</a></li>
+                <li class="active"><a href="#"><i class="fa fa-file-text-o" aria-hidden="true"></i> Reading</a></li>
+            </ul>
+            <form class="navbar-form navbar-right">
+                <div class="form-group">
+                    <a href="#" onclick="alert('Share feature is not active in this clone.');return false;" class="btn">
+                        <i class="fa fa-facebook"></i>&nbsp;Share
+                    </a>
+                </div>
+                <div class="form-group">
+                    <a href="#" class="btn" id="btnZoomText"><i class="fa fa-search-plus" aria-hidden="true"></i>&nbsp;Larger Text</a>
+                </div>
+                <div class="form-group">
+                    <a href="javascript:window.print()" class="btn"><i class="fa fa-print" aria-hidden="true"></i>&nbsp;Print</a>
+                </div>
+                <div class="form-group">
+                    <a class="btn btn-instruction" data-toggle="modal" data-target="#mdInstruction"><i class="fa fa-book fa-lg" aria-hidden="true"></i>&nbsp;Instruction</a>
+                </div>
+                <div class="form-group">
+                    <a class="btn btn-danger" data-toggle="modal" data-target="#confirmExit"><i class="fa fa-sign-out fa-lg" aria-hidden="true"></i>&nbsp;Exit</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</nav> -->
+
+<div class="test-container">
+    <div class="reading-test-section panel-container">
+        <div class="reading-text panel readingPassage style-5 panel-left panel-top interactive-panel" id="passagePanel">
+            <!-- Passage content will be dynamically loaded from JS file -->
+            <div class="passage-header">
+                <h3>READING PASSAGE 1</h3>
+                <p class="passage-instruction">You should spend about 20 minutes on <strong>Questions 1-13</strong>, which are based on Reading Passage 1 below.</p>
+            </div>
+            <div id="passageContent">
+                <!-- Will be filled by JS -->
+            </div>
+        </div>
+
+        <div class="splitter-horizontal" id="splitterHorizontal"></div>
+
+        <div class="exam-content panel style-6 panel-right panel-bottom">
+            <!-- Dynamic Questions Container - will be populated from JS file -->
+            <div id="questionsContainer">
+                <div class="exam-section">
+                    <p style="text-align: center; color: #888; padding: 40px;">Loading questions...</p>
+                </div>
+            </div>
+
+            <div class="exam-section panel text-center" style="padding-top: 20px">
+                <!-- <div class="ads ads-desktop">
+                    <div class="adsTitle">Advertisement</div>
+                    <div>Ad placeholder (728x90)</div> -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="controller-section">
+    <div class="controller-inner">
+        <div class="controller-upper">
+            <a href="IELTS Reading Mocks.html" class="btn-back" title="Back to Reading Tests">
+                <i class="fa fa-arrow-left" aria-hidden="true"></i>
+            </a>
+            <a href="#" class="btn-download" id="btnDownloadPdf" title="Download PDF">
+                <i class="fa fa-download" aria-hidden="true"></i>
+            </a>
+            <div class="controller-button">
+                <a class="btn btn-success btn-submit" data-toggle="modal" data-target="#confirmSubmit">
+                    <i class="fa fa-paper-plane fa-lg" aria-hidden="true"></i>&nbsp;Submit
+                </a>
+            </div>
+            <a href="#" class="btn-theme-toggle" id="btnThemeToggle" title="Toggle Dark Mode">
+                <i class="fa fa-moon-o" aria-hidden="true"></i>
+            </a>
+            <a href="#" class="btn-zoom" id="btnZoomText" title="Text Size" data-zoom-level="0">
+                <i class="fa fa-search-plus" aria-hidden="true"></i>
+                <span class="zoom-level-indicator">1</span>
+            </a>
+            <div class="clock">
+                <span id="stopwatch"><time>00:00</time></span>
+            </div>
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="aq"></div>
+                    <span class="legend-text">Answered</span>
+                </div>
+                <div class="legend-item">
+                    <div class="uaq"></div>
+                    <span class="legend-text">Unanswered</span>
+                </div>
+            </div>
+        </div>
+        <div class="controller-lower">
+            <div class="controller-row-2">
+                <a href="IELTS Reading Mocks.html" class="btn-back" title="Back to Reading Tests">
+                    <i class="fa fa-arrow-left" aria-hidden="true"></i>
+                </a>
+                <a href="#" class="btn-download" id="btnDownloadPdf2" title="Download PDF">
+                    <i class="fa fa-download" aria-hidden="true"></i>
+                </a>
+                <a href="#" class="btn-theme-toggle" id="btnThemeToggle2" title="Toggle Dark Mode">
+                    <i class="fa fa-moon-o" aria-hidden="true"></i>
+                </a>
+                <a href="#" class="btn-zoom" id="btnZoomText2" title="Text Size" data-zoom-level="0">
+                    <i class="fa fa-search-plus" aria-hidden="true"></i>
+                    <span class="zoom-level-indicator">1</span>
+                </a>
+                <div class="clock">
+                    <span id="stopwatch"><time>00:00</time></span>
+                </div>
+            </div>
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="aq legend-circle"></div>
+                    <span class="legend-text">Answered</span>
+                </div>
+                <div class="legend-item">
+                    <div class="uaq legend-circle"></div>
+                    <span class="legend-text">Unanswered</span>
+                </div>
+            </div>
+            <ul class="question-buttons" id="questionNavButtons" role="navigation" aria-label="Question navigation">
+                <!-- Question buttons will be dynamically generated -->
+            </ul>
+            <div class="controller-button submit-right">
+                <a class="btn btn-success btn-submit" data-toggle="modal" data-target="#confirmSubmit">
+                    <i class="fa fa-paper-plane" aria-hidden="true"></i>&nbsp;Submit
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<input type="hidden" id="hdfWord" />
+<input type="hidden" id="hdfDef" />
+
+<!-- Review Modal -->
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="myModalLabel">Review your answers</h4>
+            </div>
+            <div class="modal-body">
+                <p>* This window is to review your answers only, you cannot change the answers in here</p>
+                <div class="review-outer">
+                    <form id="form1" method="get" novalidate="novalidate">
+                        <div class="review-container">
+                            <div class="input-group">
+                                <span class="input-group-addon" id="basic-addon1">Q01</span>
+                                <input autocomplete="off" type="text" class="form-control answers review-textboxes" name="a" id="txtq1" required>
+                            </div>
+                        </div>
+                        <div class="review-container">
+                            <div class="input-group">
+                                <span class="input-group-addon" id="basic-addon2">Q02</span>
+                                <input autocomplete="off" type="text" class="form-control answers review-textboxes" name="a" id="txtq2" required>
+                            </div>
+                        </div>
+                        <div class="review-container">
+                            <div class="input-group">
+                                <span class="input-group-addon" id="basic-addon3">Q03</span>
+                                <input autocomplete="off" type="text" class="form-control answers review-textboxes" name="a" id="txtq3" required>
+                            </div>
+                        </div>
+                        <div class="review-container">
+                            <div class="input-group">
+                                <span class="input-group-addon" id="basic-addon4">Q04</span>
+                                <input autocomplete="off" type="text" class="form-control answers review-textboxes" name="a" id="txtq4" required>
+                            </div>
+                        </div>
+                        <div class="review-container">
+                            <div class="input-group">
+                                <span class="input-group-addon" id="basic-addon5">Q05</span>
+                                <input autocomplete="off" type="text" class="form-control answers review-textboxes" name="a" id="txtq5" required>
+                            </div>
+                        </div>
+                        <div class="review-container">
+                            <div class="input-group">
+                                <span class="input-group-addon" id="basic-addon6">Q06</span>
+                                <input autocomplete="off" type="text" class="form-control answers review-textboxes" name="a" id="txtq6" required>
+                            </div>
+                        </div>
+                        <div class="review-container">
+                            <div class="input-group">
+                                <span class="input-group-addon" id="basic-addon7">Q07</span>
+                                <input autocomplete="off" type="text" class="form-control answers review-textboxes" name="a" id="txtq7" required>
+                            </div>
+                        </div>
+                        <div class="review-container">
+                            <div class="input-group">
+                                <span class="input-group-addon" id="basic-addon8">Q08</span>
+                                <input autocomplete="off" type="text" class="form-control answers review-textboxes" name="a" id="txtq8" required>
+                            </div>
+                        </div>
+                        <div class="review-container">
+                            <div class="input-group">
+                                <span class="input-group-addon" id="basic-addon9">Q09</span>
+                                <input autocomplete="off" type="text" class="form-control answers review-textboxes" name="a" id="txtq9" required>
+                            </div>
+                        </div>
+                        <div class="review-container">
+                            <div class="input-group">
+                                <span class="input-group-addon" id="basic-addon10">Q10</span>
+                                <input autocomplete="off" type="text" class="form-control answers review-textboxes" name="a" id="txtq10" required>
+                            </div>
+                        </div>
+                        <div class="review-container">
+                            <div class="input-group">
+                                <span class="input-group-addon" id="basic-addon11">Q11</span>
+                                <input autocomplete="off" type="text" class="form-control answers review-textboxes" name="a" id="txtq11" required>
+                            </div>
+                        </div>
+                        <div class="review-container">
+                            <div class="input-group">
+                                <span class="input-group-addon" id="basic-addon12">Q12</span>
+                                <input autocomplete="off" type="text" class="form-control answers review-textboxes" name="a" id="txtq12" required>
+                            </div>
+                        </div>
+                        <div class="review-container">
+                            <div class="input-group">
+                                <span class="input-group-addon" id="basic-addon13">Q13</span>
+                                <input autocomplete="off" type="text" class="form-control answers review-textboxes" name="a" id="txtq13" required>
+                            </div>
+                        </div>
+                        <input type="hidden" name="t" value="00:00"/>
+                        <input type="hidden" name="violations" value="0"/>
+                    </form>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-lg btn-primary" data-dismiss="modal">
+                    <span class="glyphicon glyphicon-expand pull-left"></span>&nbsp;Close
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Exit Modal -->
+<div class="modal fade" id="confirmExit" tabindex="-1" role="dialog" aria-labelledby="confirmExitLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title" id="confirmExitLabel">Are you sure want to exit?</h4>
+            </div>
+            <div class="modal-body text-center">
+                <ul class="ul-lineheight-4 list-unstyled">
+                    <li>
+                        <a class="btn btn-lg btn-danger" href="#">
+                            <i class="glyphicon glyphicon-log-out pull-left"></i>Exit
+                        </a>
+                    </li>
+                    <li>
+                        <button class="btn btn-lg btn-warning btnRetake" data-toggle="tooltip" data-placement="bottom"
+                                title="Start the test from scratch, all your existing answers will be erased">
+                            <i class="glyphicon glyphicon-retweet pull-left"></i> Retake the test
+                        </button>
+                    </li>
+                    <li>
+                        <button class="btn btn-lg btn-primary" data-dismiss="modal">
+                            <i class="glyphicon glyphicon-expand pull-left"></i> Cancel
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Submit Modal -->
+<div class="modal fade" id="confirmSubmit" tabindex="-1" role="dialog" aria-labelledby="confirmSubmitLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title" id="confirmSubmitLabel">Are you sure want to submit?</h4>
+            </div>
+            <div class="modal-body text-center">
+                <ul class="ul-lineheight-4 list-unstyled">
+                    <li>
+                        <button class="btn btn-lg btn-success btnSubmit">
+                            <i class="glyphicon glyphicon-send pull-left"></i> Submit and view Answers
+                        </button>
+                    </li>
+                    <li>
+                        <button class="btn btn-lg btn-primary" data-dismiss="modal">
+                            <i class="glyphicon glyphicon-expand pull-left"></i> Cancel
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Simple Instruction Modal -->
+<div class="modal fade" id="mdInstruction" tabindex="-1" role="dialog" aria-labelledby="mdInstructionLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title" id="mdInstructionLabel">Instruction</h4>
+            </div>
+            <div class="modal-body">
+                <p>This is a practice IELTS Reading test. Read the passage on the left and answer the questions on the right. Use the question palette below to navigate. The timer at the bottom shows your test time.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Report Modal -->
+<div class="modal fade" id="reportModal" tabindex="-1" role="dialog" aria-labelledby="reportModalLabel">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h3 class="modal-title" id="reportModalLabel">Found a mistake? Let us know!</h3>
+            </div>
+            <div class="modal-body">
+                <p>Please describe the mistake as details as possible along with your expected correction.</p>
+                <div class="form-group">
+                    <label for="txtReportContent">Describe what is wrong with the practice test:</label>
+                    <textarea class="form-control" id="txtReportContent"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="txtName">Enter your name:</label>
+                    <input type="text" id="txtName" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <label for="txtEmail">Enter your email address:</label>
+                    <input type="text" id="txtEmail" class="form-control" />
+                </div>
+                <p class="text-info"><small>This clone does not actually send the report anywhere '“ it is for interface practice only.</small></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Result Modal -->
+<div class="modal fade" id="resultModal" tabindex="-1" role="dialog" aria-labelledby="resultModalLabel">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h3 class="modal-title" id="resultModalLabel">Your result</h3>
+            </div>
+            <div class="modal-body">
+                <p><strong>Score:</strong> <span id="scoreText">0 / 13</span></p>
+                <p><strong>Time taken:</strong> <span id="finalTime">00:00</span></p>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped">
+                        <thead>
+                        <tr>
+                            <th>Question</th>
+                            <th>Your answer</th>
+                            <th>Correct answer</th>
+                        </tr>
+                        </thead>
+                        <tbody id="resultTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-success" id="btnShowSolutions" style="float: left;">
+                    <i class="fa fa-lightbulb-o"></i> View Solutions & Explanations
+                </button>
+                <button class="btn btn-primary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Solutions Modal -->
+<div class="modal fade" id="solutionsModal" tabindex="-1" role="dialog" aria-labelledby="solutionsModalLabel">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h3 class="modal-title" id="solutionsModalLabel">Solutions & Explanations</h3>
+            </div>
+            <div class="modal-body" id="solutionsBody" style="max-height: 70vh; overflow-y: auto;">
+                <!-- Solutions will be populated here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Scripts -->
+<!-- Load IELTS Reading test data dynamically from URL parameter -->
+<script>
+(function() {
+    // Get test file from URL parameter
+    const urlParams = new URLSearchParams(window.location.search);
+    const testFile = urlParams.get('test') || 'ielts-reading-01.js';
+    
+    // Create and load the script
+    const script = document.createElement('script');
+    script.src = 'questions IELTS R/' + testFile;
+    script.onload = function() {
+        // Dispatch event when loaded
+        document.dispatchEvent(new Event('testDataLoaded'));
+    };
+    script.onerror = function() {
+        alert('Error loading test file: ' + testFile);
+        window.location.href = 'IELTS Reading Mocks.html';
+    };
+    document.head.appendChild(script);
+})();
+</script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+
+(function () {
+    // Anti-cheat violation counter (silent tracking)
+    var violationCount = 0;
+    var antiCheatEnabled = true; // Admin can disable with Ctrl+Shift+Alt+K
+    
+    function logViolation(type) {
+        if (!antiCheatEnabled) return; // Skip if admin disabled
+        
+        violationCount++;
+        console.log('Anti-cheat violation #' + violationCount + ': ' + type);
+        // Store violations in hidden field or localStorage if needed
+        var hiddenViolation = document.querySelector('input[name="violations"]');
+        if (hiddenViolation) {
+            hiddenViolation.value = violationCount.toString();
+        }
+    }
+    
+    // Disable right-click context menu
+    document.addEventListener('contextmenu', function(e) {
+        if (!antiCheatEnabled) return;
+        e.preventDefault();
+        logViolation('right-click');
+        return false;
+    });
+    
+    // Disable all copy/paste/cut operations
+    document.addEventListener('copy', function(e) {
+        if (!antiCheatEnabled) return;
+        e.preventDefault();
+        logViolation('copy');
+        return false;
+    });
+    
+    document.addEventListener('cut', function(e) {
+        if (!antiCheatEnabled) return;
+        e.preventDefault();
+        logViolation('cut');
+        return false;
+    });
+    
+    document.addEventListener('paste', function(e) {
+        if (!antiCheatEnabled) return;
+        e.preventDefault();
+        logViolation('paste');
+        return false;
+    });
+    
+    // Disable developer tools and common shortcuts
+    document.addEventListener('keydown', function(e) {
+        // Admin pass: Ctrl+Shift+Alt+K to toggle anti-cheat
+        if (e.ctrlKey && e.shiftKey && e.altKey && e.keyCode === 75) {
+            antiCheatEnabled = !antiCheatEnabled;
+            console.log('Anti-cheat ' + (antiCheatEnabled ? 'enabled' : 'disabled') + ' by admin');
+            return;
+        }
+        
+        // Always allow ESC key (27) to toggle fullscreen
+        if (e.keyCode === 27) {
+            if (document.fullscreenElement || document.webkitFullscreenElement || 
+                document.msFullscreenElement || document.mozFullScreenElement) {
+                exitFullscreen();
+            } else {
+                requestFullscreen();
+            }
+            return; // Allow default behavior too
+        }
+        
+        // Ctrl+A to toggle fullscreen (always available)
+        if (e.ctrlKey && e.keyCode === 65) {
+            e.preventDefault();
+            if (document.fullscreenElement || document.webkitFullscreenElement || 
+                document.msFullscreenElement || document.mozFullScreenElement) {
+                exitFullscreen();
+            } else {
+                requestFullscreen();
+            }
+            return false;
+        }
+        
+        if (!antiCheatEnabled) return; // Skip all checks if disabled
+        
+        // F12 (DevTools)
+        if (e.keyCode === 123) {
+            e.preventDefault();
+            logViolation('F12');
+            return false;
+        }
+        
+        // Ctrl+Shift+I (DevTools)
+        if (e.ctrlKey && e.shiftKey && e.keyCode === 73) {
+            e.preventDefault();
+            logViolation('Ctrl+Shift+I');
+            return false;
+        }
+        
+        // Ctrl+Shift+J (Console)
+        if (e.ctrlKey && e.shiftKey && e.keyCode === 74) {
+            e.preventDefault();
+            logViolation('Ctrl+Shift+J');
+            return false;
+        }
+        
+        // Ctrl+Shift+C (Inspect)
+        if (e.ctrlKey && e.shiftKey && e.keyCode === 67) {
+            e.preventDefault();
+            logViolation('Ctrl+Shift+C');
+            return false;
+        }
+        
+        // Ctrl+U (View Source)
+        if (e.ctrlKey && e.keyCode === 85) {
+            e.preventDefault();
+            logViolation('Ctrl+U');
+            return false;
+        }
+        
+        // Ctrl+C (Copy)
+        if (e.ctrlKey && e.keyCode === 67 && !e.shiftKey) {
+            e.preventDefault();
+            logViolation('Ctrl+C');
+            return false;
+        }
+        
+        // Ctrl+X (Cut)
+        if (e.ctrlKey && e.keyCode === 88) {
+            e.preventDefault();
+            logViolation('Ctrl+X');
+            return false;
+        }
+        
+        // Ctrl+V (Paste)
+        if (e.ctrlKey && e.keyCode === 86) {
+            e.preventDefault();
+            logViolation('Ctrl+V');
+            return false;
+        }
+        
+        // Ctrl+P (Print)
+        if (e.ctrlKey && e.keyCode === 80) {
+            e.preventDefault();
+            logViolation('Ctrl+P');
+            return false;
+        }
+        
+        // Ctrl+S (Save)
+        if (e.ctrlKey && e.keyCode === 83) {
+            e.preventDefault();
+            logViolation('Ctrl+S');
+            return false;
+        }
+        
+        // F5 and Ctrl+R (Refresh) - already handled by beforeunload but block anyway
+        if (e.keyCode === 116 || (e.ctrlKey && e.keyCode === 82)) {
+            if (timerInterval !== null) {
+                e.preventDefault();
+                logViolation('refresh-attempt');
+                return false;
+            }
+        }
+    });
+    
+    // Detect if DevTools is open (additional check)
+    var devtoolsOpen = false;
+    var threshold = 160;
+    setInterval(function() {
+        if (!antiCheatEnabled) return;
+        
+        if (window.outerWidth - window.innerWidth > threshold || 
+            window.outerHeight - window.innerHeight > threshold) {
+            if (!devtoolsOpen) {
+                devtoolsOpen = true;
+                logViolation('devtools-open');
+            }
+        } else {
+            devtoolsOpen = false;
+        }
+    }, 1000);
+    
+    // Disable text selection (removed - allow left click and selection for highlighting)
+    
+    // Request fullscreen on page load
+    function requestFullscreen() {
+        var elem = document.documentElement;
+        if (elem.requestFullscreen) {
+            elem.requestFullscreen().catch(function(err) {
+                console.log('Fullscreen request failed:', err);
+            });
+        } else if (elem.webkitRequestFullscreen) { // Safari
+            elem.webkitRequestFullscreen();
+        } else if (elem.msRequestFullscreen) { // IE11
+            elem.msRequestFullscreen();
+        } else if (elem.mozRequestFullScreen) { // Firefox
+            elem.mozRequestFullScreen();
+        }
+    }
+    
+    // Exit fullscreen function
+    function exitFullscreen() {
+        if (document.exitFullscreen) {
+            document.exitFullscreen();
+        } else if (document.webkitExitFullscreen) { // Safari
+            document.webkitExitFullscreen();
+        } else if (document.msExitFullscreen) { // IE11
+            document.msExitFullscreen();
+        } else if (document.mozCancelFullScreen) { // Firefox
+            document.mozCancelFullScreen();
+        }
+    }
+    
+    // Try to enter fullscreen on page load
+    window.addEventListener('load', function() {
+        // Immediate fullscreen attempt
+        requestFullscreen();
+        
+        // Aggressive retry for mobile
+        setTimeout(function() {
+            if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+                requestFullscreen();
+            }
+        }, 100);
+        
+        setTimeout(function() {
+            if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+                requestFullscreen();
+            }
+        }, 500);
+    });
+    
+    // Aggressive mobile fullscreen triggers
+    var hasTriedFullscreen = false;
+    function tryFullscreenOnInteraction(e) {
+        requestFullscreen();
+        if (!hasTriedFullscreen) {
+            hasTriedFullscreen = true;
+            // Multiple retries after interaction
+            setTimeout(function() { requestFullscreen(); }, 50);
+            setTimeout(function() { requestFullscreen(); }, 200);
+        }
+    }
+    
+    // Attach to multiple interaction events
+    document.addEventListener('click', tryFullscreenOnInteraction);
+    document.addEventListener('touchstart', tryFullscreenOnInteraction);
+    document.addEventListener('touchend', tryFullscreenOnInteraction);
+    document.addEventListener('touchmove', tryFullscreenOnInteraction, { once: true });
+    document.addEventListener('scroll', tryFullscreenOnInteraction, { once: true });
+    
+    // Force fullscreen on DOMContentLoaded
+    document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(function() {
+            requestFullscreen();
+        }, 50);
+    });
+    
+    // Retry fullscreen when visibility changes (tab becomes active)
+    document.addEventListener('visibilitychange', function() {
+        if (!document.hidden && !document.fullscreenElement && !document.webkitFullscreenElement) {
+            requestFullscreen();
+            setTimeout(function() {
+                if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+                    requestFullscreen();
+                }
+            }, 200);
+        }
+    });
+    
+    // Monitor fullscreen exit and re-enter
+    document.addEventListener('fullscreenchange', function() {
+        if (!document.fullscreenElement) {
+            setTimeout(function() { requestFullscreen(); }, 100);
+        }
+    });
+    
+    document.addEventListener('webkitfullscreenchange', function() {
+        if (!document.webkitFullscreenElement) {
+            setTimeout(function() { requestFullscreen(); }, 100);
+        }
+    });
+
+    // Prevent accidental refresh
+    var allowNavigation = false; // Flag to allow back button navigation
+    
+    window.addEventListener('beforeunload', function (e) {
+        // Allow navigation if back button was clicked
+        if (allowNavigation) {
+            return;
+        }
+        // Only show warning if timer is running
+        if (timerInterval !== null) {
+            e.preventDefault();
+            e.returnValue = 'Are you sure you want to leave? Your progress will be lost.';
+            return 'Are you sure you want to leave? Your progress will be lost.';
+        }
+    });
+    
+    // Handle back button clicks - allow silent navigation
+    document.querySelectorAll('.btn-back').forEach(function(btn) {
+        btn.addEventListener('click', function(e) {
+            allowNavigation = true;
+        });
+    });
+
+    // Clear any cache storage on load
+    if ('caches' in window) {
+        caches.keys().then(function(names) {
+            for (let name of names) {
+                caches.delete(name);
+            }
+        });
+    }
+    
+    // Clear localStorage to reset timer and answers
+    localStorage.removeItem('parrots_timer');
+    localStorage.removeItem('parrots_answers');
+    
+    // Clear sessionStorage
+    sessionStorage.clear();
+
+    var timerInterval = null;
+    var elapsedSeconds = 0;
+    var fifteenMinuteWarningShown = false;
+    // Correct answers for the current tennis passage/questions.
+    // For flexibility we store arrays of acceptable normalized answers (case-insensitive).
+    // Note: answers are matched case-insensitively, but grammatical changes
+    // (singular/plural, tense changes) are NOT accepted unless explicitly listed.
+    // Load from external JS file if available, otherwise use defaults
+    var correctAnswers = (window.IELTS_READING_TEST && window.IELTS_READING_TEST.correctAnswers) || {
+        q1: ['FALSE'],
+        q2: ['FALSE'],
+        q3: ['NOT GIVEN'],
+        q4: ['FALSE'],
+        q5: ['NOT GIVEN'],
+        q6: ['TRUE'],
+        q7: ['TRUE'],
+        q8: ['PAINT'],
+        q9: ['TOPSPIN'],
+        q10: ['TRAINING'],
+        q11: ['INTESTINES','GUT'],
+        q12: ['WEIGHTS'],
+        q13: ['GRIPS']
+    };
+
+    var explanations = (window.IELTS_READING_TEST && window.IELTS_READING_TEST.explanations) || {
+        q1: 'The passage states Murray was regarded as a talented outsider five years earlier, not expected to be world number one (so statement is FALSE).',
+        q2: 'Murray\'s string change was subtle and went largely unnoticed compared with his coaching change (so FALSE that it attracted a lot of attention).',
+        q3: 'The passage does not say whether most top players take a professional stringer on tour, so there is no information (NOT GIVEN).',
+        q4: 'The Bryans use rackets that now weigh more than the average model, so it is FALSE that they are light in comparison (statement contradicts passage).',
+        q5: 'The passage does not claim Werner Fischer designed the spaghetti racket himself (no information), so NOT GIVEN.',
+        q6: 'The passage explicitly lists weather/climatic conditions as a factor players consider when changing string tension (TRUE).',
+        q7: 'The passage attributes Sampras\'s serving power partly to added lead weights on his rackets (TRUE).',
+        q8: 'The Bryans experimented with different kinds of paint on their rackets (passage: "even experimented with different kinds of paint").',
+        q9: 'The spaghetti-strung racket generated an excessive amount of topspin and was banned (passage: it created so much topspin).',
+        q10: 'The passage comments that racket changes can be as important as players\' training and diets (so the missing word is "training").',
+        q11: 'Earlier rackets used natural gut made from the outer layer of sheep or cow intestines — so "intestines" or "gut" are acceptable.',
+        q12: 'Pete Sampras had lead weights added to his rackets (so "weights" is the correct word).',
+        q13: 'Gonçalo Oliveira changed the grips on his racket handles (so "grips" is the correct word).' 
+    };
+
+    function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+    /* Friendly popup helper (non-blocking) */
+    function showFriendlyPopup(message, options) {
+        options = options || {};
+        var duration = typeof options.duration === 'number' ? options.duration : 3000;
+        var icon = options.icon || '⏰';
+
+        var container = document.getElementById('mini-popup-container');
+        if (!container) {
+            container = document.createElement('div');
+            container.id = 'mini-popup-container';
+            container.className = 'mini-popup-container';
+            document.body.appendChild(container);
+        }
+
+        var popup = document.createElement('div');
+        popup.className = 'mini-popup';
+        popup.innerHTML = '<div class="icon">' + icon + '</div><div class="message">' + message + '</div>';
+        container.appendChild(popup);
+
+        // Auto-dismiss after duration (fade-out animation)
+        setTimeout(function() {
+            popup.style.animation = 'popupFadeOut 400ms ease forwards';
+            setTimeout(function() {
+                if (popup.parentNode) popup.parentNode.removeChild(popup);
+            }, 420);
+        }, duration);
+    }
+
+    /* PDF generation and download */
+    function showDownloadSuccess() {
+        // create transparent centered overlay with green tick
+        var overlay = document.createElement('div');
+        overlay.className = 'download-success-overlay';
+        overlay.id = 'download-success-overlay';
+
+        var iconWrap = document.createElement('div');
+        iconWrap.className = 'download-success-icon';
+        iconWrap.innerHTML = '\u2714';
+        overlay.appendChild(iconWrap);
+
+        document.body.appendChild(overlay);
+        setTimeout(function() {
+            if (overlay && overlay.parentNode) {
+                overlay.parentNode.removeChild(overlay);
+            }
+        }, 3000);
+    }
+
+    // Reusable PDF builder: accepts optional content (passageHtml, q1to9Html, summaryHtml, correctAnswers)
+    function generatePDFFromData(options) {
+        options = options || {};
+        // Use html2canvas to create a pixel-perfect PDF from a hidden styled clone
+        try {
+            if (typeof html2canvas === 'undefined' || !window.jspdf) {
+                alert('Required PDF libraries not loaded.');
+                return;
+            }
+
+            var { jsPDF } = window.jspdf;
+
+            // Build a hidden printable area clone styled for PDF (do not modify main UI)
+            var pdfDiv = document.createElement('div');
+            pdfDiv.id = 'pdf-print-area';
+            // Set size close to A4 width in CSS pixels (approx 793px at 96dpi)
+            pdfDiv.style.position = 'absolute';
+            pdfDiv.style.left = '-9999px';
+            pdfDiv.style.top = '0';
+            pdfDiv.style.width = '793px';
+            // Use a soft beige background for PDF to reduce eye strain
+            pdfDiv.style.background = '#f5f1dc';
+            pdfDiv.style.color = '#111';
+            pdfDiv.style.padding = '12px';
+            pdfDiv.style.boxSizing = 'border-box';
+            pdfDiv.style.fontFamily = '"Times New Roman", Times, serif';
+            pdfDiv.style.fontSize = '18px';
+
+            // Header banner
+            var header = document.createElement('div');
+            header.style.background = '#C8102E';
+            header.style.color = '#fff';
+            header.style.padding = '18px 20px';
+            header.style.borderRadius = '4px';
+            header.style.marginBottom = '12px';
+            header.style.textAlign = 'center';
+            header.style.fontWeight = '700';
+            header.style.fontSize = '20px';
+            header.textContent = 'IELTS ACADEMIC READING';
+            pdfDiv.appendChild(header);
+
+            // Instructions
+            var instr = document.createElement('div');
+            instr.style.fontStyle = 'italic';
+            instr.style.marginBottom = '10px';
+            instr.style.fontSize = '11px';
+            instr.textContent = 'Instructions: Read the passage and answer the questions. Write your answers in the spaces provided. NO MORE THAN TWO WORDS AND/OR A NUMBER for questions 10-13.';
+            pdfDiv.appendChild(instr);
+
+            // Passage clone (first page) - larger font for readability
+            var passageClone = document.createElement('div');
+            passageClone.style.marginBottom = '18px';
+            passageClone.style.lineHeight = '1.6';
+            passageClone.style.fontSize = '18px';
+            // Use provided HTML or fall back to current DOM
+            var passageHtml = options.passageHtml;
+            if (!passageHtml) {
+                var passageEl = document.querySelector('.readingPassage');
+                if (passageEl) {
+                    var pc = passageEl.cloneNode(true);
+                    var removeEls = pc.querySelectorAll('input, select, textarea, button');
+                    removeEls.forEach(function(n){ n.parentNode && n.parentNode.removeChild(n); });
+                    passageHtml = pc.innerHTML;
+                } else {
+                    passageHtml = '';
+                }
+            }
+            passageClone.innerHTML = passageHtml;
+            pdfDiv.appendChild(passageClone);
+
+            // Insert Questions 1-9 on a separate page (cloned from DOM or provided)
+            var qAllPage = document.createElement('div');
+            qAllPage.style.pageBreakBefore = 'always';
+            var qAllContainer = document.createElement('div');
+            qAllContainer.style.background = 'rgba(173,216,230,0.04)';
+            qAllContainer.style.padding = '14px';
+            qAllContainer.style.borderRadius = '6px';
+            qAllContainer.style.marginTop = '6px';
+            qAllContainer.style.boxSizing = 'border-box';
+            qAllContainer.style.fontSize = '18px';
+
+            var qAllTitle = document.createElement('div');
+            qAllTitle.style.fontWeight = '700';
+            qAllTitle.style.fontSize = '16px';
+            qAllTitle.style.marginBottom = '8px';
+            qAllTitle.textContent = 'Questions 1-9';
+            qAllContainer.appendChild(qAllTitle);
+
+            if (options.q1to9Html) {
+                var wrapper = document.createElement('div');
+                wrapper.innerHTML = options.q1to9Html;
+                qAllContainer.appendChild(wrapper);
+            } else {
+                for (var qi = 1; qi <= 9; qi++) {
+                    // Insert instruction box before Questions 1-6 (once at start)
+                    if (qi === 1) {
+                        var instrBox1 = document.createElement('div');
+                        instrBox1.style.background = '#E8F4FF';
+                        instrBox1.style.border = '1px solid #BEE1FF';
+                        instrBox1.style.padding = '10px';
+                        instrBox1.style.borderRadius = '6px';
+                        instrBox1.style.margin = '6px 0 12px';
+                        instrBox1.style.fontStyle = 'normal';
+                        instrBox1.style.fontSize = '14px';
+                        instrBox1.innerText = 'Questions 1-6\nReading Passage has ten paragraphs A-J\nWhich paragraph contains the following information?\nWrite the correct letter, A-J in boxes 1-6 on your answer sheet';
+                        qAllContainer.appendChild(instrBox1);
+                    }
+
+                    // Insert instruction box before Questions 7-9
+                    if (qi === 7) {
+                        var instrBox2 = document.createElement('div');
+                        instrBox2.style.background = '#E8F4FF';
+                        instrBox2.style.border = '1px solid #BEE1FF';
+                        instrBox2.style.padding = '10px';
+                        instrBox2.style.borderRadius = '6px';
+                        instrBox2.style.margin = '12px 0 8px';
+                        instrBox2.style.fontStyle = 'normal';
+                        instrBox2.style.fontSize = '14px';
+                        instrBox2.innerText = 'Questions 7-9\nChoose the correct letter A, B, C, or D\nWrite the correct letter in boxes 7-9 on your answer sheet';
+                        qAllContainer.appendChild(instrBox2);
+                    }
+
+                    var qcont = document.getElementById('q' + qi + '-container') || document.getElementById('q' + qi + '');
+                    if (!qcont) continue;
+                    var cloneQ = qcont.cloneNode(true);
+                    var removeEls = cloneQ.querySelectorAll('input, select, textarea, button');
+                    removeEls.forEach(function(n){ n.parentNode && n.parentNode.removeChild(n); });
+                    var qblk = document.createElement('div');
+                    qblk.style.margin = '8px 0';
+                    qblk.style.lineHeight = '1.6';
+                    qblk.style.fontSize = '18px';
+                    qblk.innerText = cloneQ.innerText || cloneQ.textContent || '';
+                    qAllContainer.appendChild(qblk);
+                }
+            }
+            qAllPage.appendChild(qAllContainer);
+            pdfDiv.appendChild(qAllPage);
+
+            // Questions sheet - separate page with light-blue transparent container
+            var qPage = document.createElement('div');
+            qPage.style.pageBreakBefore = 'always';
+
+            var qContainer = document.createElement('div');
+            qContainer.style.background = 'rgba(173,216,230,0.12)';
+            qContainer.style.padding = '18px';
+            qContainer.style.borderRadius = '8px';
+            qContainer.style.marginTop = '8px';
+            qContainer.style.boxSizing = 'border-box';
+
+            // Italic instructions for Questions 10-13
+            var qInstr = document.createElement('div');
+            qInstr.style.fontStyle = 'italic';
+            qInstr.style.marginBottom = '10px';
+            qInstr.style.whiteSpace = 'pre-line';
+            qInstr.style.fontSize = '16px';
+            qInstr.textContent = 'Questions 10-13\nComplete the summary below\nChoose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for\neach answer.\nWrite your answers in boxes 10-13 on your answer sheet';
+            qContainer.appendChild(qInstr);
+
+            // For Questions 10-13 (summary/notes) try to clone the current DOM block
+            // so the PDF reflects the active passage/questions (tennis racket block).
+            if (options.summaryHtml) {
+                var wrap = document.createElement('div');
+                wrap.innerHTML = options.summaryHtml;
+                qContainer.appendChild(wrap);
+            } else {
+                // Try to find the block that contains q8..q13 in the live DOM
+                var q8el = document.getElementById('q8-container');
+                var appended = false;
+                if (q8el) {
+                    // Climb ancestors until we find a parent that also contains q13
+                    var common = q8el;
+                    while (common && !common.querySelector('#q13-container')) {
+                        common = common.parentElement;
+                    }
+                    if (common) {
+                        var cloneSummary = common.cloneNode(true);
+                        // Replace input/select/textarea/button elements with visible blank lines
+                        var replaceEls = cloneSummary.querySelectorAll('input, select, textarea, button');
+                        replaceEls.forEach(function(n){
+                            var span = document.createElement('span');
+                            span.style.display = 'inline-block';
+                            span.style.minWidth = '140px';
+                            span.style.borderBottom = '1px dotted #000';
+                            span.style.margin = '0 6px';
+                            span.style.verticalAlign = 'middle';
+                            span.innerHTML = '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
+                            if (n.parentNode) n.parentNode.replaceChild(span, n);
+                        });
+                        // Remove any interactive attributes or extraneous classes
+                        var removeInteractive = cloneSummary.querySelectorAll('[data-toggle], .collapse');
+                        removeInteractive.forEach(function(el){ el.removeAttribute('data-toggle'); el.classList.remove('collapse'); });
+                        qContainer.appendChild(cloneSummary);
+                        appended = true;
+                    }
+                }
+                // Fallback: if no tennis block found, keep a simple placeholder text
+                if (!appended) {
+                    var pFallback = document.createElement('p');
+                    pFallback.style.margin = '8px 0';
+                    pFallback.textContent = 'Complete the summary below using words from the passage.';
+                    qContainer.appendChild(pFallback);
+                }
+            }
+
+            qPage.appendChild(qContainer);
+            pdfDiv.appendChild(qPage);
+
+            // Optionally include answer sheet and answer key pages.
+            // By default these are not added to the PDF to avoid exposing answers.
+            if (options && options.includeAnswerSheet) {
+                // Blank Answer sheet (separate page) for candidates to write on
+                var ansPage = document.createElement('div');
+                ansPage.style.pageBreakBefore = 'always';
+                var ansContainer = document.createElement('div');
+                ansContainer.style.background = 'rgba(173,216,230,0.12)';
+                ansContainer.style.padding = '18px';
+                ansContainer.style.borderRadius = '8px';
+                ansContainer.style.marginTop = '8px';
+
+                var ansTitle = document.createElement('div');
+                ansTitle.style.fontSize = '18px';
+                ansTitle.style.fontWeight = '700';
+                ansTitle.style.marginBottom = '10px';
+                ansTitle.textContent = 'Answer Sheet';
+                ansContainer.appendChild(ansTitle);
+
+                var ansList = document.createElement('div');
+                ansList.style.fontSize = '18px';
+                ansList.style.lineHeight = '2.0';
+                // Provide blank lines for answers 1-13 (no correct answers shown)
+                for (var a=1; a<=13; a++) {
+                    var row = document.createElement('div');
+                    row.style.margin = '10px 0';
+                    row.innerHTML = '<strong>' + a + '.</strong> ' + '&nbsp;_____________________________';
+                    ansList.appendChild(row);
+                }
+                ansContainer.appendChild(ansList);
+                ansPage.appendChild(ansContainer);
+                pdfDiv.appendChild(ansPage);
+
+                // Answer Key page (two columns) - appears after the blank answer sheet
+                var keyPage = document.createElement('div');
+                keyPage.style.pageBreakBefore = 'always';
+                var keyContainer = document.createElement('div');
+                keyContainer.style.background = 'rgba(240,248,255,0.06)';
+                keyContainer.style.padding = '18px';
+                keyContainer.style.borderRadius = '8px';
+                keyContainer.style.marginTop = '8px';
+                keyContainer.style.boxSizing = 'border-box';
+
+                var keyTitle = document.createElement('div');
+                keyTitle.style.fontSize = '18px';
+                keyTitle.style.fontWeight = '700';
+                keyTitle.style.marginBottom = '10px';
+                keyTitle.textContent = 'Answer Key';
+                keyContainer.appendChild(keyTitle);
+
+                // Two-column layout
+                var cols = document.createElement('div');
+                cols.style.display = 'flex';
+                cols.style.justifyContent = 'space-between';
+                cols.style.columnGap = '20px';
+
+                var leftCol = document.createElement('div');
+                leftCol.style.flex = '1';
+                leftCol.style.marginRight = '10px';
+                var rightCol = document.createElement('div');
+                rightCol.style.flex = '1';
+
+                var keyData = options.correctAnswers || (window.correctAnswers || {});
+
+                // Fill left column with Q1..Q7, right with Q8..Q13
+                for (var i = 1; i <= 7; i++) {
+                    var k = 'q' + i;
+                    var v = (keyData && keyData[k]) ? keyData[k] : '';
+                    var r = document.createElement('div');
+                    r.style.margin = '8px 0';
+                    r.style.fontSize = '18px';
+                    r.innerHTML = '<strong>' + i + '.</strong> ' + '<span style="margin-left:8px;">' + v + '</span>';
+                    leftCol.appendChild(r);
+                }
+                for (var j = 8; j <= 13; j++) {
+                    var k2 = 'q' + j;
+                    var v2 = (keyData && keyData[k2]) ? keyData[k2] : '';
+                    var r2 = document.createElement('div');
+                    r2.style.margin = '8px 0';
+                    r2.style.fontSize = '18px';
+                    r2.innerHTML = '<strong>' + j + '.</strong> ' + '<span style="margin-left:8px;">' + v2 + '</span>';
+                    rightCol.appendChild(r2);
+                }
+
+                cols.appendChild(leftCol);
+                cols.appendChild(rightCol);
+                keyContainer.appendChild(cols);
+                keyPage.appendChild(keyContainer);
+                pdfDiv.appendChild(keyPage);
+            }
+
+            document.body.appendChild(pdfDiv);
+
+            // Render with html2canvas at high scale for quality
+            html2canvas(pdfDiv, { scale: 2, useCORS: true, backgroundColor: '#f5f1dc' }).then(function(canvas) {
+                try {
+                    var pdf = new jsPDF('p', 'pt', 'a4');
+                    var pageW = pdf.internal.pageSize.getWidth();
+                    var pageH = pdf.internal.pageSize.getHeight();
+                    var margin = 24; // left/right margin (reduced)
+                    var topMargin = 36; // top safe area (reduced)
+                    var bottomMargin = 48; // bottom safe area (reduced to give more room for content)
+
+                    var imgWidth = pageW - margin * 2;
+                    var canvasWidth = canvas.width;
+                    var canvasHeight = canvas.height;
+                    var ratio = imgWidth / canvasWidth;
+                    var availableHeight = pageH - topMargin - bottomMargin;
+                    var imgHeight = canvasHeight * ratio;
+
+                    // helper to draw page-number box (blue border, orange text)
+                    function drawPageNumber(pdfDoc, pageNum) {
+                        var rectW = 64; // slightly narrower
+                        var rectH = 20; // slightly shorter so it covers less vertical space
+                        var rectX = (pageW - rectW) / 2;
+                        // place the box very close to the page bottom so it does not overlap content
+                        var rectY = pageH - rectH - 8; // 8pt gap from bottom edge
+                        // Light creamy border (matches PDF content beige) to keep contrast gentle
+                        pdfDoc.setDrawColor(245,241,220); // #f5f1dc (light cream)
+                        pdfDoc.setLineWidth(0.5); // very thin border
+                        pdfDoc.rect(rectX, rectY, rectW, rectH, 'S');
+                        // Orange page number text, centered
+                        pdfDoc.setFontSize(12);
+                        pdfDoc.setTextColor(255,140,0);
+                        // center text horizontally; adjust vertical offset slightly for visual centering
+                        pdfDoc.text(String(pageNum), pageW / 2, rectY + rectH / 2 + 4, { align: 'center' });
+                        // reset text color for any following content
+                        pdfDoc.setTextColor(0, 0, 0);
+                    }
+
+                    // If fits in one page
+                    if (imgHeight <= availableHeight) {
+                        var imgData = canvas.toDataURL('image/jpeg', 0.95);
+                        // Use a beige page background so content area reaches bottom,
+                        // then draw a thin Tiffany-like border so the page still has the decorative frame.
+                        pdf.setFillColor(245,241,220); // beige background (#f5f1dc)
+                        pdf.rect(0, 0, pageW, pageH, 'F');
+                        // Decorative teal border (thin) inset slightly so it doesn't overlap content
+                        pdf.setDrawColor(10,186,181);
+                        pdf.setLineWidth(2); // thicker decorative border
+                        var inset = 8;
+                        pdf.rect(inset, inset, pageW - inset * 2, pageH - inset * 2, 'S');
+                        // place image with top/bottom safe margins
+                        pdf.addImage(imgData, 'JPEG', margin, topMargin, imgWidth, imgHeight);
+                        // page number
+                        drawPageNumber(pdf, 1);
+                    } else {
+                        // Split into multiple pages using availableHeight
+                        var sliceHeight = Math.floor(availableHeight / ratio);
+                        var y = 0;
+                        var pageNum = 1;
+                        while (y < canvasHeight) {
+                            var tmpCanvas = document.createElement('canvas');
+                            tmpCanvas.width = canvasWidth;
+                            tmpCanvas.height = Math.min(sliceHeight, canvasHeight - y);
+                            var ctx = tmpCanvas.getContext('2d');
+                            ctx.drawImage(canvas, 0, y, canvasWidth, tmpCanvas.height, 0, 0, canvasWidth, tmpCanvas.height);
+                            var img = tmpCanvas.toDataURL('image/jpeg', 0.95);
+                            var h = tmpCanvas.height * ratio;
+                            // Use a beige page background so content area reaches bottom,
+                            // then draw a thin Tiffany-like border so the page still has the decorative frame.
+                            pdf.setFillColor(245,241,220);
+                            pdf.rect(0, 0, pageW, pageH, 'F');
+                            pdf.setDrawColor(10,186,181);
+                            pdf.setLineWidth(2); // thicker decorative border
+                            var inset = 6;
+                            pdf.rect(inset, inset, pageW - inset * 2, pageH - inset * 2, 'S');
+                            pdf.addImage(img, 'JPEG', margin, topMargin, imgWidth, h);
+                            // draw page number in bottom margin
+                            drawPageNumber(pdf, pageNum);
+                            y += sliceHeight;
+                            if (y < canvasHeight) {
+                                pdf.addPage();
+                            }
+                            pageNum++;
+                        }
+                    }
+
+                    // Save file
+                    pdf.save(options.filename || 'IELTS_Academic_Reading.pdf');
+                    // cleanup
+                    setTimeout(function() { if (pdfDiv && pdfDiv.parentNode) pdfDiv.parentNode.removeChild(pdfDiv); }, 300);
+                    showDownloadSuccess();
+                } catch (err) {
+                    console.error('PDF creation error', err);
+                    if (pdfDiv && pdfDiv.parentNode) pdfDiv.parentNode.removeChild(pdfDiv);
+                    alert('Failed to create PDF.');
+                }
+            }).catch(function(err){
+                console.error('html2canvas error', err);
+                if (pdfDiv && pdfDiv.parentNode) pdfDiv.parentNode.removeChild(pdfDiv);
+                alert('Failed to render PDF content.');
+            });
+        } catch (e) {
+            console.error('generatePDF exception', e);
+            alert('Failed to generate PDF.');
+        }
+    }
+
+    // Backwards-compatible wrapper: generates PDF from current DOM
+    function generatePDF() {
+        generatePDFFromData();
+    }
+
+    // Expose the reusable builder for future mocks
+    window.generatePDFFromData = generatePDFFromData;
+
+    
+
+    function renderTime() {
+        var m = Math.floor(elapsedSeconds / 60);
+        var s = elapsedSeconds % 60;
+        var t = pad(m) + ':' + pad(s);
+        
+        // Update all stopwatch elements (desktop and mobile)
+        var timeElements = document.querySelectorAll('#stopwatch time');
+        for (var i = 0; i < timeElements.length; i++) {
+            timeElements[i].textContent = t;
+        }
+        
+        var hidden = document.querySelector('input[name="t"]');
+        if (hidden) hidden.value = t;
+        
+        var clockDivs = document.querySelectorAll('.clock');
+        
+        // 15 minutes (900 seconds) - show warning and turn red
+        if (elapsedSeconds === 900 && !fifteenMinuteWarningShown) {
+            fifteenMinuteWarningShown = true;
+            // Non-blocking friendly popup (auto-dismisses)
+            try {
+                showFriendlyPopup('⏰ 5 minutes remaining — keep going!', { duration: 3000, icon: '⏰' });
+            } catch (e) {
+                // Fallback to alert if something goes wrong
+                try { alert('Time Alert: You have 5 minutes remaining!'); } catch (err) { /* ignore */ }
+            }
+            for (var j = 0; j < clockDivs.length; j++) {
+                clockDivs[j].classList.add('timer-warning');
+            }
+        }
+        
+        // 20 minutes (1200 seconds) - overtime animation
+        if (elapsedSeconds >= 1200) {
+            for (var k = 0; k < clockDivs.length; k++) {
+                if (!clockDivs[k].classList.contains('timer-overtime')) {
+                    clockDivs[k].classList.add('timer-overtime');
+                    clockDivs[k].classList.remove('timer-warning');
+                }
+            }
+        }
+    }
+
+    function startTimer() {
+        elapsedSeconds = 0;
+        fifteenMinuteWarningShown = false;
+        var saved = window.localStorage.getItem('parrots_timer');
+        if (saved) {
+            var n = parseInt(saved, 10);
+            if (!isNaN(n)) {
+                elapsedSeconds = n;
+                // Check if warning already passed
+                if (elapsedSeconds > 900) {
+                    fifteenMinuteWarningShown = true;
+                }
+            }
+        }
+        renderTime();
+        timerInterval = window.setInterval(function () {
+            elapsedSeconds++;
+            window.localStorage.setItem('parrots_timer', elapsedSeconds.toString());
+            renderTime();
+        }, 1000);
+    }
+
+    function stopTimer() {
+        if (timerInterval) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+        }
+    }
+
+    function getAnswer(id) {
+        if (id >= 1 && id <= 7) {
+            var sel = document.getElementById('q' + id);
+            return sel ? sel.value.trim() : '';
+        }
+        if (id >= 8 && id <= 13) {
+            var txt = document.getElementById('q' + id);
+            return txt ? txt.value.trim() : '';
+        }
+        return '';
+    }
+
+    function setAnswerNavState(id) {
+        var ans = getAnswer(id);
+        var nav = document.getElementById('navq' + id);
+        if (!nav) return;
+        nav.classList.remove('answered', 'unanswered');
+        if (ans) {
+            nav.classList.add('answered');
+        } else {
+            nav.classList.add('unanswered');
+        }
+    }
+
+    function syncAllNavStates() {
+        // Get question range for current passage
+        var range = getQuestionRangeForPassage(currentPassageNum || 1);
+        for (var i = range.start; i <= range.end; i++) {
+            setAnswerNavState(i);
+        }
+    }
+    
+    // Get question range for a given passage
+    function getQuestionRangeForPassage(passageNum) {
+        // Passage 1: 1-13, Passage 2: 14-26, Passage 3: 27-40
+        var ranges = {
+            1: { start: 1, end: 13 },
+            2: { start: 14, end: 26 },
+            3: { start: 27, end: 40 }
+        };
+        return ranges[passageNum] || ranges[1];
+    }
+    
+    // Update question navigation buttons for current passage
+    function updateQuestionNavButtons(passageNum) {
+        var container = document.getElementById('questionNavButtons');
+        if (!container) return;
+        
+        var range = getQuestionRangeForPassage(passageNum);
+        var html = '';
+        
+        for (var i = range.start; i <= range.end; i++) {
+            html += '<li onclick="jump(\'q' + i + '\')" id="navq' + i + '"><a aria-label="Question ' + i + '">' + i + '</a></li>';
+        }
+        
+        container.innerHTML = html;
+        syncAllNavStates();
+    }
+
+    function saveAnswers() {
+        var data = {};
+        for (var i = 1; i <= 13; i++) {
+            data['q' + i] = getAnswer(i);
+        }
+        window.localStorage.setItem('parrots_answers', JSON.stringify(data));
+    }
+
+    function restoreAnswers() {
+        var raw = window.localStorage.getItem('parrots_answers');
+        if (!raw) return;
+        try {
+            var data = JSON.parse(raw);
+            for (var i = 1; i <= 13; i++) {
+                var key = 'q' + i;
+                if (!data.hasOwnProperty(key)) continue;
+                var val = data[key];
+                if (i >= 1 && i <= 7) {
+                    var sel = document.getElementById(key);
+                    if (sel) sel.value = val || '';
+                } else {
+                    var txt = document.getElementById(key);
+                    if (txt) {
+                        txt.value = val || '';
+                        // Auto-resize text inputs after restoring
+                        if (val) {
+                            txt.classList.add('filled');
+                            autoResizeInput(txt);
+                        } else {
+                            txt.classList.remove('filled');
+                        }
+                    }
+                }
+            }
+        } catch(e) {
+            console.warn('Could not parse saved answers', e);
+        }
+    }
+
+    function clearSaved() {
+        window.localStorage.removeItem('parrots_answers');
+        window.localStorage.removeItem('parrots_timer');
+    }
+
+    function buildReview() {
+        for (var i = 1; i <= 13; i++) {
+            var txt = document.getElementById('txtq' + i);
+            if (txt) {
+                txt.value = getAnswer(i);
+            }
+        }
+    }
+
+    function jump(idStr) {
+        var qid = idStr;
+        var el = document.getElementById(qid);
+        if (!el) return;
+        
+        // Remove previous highlights
+        var prevHighlighted = document.querySelectorAll('.question-highlight-animation');
+        prevHighlighted.forEach(function(elem) {
+            elem.classList.remove('question-highlight-animation');
+        });
+        
+        // Find the container element first
+        var targetElement = document.getElementById(qid + '-container');
+        if (!targetElement) {
+            targetElement = el.closest('p') || el.closest('div') || el;
+        }
+        
+        // Find the correct scrolling container
+        var container = document.querySelector('.exam-content');
+        
+        // On mobile, the scrolling container is .panel-right
+        if (window.innerWidth <= 768) {
+            container = document.querySelector('.panel-right');
+        }
+        
+        if (container && targetElement) {
+            // Calculate the position relative to the scrolling container
+            var containerRect = container.getBoundingClientRect();
+            var targetRect = targetElement.getBoundingClientRect();
+            var offset = targetRect.top - containerRect.top + container.scrollTop - 80;
+            
+            container.scrollTo({
+                top: offset,
+                behavior: 'smooth'
+            });
+            
+            // Add highlight animation after scroll
+            setTimeout(function() {
+                if (targetElement) {
+                    targetElement.classList.add('question-highlight-animation');
+                    
+                    // Remove animation class after it completes
+                    setTimeout(function() {
+                        targetElement.classList.remove('question-highlight-animation');
+                    }, 2000);
+                }
+            }, 300);
+        } else {
+            window.scrollTo({ 
+                top: el.getBoundingClientRect().top + window.pageYOffset - 120, 
+                behavior: 'smooth' 
+            });
+        }
+    }
+    window.jump = jump;
+
+    function evaluate() {
+        stopTimer();
+        var answers = {};
+        var total = 13;
+        var score = 0;
+        var rows = '';
+        // Helper to normalize answers: trim, uppercase, convert digits to words and vice-versa where reasonable
+        function normalizeForCompare(s) {
+            if (!s && s !== 0) return '';
+            var t = String(s).trim().toUpperCase();
+            // replace multiple spaces and punctuation
+            t = t.replace(/[\u2018\u2019\u201C\u201D]/g, "");
+            t = t.replace(/[^A-Z0-9\s\-]/g, '');
+            t = t.replace(/\s+/g, ' ');
+            return t;
+        }
+
+        // Small map to accept both digit and word forms for 1-20 (common cases)
+        var numberWords = {
+            '0':'ZERO','1':'ONE','2':'TWO','3':'THREE','4':'FOUR','5':'FIVE','6':'SIX','7':'SEVEN','8':'EIGHT','9':'NINE','10':'TEN',
+            '11':'ELEVEN','12':'TWELVE','13':'THIRTEEN','14':'FOURTEEN','15':'FIFTEEN','16':'SIXTEEN','17':'SEVENTEEN','18':'EIGHTEEN','19':'NINETEEN','20':'TWENTY'
+        };
+
+        function equivalents(a) {
+            // return array of normalized equivalents for a value a (string)
+            var x = normalizeForCompare(a);
+            var results = [x];
+            // if x is a number string, also add its word form
+            var digits = x.match(/^\d+$/);
+            if (digits) {
+                var w = numberWords[digits[0]];
+                if (w) results.push(w);
+            }
+            // if x is a number word, also add its digit form
+            for (var k in numberWords) {
+                if (numberWords[k] === x) {
+                    results.push(k);
+                }
+            }
+            return results;
+        }
+
+        for (var i = 1; i <= 13; i++) {
+            var key = 'q' + i;
+            var userAns = getAnswer(i) || '';
+            answers[key] = userAns;
+            var normalizedUser = normalizeForCompare(userAns);
+            var acceptable = correctAnswers[key] || [];
+            // normalize acceptable answers
+            var acceptableNorm = acceptable.map(normalizeForCompare);
+
+            var ok = false;
+            // direct match
+            if (acceptableNorm.indexOf(normalizedUser) !== -1) ok = true;
+            // check equivalence sets (digits vs words)
+            if (!ok) {
+                var userEquiv = equivalents(userAns);
+                for (var ai = 0; ai < acceptableNorm.length; ai++) {
+                    var acc = acceptableNorm[ai];
+                    var accEquiv = equivalents(acc);
+                    // if any overlap between userEquiv and accEquiv
+                    if (userEquiv.some(function(v){ return accEquiv.indexOf(v) !== -1; })) {
+                        ok = true; break;
+                    }
+                }
+            }
+
+            if (ok) score++;
+            rows += '<tr>'
+                 + '<td>' + i + '</td>'
+                 + '<td style="' + (ok ? '' : 'color: #dc3545; font-weight: bold;') + '">' + (userAns || '<em>(blank)</em>') + '</td>'
+                 + '<td style="color: #28a745; font-weight: bold;">' + (Array.isArray(correctAnswers[key]) ? correctAnswers[key].join(', ') : correctAnswers[key]) + '</td>'
+                 + '</tr>';
+        }
+        var tbody = document.querySelector('#resultTableBody');
+        if (tbody) tbody.innerHTML = rows;
+        var scoreSpan = document.getElementById('scoreText');
+        if (scoreSpan) scoreSpan.textContent = score + ' / ' + total;
+        var timeSpan = document.getElementById('finalTime');
+        if (timeSpan) {
+            var t = document.querySelector('#stopwatch time');
+            timeSpan.textContent = t ? t.textContent : '';
+        }
+        var resultModal = document.getElementById('resultModal');
+        if (resultModal && typeof $ !== 'undefined') {
+            $('#resultModal').modal('show');
+        } else {
+            alert('Your score: ' + score + ' / ' + total);
+        }
+    }
+    
+    function showSolutions() {
+        var solutionsHtml = '';
+        for (var i = 1; i <= 13; i++) {
+            var key = 'q' + i;
+            var userAns = getAnswer(i) || '<em>(blank)</em>';
+            var correctAns = correctAnswers[key] || [];
+            var explanation = explanations[key] || 'No explanation available.';
+            // Determine correctness using the same logic as evaluate()
+            var normalizedUser = (getAnswer(i) || '').toString().trim();
+            function normalizeForCompareLocal(s) { if (!s && s !== 0) return ''; var t = String(s).trim().toUpperCase(); t = t.replace(/[\u2018\u2019\u201C\u201D]/g, ""); t = t.replace(/[^A-Z0-9\s\-]/g, ''); t = t.replace(/\s+/g, ' '); return t; }
+            var userNorm = normalizeForCompareLocal(normalizedUser);
+            var acceptable = (Array.isArray(correctAns) ? correctAns : [correctAns]).map(normalizeForCompareLocal);
+            var isCorrect = acceptable.indexOf(userNorm) !== -1;
+            // digit-word equivalence check
+            if (!isCorrect) {
+                var numberWordsLocal = { '0':'ZERO','1':'ONE','2':'TWO','3':'THREE','4':'FOUR','5':'FIVE','6':'SIX','7':'SEVEN','8':'EIGHT','9':'NINE','10':'TEN','11':'ELEVEN','12':'TWELVE','13':'THIRTEEN','14':'FOURTEEN','15':'FIFTEEN','16':'SIXTEEN','17':'SEVENTEEN','18':'EIGHTEEN','19':'NINETEEN','20':'TWENTY' };
+                function equivalentsLocal(a) { var x = normalizeForCompareLocal(a); var res = [x]; var digits = x.match(/^\d+$/); if (digits) { var w = numberWordsLocal[digits[0]]; if (w) res.push(w); } for (var k in numberWordsLocal) { if (numberWordsLocal[k] === x) res.push(k); } return res; }
+                var uEq = equivalentsLocal(normalizedUser);
+                for (var ai=0; ai<acceptable.length && !isCorrect; ai++) {
+                    var accEq = equivalentsLocal(acceptable[ai]);
+                    if (uEq.some(function(v){ return accEq.indexOf(v) !== -1; })) isCorrect = true;
+                }
+            }
+            
+            solutionsHtml += '<div style="margin-bottom: 25px; padding: 15px; background-color: ' + (isCorrect ? '#d4edda' : '#f8d7da') + '; border-left: 4px solid ' + (isCorrect ? '#28a745' : '#dc3545') + '; border-radius: 4px;">';
+            solutionsHtml += '<h4 style="margin-top: 0; color: ' + (isCorrect ? '#155724' : '#721c24') + ';">';
+            solutionsHtml += '<i class="fa fa-' + (isCorrect ? 'check-circle' : 'times-circle') + '"></i> Question ' + i + ' - ' + (isCorrect ? 'Correct' : 'Incorrect');
+            solutionsHtml += '</h4>';
+            solutionsHtml += '<p style="margin: 8px 0;"><strong>Your Answer:</strong> ' + userAns + '</p>';
+            solutionsHtml += '<p style="margin: 8px 0;"><strong>Correct Answer:</strong> <span style="color: #28a745; font-weight: bold;">' + correctAns + '</span></p>';
+            solutionsHtml += '<p style="margin: 8px 0;"><strong>Explanation:</strong></p>';
+            solutionsHtml += '<p style="margin: 8px 0; color: #555;">' + explanation + '</p>';
+            solutionsHtml += '</div>';
+        }
+        
+        var solutionsBody = document.getElementById('solutionsBody');
+        if (solutionsBody) {
+            solutionsBody.innerHTML = solutionsHtml;
+        }
+        
+        if (typeof $ !== 'undefined') {
+            $('#resultModal').modal('hide');
+            $('#solutionsModal').modal('show');
+        }
+    }
+
+    function attachEvents() {
+        for (var i = 1; i <= 7; i++) {
+            (function (idx) {
+                var sel = document.getElementById('q' + idx);
+                if (!sel) return;
+                sel.addEventListener('change', function () {
+                    setAnswerNavState(idx);
+                    saveAnswers();
+                });
+            })(i);
+        }
+        // Questions 8-13 are compact text inputs (auto-expand)
+        for (var m = 8; m <= 13; m++) {
+            (function (idx) {
+                var txt = document.getElementById('q' + idx);
+                if (!txt) return;
+                // Use gtb to handle filled state, autosize, and saving
+                txt.addEventListener('input', function () {
+                    try { gtb(this); } catch(e) { setAnswerNavState(idx); saveAnswers(); }
+                });
+                // Initial resize if there is prefilled value
+                if (txt.value && txt.value.trim() !== '') {
+                    txt.classList.add('filled');
+                    autoResizeInput(txt);
+                }
+            })(m);
+        }
+
+        var reviewBtn = document.querySelector('.btn[data-target="#myModal"]');
+        if (reviewBtn && typeof $ !== 'undefined') {
+            $('#myModal').on('show.bs.modal', function () {
+                buildReview();
+            });
+        }
+
+        var retakeBtns = document.querySelectorAll('.btnRetake');
+        retakeBtns.forEach(function (b) {
+            b.addEventListener('click', function () {
+                if (confirm('Retake the test and clear all your answers?')) {
+                    clearSaved();
+                    window.location.reload();
+                }
+            });
+        });
+
+        var submitBtns = document.querySelectorAll('.btnSubmit');
+        submitBtns.forEach(function (b) {
+            b.addEventListener('click', function () {
+                if (typeof $ !== 'undefined') {
+                    $('#confirmSubmit').modal('hide');
+                }
+                evaluate();
+            });
+        });
+        
+        // Solutions button event
+        var solutionsBtn = document.getElementById('btnShowSolutions');
+        if (solutionsBtn) {
+            solutionsBtn.addEventListener('click', function() {
+                showSolutions();
+            });
+        }
+
+        var zoomBtn = document.getElementById('btnZoomText');
+        var zoomBtn2 = document.getElementById('btnZoomText2');
+        
+        function handleZoom(btn) {
+            if (btn) {
+                btn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    var container = document.querySelector('.panel-container');
+                    var currentLevel = parseInt(btn.getAttribute('data-zoom-level') || '0');
+                    var indicator = btn.querySelector('.zoom-level-indicator');
+                    
+                    // Remove all zoom classes
+                    container.classList.remove('zoom-level-1', 'zoom-level-2', 'zoom-level-3');
+                    
+                    // Cycle through levels: 0 -> 1 -> 2 -> 3 -> 0
+                    currentLevel = (currentLevel + 1) % 4;
+                    
+                    // Apply new zoom level
+                    if (currentLevel > 0) {
+                        container.classList.add('zoom-level-' + currentLevel);
+                        indicator.textContent = currentLevel;
+                    }
+                    
+                    btn.setAttribute('data-zoom-level', currentLevel);
+                    
+                    // Sync both zoom buttons
+                    if (zoomBtn && zoomBtn !== btn) {
+                        zoomBtn.setAttribute('data-zoom-level', currentLevel);
+                        var ind = zoomBtn.querySelector('.zoom-level-indicator');
+                        if (ind) ind.textContent = currentLevel || '';
+                    }
+                    if (zoomBtn2 && zoomBtn2 !== btn) {
+                        zoomBtn2.setAttribute('data-zoom-level', currentLevel);
+                        var ind = zoomBtn2.querySelector('.zoom-level-indicator');
+                        if (ind) ind.textContent = currentLevel || '';
+                    }
+                });
+            }
+        }
+        
+        handleZoom(zoomBtn);
+        handleZoom(zoomBtn2);
+        
+        // Download PDF buttons
+        var dlBtn = document.getElementById('btnDownloadPdf');
+        if (dlBtn) {
+            dlBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                generatePDF();
+            });
+        }
+        var dlBtn2 = document.getElementById('btnDownloadPdf2');
+        if (dlBtn2) {
+            dlBtn2.addEventListener('click', function(e) {
+                e.preventDefault();
+                generatePDF();
+            });
+        }
+        
+        // Theme toggle functionality
+        var themeBtn = document.getElementById('btnThemeToggle');
+        var themeBtn2 = document.getElementById('btnThemeToggle2');
+        
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            // Save preference
+            var isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('darkMode', isDark ? 'enabled' : 'disabled');
+        }
+        
+        // Load saved theme preference
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            document.body.classList.add('dark-mode');
+        }
+        
+        if (themeBtn) {
+            themeBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                toggleTheme();
+            });
+        }
+        
+        if (themeBtn2) {
+            themeBtn2.addEventListener('click', function(e) {
+                e.preventDefault();
+                toggleTheme();
+            });
+        }
+
+        var readingArea = document.querySelector('.readingPassage');
+        var formatBar = document.querySelector('.formatbar');
+        var questionArea = document.querySelector('.exam-content');
+        
+        var lastSelection = null;
+        var selectionTimeout = null;
+        
+        // Handle text selection for both desktop and mobile
+        function handleTextSelection(targetArea, highlightClass) {
+            if (selectionTimeout) clearTimeout(selectionTimeout);
+            
+            selectionTimeout = setTimeout(function() {
+                var sel = window.getSelection();
+                if (sel && !sel.isCollapsed && sel.toString().trim().length > 0) {
+                    var range = sel.getRangeAt(0);
+                    var container = range.commonAncestorContainer;
+                    
+                    // Check if selection is within target area
+                    var isInTarget = false;
+                    var checkNode = container.nodeType === 3 ? container.parentNode : container;
+                    while (checkNode) {
+                        if (checkNode === targetArea) {
+                            isInTarget = true;
+                            break;
+                        }
+                        checkNode = checkNode.parentNode;
+                    }
+                    
+                    if (isInTarget) {
+                        highlightSelection(highlightClass);
+                    }
+                }
+            }, 300);
+        }
+        
+        // Desktop highlighting with mouse
+        if (readingArea) {
+            readingArea.addEventListener('mouseup', function (e) {
+                var target = e.target;
+                if (target.classList && target.classList.contains('highlight-passage')) {
+                    removeHighlight(target);
+                    return;
+                }
+                handleTextSelection(readingArea, 'highlight-passage');
+            });
+            
+            // Mobile: Listen for selection changes
+            readingArea.addEventListener('touchend', function (e) {
+                var target = e.target;
+                if (target.classList && target.classList.contains('highlight-passage')) {
+                    removeHighlight(target);
+                    return;
+                }
+                handleTextSelection(readingArea, 'highlight-passage');
+            });
+        }
+        
+        if (questionArea) {
+            questionArea.addEventListener('mouseup', function (e) {
+                var target = e.target;
+                if (target.classList && target.classList.contains('highlight-question')) {
+                    removeHighlight(target);
+                    return;
+                }
+                handleTextSelection(questionArea, 'highlight-question');
+            });
+            
+            // Mobile: Listen for selection changes
+            questionArea.addEventListener('touchend', function (e) {
+                var target = e.target;
+                if (target.classList && target.classList.contains('highlight-question')) {
+                    removeHighlight(target);
+                    return;
+                }
+                handleTextSelection(questionArea, 'highlight-question');
+            });
+        }
+        
+        // Global selection change listener for mobile (backup method)
+        document.addEventListener('selectionchange', function() {
+            if (selectionTimeout) clearTimeout(selectionTimeout);
+            
+            selectionTimeout = setTimeout(function() {
+                var sel = window.getSelection();
+                if (sel && !sel.isCollapsed && sel.toString().trim().length > 0) {
+                    var range = sel.getRangeAt(0);
+                    var container = range.commonAncestorContainer;
+                    var checkNode = container.nodeType === 3 ? container.parentNode : container;
+                    
+                    // Determine if in reading area or question area
+                    var inReading = false;
+                    var inQuestion = false;
+                    var tempNode = checkNode;
+                    
+                    while (tempNode) {
+                        if (readingArea && tempNode === readingArea) {
+                            inReading = true;
+                            break;
+                        }
+                        if (questionArea && tempNode === questionArea) {
+                            inQuestion = true;
+                            break;
+                        }
+                        tempNode = tempNode.parentNode;
+                    }
+                    
+                    // Store the selection info
+                    if (inReading || inQuestion) {
+                        lastSelection = {
+                            area: inReading ? 'reading' : 'question',
+                            selection: sel,
+                            range: range
+                        };
+                    }
+                }
+            }, 500);
+        });
+        
+        // Apply highlight when user taps elsewhere (mobile behavior)
+        document.addEventListener('touchstart', function(e) {
+            if (lastSelection && lastSelection.selection) {
+                var sel = lastSelection.selection;
+                if (!sel.isCollapsed) {
+                    // Don't highlight if tapping on highlighted text
+                    var target = e.target;
+                    if (target.classList && (target.classList.contains('highlight-passage') || target.classList.contains('highlight-question'))) {
+                        return;
+                    }
+                    
+                    var highlightClass = lastSelection.area === 'reading' ? 'highlight-passage' : 'highlight-question';
+                    
+                    try {
+                        var range = sel.getRangeAt(0);
+                        var span = document.createElement('span');
+                        span.className = highlightClass;
+                        range.surroundContents(span);
+                    } catch (err) {
+                        console.log('Highlight error:', err);
+                    }
+                    
+                    sel.removeAllRanges();
+                    lastSelection = null;
+                }
+            }
+        }, true);
+        
+        function highlightSelection(className) {
+            var sel = window.getSelection();
+            if (!sel || sel.isCollapsed) return;
+            var range = sel.getRangeAt(0);
+            if (!range) return;
+            var span = document.createElement('span');
+            span.className = className;
+            try {
+                range.surroundContents(span);
+                sel.removeAllRanges();
+            } catch (e) {
+                console.warn('Could not highlight selection', e);
+            }
+        }
+        
+        function removeHighlight(element) {
+            var parent = element.parentNode;
+            while (element.firstChild) {
+                parent.insertBefore(element.firstChild, element);
+            }
+            parent.removeChild(element);
+        }
+    }
+
+    function wrapSelectionWithClass(cls) {
+        var sel = window.getSelection();
+        if (!sel || sel.isCollapsed) return;
+        var range = sel.getRangeAt(0);
+        if (!range) return;
+        var span = document.createElement('span');
+        span.className = cls;
+        try {
+            range.surroundContents(span);
+            sel.removeAllRanges();
+        } catch (e) {
+            console.warn('Could not highlight selection', e);
+        }
+    }
+
+    window.highlightText = function (cls) {
+        if (cls === 'highlight-blue' || cls === 'highlight-green' || cls === 'highlight-pink') {
+            wrapSelectionWithClass(cls);
+        }
+    };
+    window.unHighlightText = function () {
+        var container = document.querySelector('.readingPassage');
+        if (!container) return;
+        ['highlight-blue','highlight-green','highlight-pink'].forEach(function (c) {
+            var spans = container.querySelectorAll('.' + c);
+            spans.forEach(function (s) {
+                var parent = s.parentNode;
+                while (s.firstChild) parent.insertBefore(s.firstChild, s);
+                parent.removeChild(s);
+            });
+        });
+    };
+    window.getDefinition2 = function () {
+        var sel = window.getSelection();
+        var word = sel && sel.toString ? sel.toString().trim() : '';
+        if (!word) {
+            alert('Please select a word first.');
+            return;
+        }
+        alert('Dictionary lookup for: ' + word + '\n(This is a demo placeholder in the clone version.)');
+    };
+
+    window.gdd = function (el) {
+        var id = parseInt(el.id.replace('q',''), 10);
+        setAnswerNavState(id);
+        saveAnswers();
+    };
+    window.grd = function (el) {
+        var id = parseInt(el.name.replace('q',''), 10);
+        setAnswerNavState(id);
+        saveAnswers();
+    };
+    
+    // Handle multi-answer MCQ (checkboxes) - combines selected values into hidden field
+    window.handleMultiMcq = function(questionId) {
+        var checkboxes = document.querySelectorAll('input[name="q' + questionId + '"]:checked');
+        var values = [];
+        checkboxes.forEach(function(cb) {
+            values.push(cb.value);
+        });
+        var hiddenField = document.getElementById('q' + questionId);
+        if (hiddenField) {
+            hiddenField.value = values.sort().join(', ');
+        }
+        setAnswerNavState(questionId);
+        saveAnswers();
+    };
+    
+    window.gtb = function (el) {
+        var id = parseInt(el.id.replace('q',''), 10);
+        
+        // Add or remove 'filled' class based on input value
+        if (el.value && el.value.trim() !== '') {
+            el.classList.add('filled');
+        } else {
+            el.classList.remove('filled');
+        }
+        
+        // Auto-resize input based on content
+        autoResizeInput(el);
+        
+        setAnswerNavState(id);
+        saveAnswers();
+    };
+    
+    function autoResizeInput(input) {
+        // Create temporary span to measure text width
+        var temp = document.createElement('span');
+        temp.style.visibility = 'hidden';
+        temp.style.position = 'absolute';
+        temp.style.whiteSpace = 'pre';
+        temp.style.font = window.getComputedStyle(input).font;
+        temp.textContent = input.value || input.placeholder || '';
+        document.body.appendChild(temp);
+        
+        var width = temp.offsetWidth + 20; // Add padding
+        document.body.removeChild(temp);
+        
+        // Set width between min and max
+        if (width < 80) width = 80;
+        if (width > 300) width = 300;
+        input.style.width = width + 'px';
+    }
+    window.removeSavedAnswers = clearSaved;
+
+    function initSplitter() {
+        var splitter = document.getElementById('splitterHorizontal');
+        var leftPanel = document.querySelector('.panel-left');
+        var rightPanel = document.querySelector('.panel-right');
+        var container = document.querySelector('.panel-container');
+        
+        if (!splitter || !leftPanel || !rightPanel || !container) return;
+        
+        var isResizing = false;
+        var startX = 0;
+        var startY = 0;
+        var startLeftWidth = 0;
+        var startTopHeight = 0;
+        var isMobile = false;
+        
+        function checkMobile() {
+            return window.innerWidth <= 992;
+        }
+        
+        splitter.addEventListener('mousedown', function (e) {
+            isResizing = true;
+            isMobile = checkMobile();
+            
+            if (isMobile) {
+                startY = e.clientY;
+                startTopHeight = leftPanel.offsetHeight;
+                document.body.style.cursor = 'row-resize';
+            } else {
+                startX = e.clientX;
+                startLeftWidth = leftPanel.offsetWidth;
+                document.body.style.cursor = 'col-resize';
+            }
+            e.preventDefault();
+        });
+        
+        splitter.addEventListener('touchstart', function (e) {
+            isResizing = true;
+            isMobile = checkMobile();
+            
+            if (isMobile) {
+                startY = e.touches[0].clientY;
+                startTopHeight = leftPanel.offsetHeight;
+            } else {
+                startX = e.touches[0].clientX;
+                startLeftWidth = leftPanel.offsetWidth;
+            }
+            e.preventDefault();
+        }, { passive: false });
+        
+        document.addEventListener('mousemove', function (e) {
+            if (!isResizing) return;
+            
+            if (isMobile) {
+                var deltaY = e.clientY - startY;
+                var containerHeight = container.offsetHeight;
+                var splitterHeight = splitter.offsetHeight;
+                var newTopHeight = startTopHeight + deltaY;
+                var minHeight = 200;
+                var maxTopHeight = containerHeight - minHeight - splitterHeight;
+                
+                if (newTopHeight < minHeight) newTopHeight = minHeight;
+                if (newTopHeight > maxTopHeight) newTopHeight = maxTopHeight;
+                
+                var topPercent = (newTopHeight / containerHeight) * 100;
+                var bottomPercent = 100 - topPercent - ((splitterHeight / containerHeight) * 100);
+                
+                leftPanel.style.flex = topPercent + ' 0 0';
+                rightPanel.style.flex = bottomPercent + ' 0 0';
+            } else {
+                var deltaX = e.clientX - startX;
+                var containerWidth = container.offsetWidth;
+                var splitterWidth = splitter.offsetWidth;
+                var newLeftWidth = startLeftWidth + deltaX;
+                var minWidth = 300;
+                var maxLeftWidth = containerWidth - minWidth - splitterWidth;
+                
+                if (newLeftWidth < minWidth) newLeftWidth = minWidth;
+                if (newLeftWidth > maxLeftWidth) newLeftWidth = maxLeftWidth;
+                
+                var leftPercent = (newLeftWidth / containerWidth) * 100;
+                var rightPercent = 100 - leftPercent - ((splitterWidth / containerWidth) * 100);
+                
+                leftPanel.style.flex = leftPercent + ' 0 0';
+                rightPanel.style.flex = rightPercent + ' 0 0';
+            }
+        });
+        
+        document.addEventListener('touchmove', function (e) {
+            if (!isResizing) return;
+            
+            if (isMobile) {
+                var deltaY = e.touches[0].clientY - startY;
+                var containerHeight = container.offsetHeight;
+                var splitterHeight = splitter.offsetHeight;
+                var newTopHeight = startTopHeight + deltaY;
+                var minHeight = 200;
+                var maxTopHeight = containerHeight - minHeight - splitterHeight;
+                
+                if (newTopHeight < minHeight) newTopHeight = minHeight;
+                if (newTopHeight > maxTopHeight) newTopHeight = maxTopHeight;
+                
+                var topPercent = (newTopHeight / containerHeight) * 100;
+                var bottomPercent = 100 - topPercent - ((splitterHeight / containerHeight) * 100);
+                
+                leftPanel.style.flex = topPercent + ' 0 0';
+                rightPanel.style.flex = bottomPercent + ' 0 0';
+            } else {
+                var deltaX = e.touches[0].clientX - startX;
+                var containerWidth = container.offsetWidth;
+                var splitterWidth = splitter.offsetWidth;
+                var newLeftWidth = startLeftWidth + deltaX;
+                var minWidth = 300;
+                var maxLeftWidth = containerWidth - minWidth - splitterWidth;
+                
+                if (newLeftWidth < minWidth) newLeftWidth = minWidth;
+                if (newLeftWidth > maxLeftWidth) newLeftWidth = maxLeftWidth;
+                
+                var leftPercent = (newLeftWidth / containerWidth) * 100;
+                var rightPercent = 100 - leftPercent - ((splitterWidth / containerWidth) * 100);
+                
+                leftPanel.style.flex = leftPercent + ' 0 0';
+                rightPanel.style.flex = rightPercent + ' 0 0';
+            }
+        }, { passive: false });
+        
+        document.addEventListener('mouseup', function () {
+            if (isResizing) {
+                isResizing = false;
+                document.body.style.cursor = '';
+            }
+        });
+        
+        document.addEventListener('touchend', function () {
+            if (isResizing) {
+                isResizing = false;
+            }
+        });
+    }
+
+    // Function to dynamically load passage content from external JS file
+    function loadPassageFromData() {
+        var test = window.IELTS_READING_TEST;
+        if (!test) return;
+        
+        // Handle both single-passage and multi-passage formats
+        var passage, passageHeader;
+        if (test.passages && test.passages.length > 0) {
+            // Multi-passage format - load first passage initially
+            passage = test.passages[0];
+            passageHeader = passage.passageHeader;
+            
+            var passageContainer = document.getElementById('passageContent');
+            if (passageContainer) {
+                passageContainer.innerHTML = passage.passage;
+            }
+            
+            // Update page title
+            if (passage.title) {
+                document.title = passage.title + ' - IELTS Reading Practice Test';
+            }
+        } else if (test.passage) {
+            // Single passage format
+            var passageContainer = document.getElementById('passageContent');
+            if (passageContainer) {
+                passageContainer.innerHTML = test.passage;
+            }
+            passageHeader = test.passageHeader;
+            
+            if (test.title) {
+                document.title = test.title + ' - IELTS Reading Practice Test';
+            }
+        }
+        
+        // Update passage header
+        var headerEl = document.querySelector('.passage-header h3');
+        if (headerEl && passageHeader) {
+            headerEl.textContent = passageHeader.title;
+        }
+        var instrEl = document.querySelector('.passage-instruction');
+        if (instrEl && passageHeader) {
+            instrEl.innerHTML = passageHeader.instruction;
+        }
+        
+        // Load questions for current passage
+        loadQuestionsFromData(1);
+    }
+    
+    // Function to dynamically render questions from JS file
+    function loadQuestionsFromData(passageNum) {
+        var test = window.IELTS_READING_TEST;
+        if (!test) return;
+        
+        var container = document.getElementById('questionsContainer');
+        if (!container) return;
+        
+        var questionSections = [];
+        
+        // Get question sections based on format
+        if (test.passages && test.passages[passageNum - 1]) {
+            questionSections = test.passages[passageNum - 1].questionSections || [];
+        } else if (test.questionSections) {
+            questionSections = test.questionSections;
+        }
+        
+        if (questionSections.length === 0) {
+            container.innerHTML = '<div class="exam-section"><p style="text-align: center; color: #888; padding: 40px;">No questions available for this passage.</p></div>';
+            return;
+        }
+        
+        var html = '';
+        
+        questionSections.forEach(function(section, sectionIndex) {
+            html += '<div class="exam-section">';
+            html += '<div class="workspace">';
+            html += '<a class="btn btn-xs btn-primary" role="button" data-toggle="collapse" href="#workspace' + passageNum + '_' + sectionIndex + '" aria-expanded="false">Show workspace</a>';
+            html += '</div>';
+            html += '<div class="collapse" id="workspace' + passageNum + '_' + sectionIndex + '"><textarea class="workspace-text" placeholder="Your draft goes here"></textarea></div>';
+            html += '<div>';
+            
+            // Section title
+            html += '<h2>' + (section.title || 'Questions') + '</h2>';
+            
+            // Section instruction
+            if (section.instruction) {
+                html += '<p>' + section.instruction + '</p>';
+            }
+            
+            // Sub-instruction (for TFNG, YNNG etc)
+            if (section.subInstruction) {
+                html += section.subInstruction;
+            }
+            
+            // Render questions based on type
+            var type = section.type || '';
+            
+            if (type === 'tfng' || type === 'ynng') {
+                var options = type === 'tfng' ? ['TRUE', 'FALSE', 'NOT GIVEN'] : ['YES', 'NO', 'NOT GIVEN'];
+                section.questions.forEach(function(q) {
+                    html += '<div class="question-container" id="q' + q.id + '-container">';
+                    html += '<p><b>' + q.id + ' </b> ' + q.text + ' ';
+                    html += '<select id="q' + q.id + '" name="q' + q.id + '" class="tfng-select" aria-label="Answer ' + q.id + '">';
+                    html += '<option value="">--select--</option>';
+                    options.forEach(function(opt) {
+                        html += '<option value="' + opt + '">' + opt + '</option>';
+                    });
+                    html += '</select></p></div>';
+                });
+            } else if (type === 'mcq') {
+                section.questions.forEach(function(q) {
+                    html += '<div class="question-container" id="q' + q.id + '-container">';
+                    html += '<p><b>' + q.id + ' </b> ' + q.text + '</p>';
+                    if (q.options && q.options.length > 0) {
+                        html += '<div class="mcq-options">';
+                        q.options.forEach(function(opt, idx) {
+                            var letter = String.fromCharCode(65 + idx);
+                            html += '<label class="mcq-option"><input type="radio" name="q' + q.id + '" value="' + letter + '"> <span>' + letter + '. ' + opt + '</span></label><br>';
+                        });
+                        html += '</div>';
+                    }
+                    html += '</div>';
+                });
+            } else if (type === 'mcq-multi') {
+                // Multi-answer MCQ - uses checkboxes
+                section.questions.forEach(function(q) {
+                    html += '<div class="question-container" id="q' + q.id + '-container">';
+                    html += '<p><b>' + q.id + ' </b> ' + q.text + '</p>';
+                    if (q.options && q.options.length > 0) {
+                        html += '<div class="mcq-options mcq-multi-options">';
+                        q.options.forEach(function(opt, idx) {
+                            var letter = String.fromCharCode(65 + idx);
+                            html += '<label class="mcq-option"><input type="checkbox" name="q' + q.id + '" value="' + letter + '" onchange="handleMultiMcq(' + q.id + ')"> <span>' + letter + '. ' + opt + '</span></label><br>';
+                        });
+                        html += '</div>';
+                        // Hidden field to store combined answer
+                        html += '<input type="hidden" id="q' + q.id + '" name="q' + q.id + '-answer" value="">';
+                    }
+                    html += '</div>';
+                });
+            } else if (type === 'matching-info' || type === 'matching-headings' || type === 'matching-features' || type === 'matching-sentence-endings') {
+                // Show features/options list if available
+                if (section.featuresList && section.featuresList.length > 0) {
+                    html += '<div style="border:1px solid #bdbdbd; padding:12px; border-radius:6px; background:#fff; margin:10px 0;">';
+                    html += '<strong>Options:</strong><br>';
+                    section.featuresList.forEach(function(f) {
+                        html += '<span style="margin-right:15px;">' + f + '</span>';
+                    });
+                    html += '</div>';
+                }
+                if (section.headingsList && section.headingsList.length > 0) {
+                    html += '<div style="border:1px solid #bdbdbd; padding:12px; border-radius:6px; background:#fff; margin:10px 0;">';
+                    html += '<strong>List of Headings:</strong><br>';
+                    section.headingsList.forEach(function(h, idx) {
+                        html += '<div>' + (idx + 1) + '. ' + h + '</div>';
+                    });
+                    html += '</div>';
+                }
+                section.questions.forEach(function(q) {
+                    html += '<div class="question-container" id="q' + q.id + '-container">';
+                    html += '<p><b>' + q.id + ' </b> ' + q.text + ' ';
+                    html += '<select id="q' + q.id + '" name="q' + q.id + '" class="matching-select" aria-label="Answer ' + q.id + '">';
+                    html += '<option value="">--select--</option>';
+                    if (section.featuresList) {
+                        section.featuresList.forEach(function(f) {
+                            html += '<option value="' + f + '">' + f + '</option>';
+                        });
+                    } else if (section.headingsList) {
+                        section.headingsList.forEach(function(h, idx) {
+                            html += '<option value="' + (idx + 1) + '">' + (idx + 1) + '</option>';
+                        });
+                    }
+                    html += '</select></p></div>';
+                });
+            } else if (type === 'completion' || type === 'short-answer' || type === 'diagram-label') {
+                // Text input questions
+                if (section.boxTitle) {
+                    html += '<div style="border:1px solid #bdbdbd; padding:12px; border-radius:6px; background:#fff; margin-top:10px;">';
+                    html += '<div style="text-align:center; font-weight:700; margin-bottom:8px;">' + section.boxTitle + '</div>';
+                    html += '<ul style="margin:0; padding-left:18px;">';
+                    section.questions.forEach(function(q) {
+                        var text = q.text.replace('{INPUT}', '<input type="text" id="q' + q.id + '" name="q' + q.id + '" class="compact-input" placeholder="" oninput="gtb(this)" aria-label="Answer ' + q.id + '">');
+                        html += '<li style="margin-bottom:10px;"><span id="q' + q.id + '-container"><b>' + q.id + '.</b> ' + text + '</span></li>';
+                    });
+                    html += '</ul></div>';
+                } else {
+                    section.questions.forEach(function(q) {
+                        html += '<div class="question-container" id="q' + q.id + '-container">';
+                        var text = q.text.replace('{INPUT}', '<input type="text" id="q' + q.id + '" name="q' + q.id + '" class="compact-input" placeholder="" oninput="gtb(this)" aria-label="Answer ' + q.id + '">');
+                        html += '<p><b>' + q.id + ' </b> ' + text + '</p></div>';
+                    });
+                }
+            } else if (type === 'list-selection') {
+                section.questions.forEach(function(q) {
+                    html += '<div class="question-container" id="q' + q.id + '-container">';
+                    html += '<p><b>' + q.id + ' </b> ' + q.text + ' ';
+                    html += '<input type="text" id="q' + q.id + '" name="q' + q.id + '" class="compact-input" placeholder="" oninput="gtb(this)" aria-label="Answer ' + q.id + '">';
+                    html += '</p></div>';
+                });
+            } else {
+                // Default: text input
+                section.questions.forEach(function(q) {
+                    html += '<div class="question-container" id="q' + q.id + '-container">';
+                    html += '<p><b>' + q.id + ' </b> ' + q.text + ' ';
+                    html += '<input type="text" id="q' + q.id + '" name="q' + q.id + '" class="compact-input" placeholder="" oninput="gtb(this)" aria-label="Answer ' + q.id + '">';
+                    html += '</p></div>';
+                });
+            }
+            
+            html += '</div></div>';
+        });
+        
+        container.innerHTML = html;
+        
+        // Re-attach event listeners for completion checking
+        container.querySelectorAll('input, select').forEach(function(el) {
+            el.addEventListener('change', function() {
+                updatePassageCompletionStatus();
+                syncAllNavStates();
+            });
+            el.addEventListener('input', function() {
+                updatePassageCompletionStatus();
+                syncAllNavStates();
+            });
+        });
+    }
+
+    // Track current passage
+    var currentPassageNum = 1;
+    
+    // Check if all questions in a passage are answered
+    window.checkPassageCompletion = function(passageNum) {
+        var test = window.IELTS_READING_TEST;
+        if (!test) return false;
+        
+        var questionRange;
+        if (test.passages && test.passages[passageNum - 1]) {
+            // Multi-passage format
+            questionRange = test.passages[passageNum - 1].questionRange;
+        } else if (passageNum === 1) {
+            // Single passage format
+            questionRange = test.questionRange;
+        }
+        
+        if (!questionRange) return false;
+        
+        var parts = questionRange.split('-');
+        var start = parseInt(parts[0]);
+        var end = parseInt(parts[1]);
+        
+        for (var i = start; i <= end; i++) {
+            var input = document.querySelector('[name="q' + i + '"]');
+            var select = document.querySelector('select[name="q' + i + '"]');
+            var answered = false;
+            
+            if (input) {
+                if (input.type === 'radio') {
+                    answered = document.querySelector('[name="q' + i + '"]:checked') !== null;
+                } else {
+                    answered = input.value.trim() !== '';
+                }
+            } else if (select) {
+                answered = select.value !== '' && select.value !== '--select--';
+            }
+            
+            if (!answered) return false;
+        }
+        return true;
+    };
+    
+    // Update passage tab completion status
+    window.updatePassageCompletionStatus = function() {
+        for (var i = 1; i <= 3; i++) {
+            var tab = document.querySelector('.passage-nav-tab[data-passage="' + i + '"]');
+            if (tab && checkPassageCompletion(i)) {
+                tab.classList.add('completed');
+            }
+        }
+    };
+
+    // Switch between passages (for multi-passage tests)
+    window.switchPassage = function(passageNum) {
+        currentPassageNum = passageNum;
+        
+        // Update nav tabs
+        document.querySelectorAll('.passage-nav-tab').forEach(function(tab) {
+            tab.classList.remove('active');
+            if (parseInt(tab.dataset.passage) === passageNum) {
+                tab.classList.add('active');
+            }
+        });
+        
+        // Update bottom question navigation buttons
+        updateQuestionNavButtons(passageNum);
+        
+        // Show/hide submit button based on passage
+        var submitButtons = document.querySelectorAll('.btn-submit');
+        submitButtons.forEach(function(btn) {
+            var container = btn.closest('.controller-button');
+            if (container) {
+                container.style.display = (passageNum === 3) ? '' : 'none';
+            }
+        });
+        
+        // Load the passage content
+        var test = window.IELTS_READING_TEST;
+        if (test && test.passages && test.passages[passageNum - 1]) {
+            var passage = test.passages[passageNum - 1];
+            
+            // Update passage content
+            var passageContainer = document.getElementById('passageContent');
+            if (passageContainer) {
+                passageContainer.innerHTML = passage.passage;
+            }
+            
+            // Update passage header
+            var passageHeader = document.querySelector('.passage-header h3');
+            if (passageHeader && passage.passageHeader) {
+                passageHeader.textContent = passage.passageHeader.title;
+            }
+            
+            // Update passage instruction
+            var passageInstruction = document.querySelector('.passage-instruction');
+            if (passageInstruction && passage.passageHeader) {
+                passageInstruction.innerHTML = passage.passageHeader.instruction;
+            }
+            
+            // Scroll passage panel to top
+            var passagePanel = document.getElementById('passagePanel');
+            if (passagePanel) {
+                passagePanel.scrollTop = 0;
+            }
+            
+            // Load questions for this passage
+            loadQuestionsFromData(passageNum);
+            
+            // Scroll questions panel to top
+            var questionsPanel = document.querySelector('.panel-right');
+            if (questionsPanel) {
+                questionsPanel.scrollTop = 0;
+            }
+        }
+        
+        // Update completion status
+        updatePassageCompletionStatus();
+    };
+
+    document.addEventListener('DOMContentLoaded', function () {
+        // Wait for test data to load before initializing
+        function initPage() {
+            // Load passage content from external JS file
+            loadPassageFromData();
+            // Initialize question nav buttons for Passage 1
+            updateQuestionNavButtons(1);
+            // Clear saved answers and timer on every page load
+            clearSaved();
+            syncAllNavStates();
+            // Start timer immediately
+            startTimer();
+            attachEvents();
+            initSplitter();
+            
+            // Hide submit button initially (only show on Passage 3)
+            var submitButtons = document.querySelectorAll('.btn-submit');
+            submitButtons.forEach(function(btn) {
+                var container = btn.closest('.controller-button');
+                if (container) {
+                    container.style.display = 'none';
+                }
+            });
+            
+            // Add event listeners to check passage completion when answers change
+            document.querySelectorAll('input, select').forEach(function(el) {
+                el.addEventListener('change', function() {
+                    updatePassageCompletionStatus();
+                });
+                el.addEventListener('input', function() {
+                    updatePassageCompletionStatus();
+                });
+            });
+        }
+
+        // Check if data is already loaded
+        if (window.IELTS_READING_TEST) {
+            initPage();
+        } else {
+            // Wait for test data to load
+            document.addEventListener('testDataLoaded', initPage);
+        }
+    });
+})();
+
+</script>
+</body>
+</html>
+
+

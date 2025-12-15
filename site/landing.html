@@ -1,0 +1,2501 @@
+<!DOCTYPE html>
+<html data-theme="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<link rel="shortcut icon" href="https://i.ibb.co/WN0XY5Lv/logo.png">
+<title>Mock Stream01</title>
+<style>
+  :root{
+    --brand:#116a60; 
+    --brand-weak:#e6f0ee;
+    --ink:#0e141b; 
+    --muted:#5a6a75;
+    --bg:#f3f9f7; 
+    --card:#ffffff;
+    --ring:#cfe1dd; 
+    --ring-strong:#86b3aa;
+    --purple:#7c3aed;
+    --purple-weak:#ede9fe;
+    --blue:#0369a1;
+    --blue-weak:#e0f2fe;
+  }
+  [data-theme="dark"]{
+    --brand:#5fd6c1; 
+    --brand-weak:#11302b;
+    --ink:#e6f1ef; 
+    --muted:#a8b5b2;
+    --bg:#0b1211; 
+    --card:#0f1716;
+    --ring:#1b302c; 
+    --ring-strong:#24413b;
+    --purple:#a78bfa;
+    --purple-weak:#1e1b4b;
+    --blue:#38bdf8;
+    --blue-weak:#082f49;
+  }
+  
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* Header */
+  .header {
+    background: var(--card);
+    border-bottom: 2px solid var(--ring);
+    padding: 10px 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  
+  .header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  
+  .logo-section {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  
+  /* Super Code Modal Overlay */
+  .super-code-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  .super-code-overlay.visible {
+    display: flex;
+    opacity: 1;
+  }
+  
+  .super-code-modal {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 24px;
+    width: 90%;
+    max-width: 360px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+    text-align: center;
+  }
+  
+  .super-code-overlay.visible .super-code-modal {
+    transform: scale(1);
+  }
+  
+  .super-code-modal h3 {
+    margin: 0 0 8px 0;
+    font-size: 20px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  
+  .super-code-modal h3 .vip-star {
+    font-size: 24px;
+  }
+  
+  .super-code-modal p {
+    margin: 0 0 20px 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  
+  .super-code-modal .input-group {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  
+  .super-code-modal input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 2px solid var(--ring);
+    border-radius: 10px;
+    font-size: 14px;
+    background: var(--bg);
+    color: var(--ink);
+    transition: all 0.2s ease;
+  }
+  
+  .super-code-modal input:focus {
+    outline: none;
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px rgba(17, 106, 96, 0.1);
+  }
+  
+  .super-code-modal input::placeholder {
+    color: var(--muted);
+  }
+  
+  .super-code-modal .verify-btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--brand) 0%, #0e5a52 100%);
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  .super-code-modal .verify-btn:hover {
+    transform: scale(1.05);
+  }
+  
+  .super-code-modal .verify-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+  
+  .super-code-modal .status-text {
+    font-size: 12px;
+    min-height: 18px;
+    margin-bottom: 16px;
+  }
+  
+  .super-code-modal .status-text.success {
+    color: #059669;
+  }
+  
+  .super-code-modal .status-text.error {
+    color: #dc2626;
+  }
+  
+  .super-code-modal .status-text.loading {
+    color: var(--muted);
+  }
+  
+  .super-code-modal .close-btn {
+    padding: 8px 20px;
+    border: 2px solid var(--ring);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  .super-code-modal .close-btn:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  /* ===== HAMBURGER MENU ===== */
+  .hamburger-menu {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 42px;
+    height: 42px;
+    padding: 10px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--brand-weak) 0%, transparent 100%);
+    border: 2px solid var(--ring);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-right: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .hamburger-menu::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(17, 106, 96, 0.1), transparent);
+    transition: left 0.5s ease;
+  }
+  
+  .hamburger-menu:hover::before {
+    left: 100%;
+  }
+  
+  .hamburger-menu:hover {
+    background: linear-gradient(135deg, var(--brand) 0%, #0e9a88 100%);
+    border-color: var(--brand);
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(17, 106, 96, 0.3);
+  }
+  
+  .hamburger-menu:active {
+    transform: scale(0.95);
+  }
+  
+  [data-theme="dark"] .hamburger-menu {
+    background: linear-gradient(135deg, rgba(95, 214, 193, 0.1) 0%, transparent 100%);
+    border-color: var(--ring);
+  }
+  
+  [data-theme="dark"] .hamburger-menu:hover {
+    background: linear-gradient(135deg, var(--brand) 0%, #4cc9b0 100%);
+    border-color: var(--brand);
+    box-shadow: 0 4px 15px rgba(95, 214, 193, 0.3);
+  }
+  
+  .hamburger-menu .bars-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 20px;
+    height: 14px;
+  }
+  
+  .hamburger-menu .bar {
+    width: 100%;
+    height: 2.5px;
+    background: var(--brand);
+    border-radius: 3px;
+    transition: all 0.35s cubic-bezier(0.68, -0.6, 0.32, 1.6);
+    transform-origin: center;
+  }
+  
+  .hamburger-menu .bar:nth-child(1) {
+    width: 100%;
+  }
+  
+  .hamburger-menu .bar:nth-child(2) {
+    width: 70%;
+    margin-left: auto;
+  }
+  
+  .hamburger-menu .bar:nth-child(3) {
+    width: 85%;
+  }
+  
+  .hamburger-menu:hover .bar {
+    background: white;
+    width: 100%;
+  }
+  
+  .hamburger-menu.active {
+    background: linear-gradient(135deg, var(--brand) 0%, #0e9a88 100%);
+    border-color: var(--brand);
+    box-shadow: 0 4px 15px rgba(17, 106, 96, 0.3);
+  }
+  
+  .hamburger-menu.active .bar {
+    background: white;
+    width: 100%;
+  }
+  
+  .hamburger-menu.active .bar:nth-child(1) {
+    transform: translateY(5.75px) rotate(45deg);
+  }
+  
+  .hamburger-menu.active .bar:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  
+  .hamburger-menu.active .bar:nth-child(3) {
+    transform: translateY(-5.75px) rotate(-45deg);
+  }
+  
+  /* Sidebar Menu */
+  .sidebar-menu {
+    position: fixed;
+    top: 0;
+    left: -280px;
+    width: 280px;
+    height: 100%;
+    background: var(--card);
+    z-index: 1000;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.15);
+    transition: left 0.3s ease;
+    padding: 80px 20px 30px;
+    overflow-y: auto;
+  }
+  
+  .sidebar-menu.active {
+    left: 0;
+  }
+  
+  .sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+  
+  .sidebar-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+  
+  .sidebar-menu h3 {
+    font-size: 14px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--ring);
+  }
+  
+  .sidebar-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .sidebar-menu li {
+    margin-bottom: 5px;
+  }
+  
+  .sidebar-menu a {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    color: var(--ink);
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: all 0.2s ease;
+  }
+  
+  .sidebar-menu a:hover {
+    background: rgba(17, 106, 96, 0.1);
+    color: var(--brand);
+  }
+  
+  [data-theme="dark"] .sidebar-menu a:hover {
+    background: rgba(95, 214, 193, 0.1);
+  }
+  
+  .sidebar-menu a .menu-icon {
+    margin-right: 12px;
+    font-size: 18px;
+    width: 24px;
+    text-align: center;
+  }
+
+  /* ===== VIP MENU ITEM STYLES ===== */
+  .vip-menu-item {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--ring);
+  }
+  
+  .vip-menu-item a {
+    display: flex;
+    align-items: center;
+    padding: 14px 15px;
+    color: var(--ink);
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(217, 119, 6, 0.05) 100%);
+    border: 1px solid rgba(245, 158, 11, 0.2);
+  }
+  
+  .vip-menu-item a:hover {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.2) 0%, rgba(217, 119, 6, 0.1) 100%);
+    border-color: rgba(245, 158, 11, 0.4);
+    transform: translateX(4px);
+  }
+  
+  .vip-menu-item a .vip-star {
+    font-size: 20px;
+    margin-right: 12px;
+  }
+  
+  .vip-menu-item a.unlocked {
+    background: linear-gradient(135deg, rgba(5, 150, 105, 0.1) 0%, rgba(4, 120, 87, 0.05) 100%);
+    border-color: rgba(5, 150, 105, 0.3);
+  }
+  
+  .vip-menu-item a.unlocked:hover {
+    background: linear-gradient(135deg, rgba(5, 150, 105, 0.2) 0%, rgba(4, 120, 87, 0.1) 100%);
+    border-color: rgba(5, 150, 105, 0.5);
+  }
+  
+  .vip-status-badge {
+    margin-left: auto;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+  
+  .vip-status-badge.active {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    color: white;
+  }
+
+  /* ===== ENHANCED SUBMENU STYLES ===== */
+  .has-submenu {
+    position: relative;
+  }
+
+  .has-submenu > a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, transparent 0%, rgba(17, 106, 96, 0.03) 100%);
+    border-left: 3px solid transparent;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .has-submenu > a:hover {
+    border-left-color: var(--brand);
+    background: linear-gradient(135deg, rgba(17, 106, 96, 0.08) 0%, rgba(17, 106, 96, 0.03) 100%);
+  }
+
+  .has-submenu.open > a {
+    background: linear-gradient(135deg, rgba(17, 106, 96, 0.12) 0%, rgba(17, 106, 96, 0.05) 100%);
+    border-left-color: var(--brand);
+    font-weight: 600;
+  }
+
+  [data-theme="dark"] .has-submenu > a:hover,
+  [data-theme="dark"] .has-submenu.open > a {
+    background: linear-gradient(135deg, rgba(95, 214, 193, 0.12) 0%, rgba(95, 214, 193, 0.05) 100%);
+    border-left-color: var(--brand);
+  }
+
+  .has-submenu > a .arrow {
+    font-size: 10px;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-left: auto;
+    background: var(--ring);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .has-submenu.open > a .arrow {
+    transform: rotate(180deg);
+    background: var(--brand);
+    color: white;
+  }
+
+  .submenu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+    opacity: 0;
+    margin: 5px 0 5px 8px;
+    border-left: 2px solid var(--ring);
+    padding-left: 0;
+  }
+
+  .has-submenu.open .submenu {
+    max-height: 600px;
+    opacity: 1;
+  }
+
+  /* Submenu Category Header */
+  .submenu-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    margin: 4px 8px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--muted);
+    border-bottom: 1px dashed var(--ring);
+  }
+
+  .submenu-header .count-badge {
+    background: var(--brand);
+    color: white;
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+
+  /* Enhanced Submenu Items */
+  .submenu li {
+    margin: 4px 8px;
+  }
+
+  .submenu a {
+    display: flex;
+    align-items: center;
+    padding: 12px 14px;
+    font-size: 13px;
+    background: var(--card);
+    border: 1px solid var(--ring);
+    border-radius: 10px;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .submenu a::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 3px;
+    background: var(--brand);
+    transform: scaleY(0);
+    transition: transform 0.25s ease;
+  }
+
+  .submenu a:hover {
+    border-color: var(--brand);
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(17, 106, 96, 0.15);
+    background: var(--brand-weak);
+  }
+
+  .submenu a:hover::before {
+    transform: scaleY(1);
+  }
+
+  [data-theme="dark"] .submenu a {
+    background: var(--card);
+    border-color: var(--ring);
+  }
+
+  [data-theme="dark"] .submenu a:hover {
+    border-color: var(--brand);
+    box-shadow: 0 4px 12px rgba(95, 214, 193, 0.15);
+    background: rgba(95, 214, 193, 0.1);
+  }
+
+  .submenu a .menu-icon {
+    font-size: 16px;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--brand-weak);
+    border-radius: 8px;
+    margin-right: 12px;
+    transition: all 0.25s ease;
+  }
+
+  .submenu a:hover .menu-icon {
+    transform: scale(1.1);
+    background: var(--brand);
+    box-shadow: 0 2px 8px rgba(17, 106, 96, 0.3);
+  }
+
+  [data-theme="dark"] .submenu a .menu-icon {
+    background: rgba(95, 214, 193, 0.15);
+  }
+
+  [data-theme="dark"] .submenu a:hover .menu-icon {
+    background: var(--brand);
+  }
+
+  .submenu a .item-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .submenu a .item-title {
+    font-weight: 500;
+    color: var(--ink);
+    transition: color 0.2s ease;
+  }
+
+  .submenu a:hover .item-title {
+    color: var(--brand);
+  }
+
+  .submenu a .item-badge {
+    font-size: 9px;
+    padding: 2px 8px;
+    background: linear-gradient(135deg, var(--brand) 0%, #0e9a88 100%);
+    color: white;
+    border-radius: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-left: auto;
+    opacity: 0;
+    transform: translateX(10px);
+    transition: all 0.3s ease;
+  }
+
+  .submenu a:hover .item-badge {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* Empty State */
+  .submenu .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    color: var(--muted);
+  }
+
+  .submenu .empty-state .empty-icon {
+    font-size: 32px;
+    margin-bottom: 8px;
+    opacity: 0.5;
+  }
+
+  .submenu .empty-state .empty-text {
+    font-size: 12px;
+    font-style: italic;
+  }
+
+  /* Staggered animation for submenu items */
+  .submenu li {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+
+  .has-submenu.open .submenu li {
+    animation: slideInItem 0.3s ease forwards;
+  }
+
+  .has-submenu.open .submenu li:nth-child(1) { animation-delay: 0.05s; }
+  .has-submenu.open .submenu li:nth-child(2) { animation-delay: 0.1s; }
+  .has-submenu.open .submenu li:nth-child(3) { animation-delay: 0.15s; }
+  .has-submenu.open .submenu li:nth-child(4) { animation-delay: 0.2s; }
+  .has-submenu.open .submenu li:nth-child(5) { animation-delay: 0.25s; }
+  .has-submenu.open .submenu li:nth-child(6) { animation-delay: 0.3s; }
+  .has-submenu.open .submenu li:nth-child(7) { animation-delay: 0.35s; }
+  .has-submenu.open .submenu li:nth-child(8) { animation-delay: 0.4s; }
+
+  @keyframes slideInItem {
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Submenu header animation */
+  .submenu .submenu-header {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  .has-submenu.open .submenu .submenu-header {
+    animation: fadeInHeader 0.25s ease forwards;
+  }
+
+  @keyframes fadeInHeader {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* ===== SKILL SECTION STYLES ===== */
+  .skill-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 15px;
+    margin-top: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    border-bottom: 2px solid var(--ring);
+    background: linear-gradient(135deg, var(--brand-weak) 0%, transparent 100%);
+    border-radius: 8px 8px 0 0;
+  }
+
+  .skill-section-title.cefr {
+    color: #7c3aed;
+    border-bottom-color: rgba(124, 58, 237, 0.3);
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.1) 0%, transparent 100%);
+  }
+
+  .skill-section-title.ielts {
+    color: #0369a1;
+    border-bottom-color: rgba(3, 105, 161, 0.3);
+    background: linear-gradient(135deg, rgba(3, 105, 161, 0.1) 0%, transparent 100%);
+  }
+
+  .skill-section-title .section-badge {
+    font-size: 9px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+    margin-left: auto;
+  }
+
+  .skill-section-title.cefr .section-badge {
+    background: rgba(124, 58, 237, 0.15);
+    color: #7c3aed;
+  }
+
+  .skill-section-title.ielts .section-badge {
+    background: rgba(3, 105, 161, 0.15);
+    color: #0369a1;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 10px;
+    background: var(--card);
+    border: 1px solid var(--ring);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    margin-bottom: 8px;
+  }
+
+  .skill-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 8px;
+    background: var(--bg);
+    border: 2px solid var(--ring);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: all 0.25s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-btn:hover:not(.disabled) {
+    border-color: var(--brand);
+    background: var(--brand-weak);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(17, 106, 96, 0.2);
+  }
+
+  .skill-btn .skill-icon {
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+
+  .skill-btn .skill-name {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* Disabled Soon Styles */
+  .skill-btn.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: var(--ring);
+    border-style: dashed;
+  }
+
+  .skill-btn.disabled:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .skill-btn .soon-badge {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    font-size: 8px;
+    padding: 2px 5px;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+    border-radius: 6px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  [data-theme="dark"] .skill-btn {
+    background: var(--card);
+  }
+
+  [data-theme="dark"] .skill-btn:hover:not(.disabled) {
+    background: rgba(95, 214, 193, 0.1);
+    border-color: var(--brand);
+  }
+
+  [data-theme="dark"] .skill-btn.disabled {
+    background: var(--ring);
+  }
+  
+  .logo {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+  }
+  
+  .logo-text h1 {
+    font-size: 20px;
+    color: var(--brand);
+    margin-bottom: 2px;
+  }
+  
+  .logo-text p {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  
+  /* Main Content */
+  .main-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 24px;
+  }
+  
+  .container {
+    max-width: 900px;
+    width: 100%;
+  }
+  
+  .welcome-section {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  
+  .welcome-section h2 {
+    font-size: 28px;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  
+  .welcome-section p {
+    font-size: 15px;
+    color: var(--muted);
+  }
+  
+  /* Cards Grid */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 0;
+  }
+  
+  .exam-card {
+    background: var(--card);
+    border: 2px solid var(--ring);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+  
+  .exam-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  }
+  
+  .exam-card.speaking {
+    border-color: var(--purple);
+  }
+  
+  .exam-card.speaking:hover {
+    background: var(--purple-weak);
+    border-color: var(--purple);
+  }
+  
+  .exam-card.writing {
+    border-color: var(--brand);
+  }
+  
+  .exam-card.writing:hover {
+    background: var(--brand-weak);
+    border-color: var(--brand);
+  }
+  
+  .exam-icon {
+    font-size: 48px;
+    margin-bottom: 10px;
+    display: block;
+  }
+  
+  .exam-card h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  
+  .exam-card.speaking h3 {
+    color: var(--purple);
+  }
+  
+  .exam-card.writing h3 {
+    color: var(--brand);
+  }
+  
+  .exam-card p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+  
+  .exam-btn {
+    display: inline-block;
+    padding: 10px 24px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+  }
+  
+  .exam-card.speaking .exam-btn {
+    background: var(--purple);
+    box-shadow: 0 4px 12px rgba(124,58,237,0.3);
+  }
+  
+  .exam-card.speaking .exam-btn:hover {
+    background: #6d28d9;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(124,58,237,0.4);
+  }
+  
+  .exam-card.writing .exam-btn {
+    background: var(--brand);
+    box-shadow: 0 4px 12px rgba(17,106,96,0.3);
+  }
+  
+  .exam-card.writing .exam-btn:hover {
+    background: #0e5950;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(17,106,96,0.4);
+  }
+  
+  /* Stats Section */
+  .stats-section {
+    background: var(--card);
+    border: 2px solid var(--ring);
+    border-radius: 16px;
+    padding: 32px;
+    margin-top: 40px;
+  }
+  
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    text-align: center;
+  }
+  
+  .stat-item {
+    padding: 16px;
+  }
+  
+  .stat-number {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--brand);
+    margin-bottom: 8px;
+  }
+  
+  .stat-label {
+    font-size: 14px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  /* Footer */
+  .footer {
+    background: var(--card);
+    border-top: 2px solid var(--ring);
+    padding: 12px;
+    text-align: center;
+  }
+  
+  .footer p {
+    color: var(--muted);
+    font-size: 12px;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .header {
+      padding: 8px 16px;
+    }
+    
+    .logo {
+      width: 40px;
+      height: 40px;
+    }
+    
+    .logo-text h1 {
+      font-size: 16px;
+    }
+    
+    .logo-text p {
+      font-size: 10px;
+    }
+    
+    .main-content {
+      padding: 12px 16px;
+    }
+    
+    .welcome-section {
+      margin-bottom: 14px;
+    }
+    
+    .welcome-section h2 {
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+    
+    .welcome-section p {
+      font-size: 13px;
+    }
+    
+    .cards-grid {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    
+    .exam-card {
+      padding: 16px;
+    }
+    
+    .exam-icon {
+      font-size: 36px;
+      margin-bottom: 8px;
+    }
+    
+    .exam-card h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+    
+    .exam-card p {
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    
+    .exam-btn {
+      padding: 8px 20px;
+      font-size: 13px;
+    }
+    
+    .footer {
+      padding: 10px;
+    }
+    
+    .footer p {
+      font-size: 11px;
+    }
+  }
+  
+  /* Loading Animation */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .exam-card {
+    animation: fadeIn 0.6s ease-out;
+  }
+  
+  .exam-card:nth-child(1) {
+    animation-delay: 0.1s;
+  }
+  
+  .exam-card:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+  
+  /* Iframe container for mocks */
+  #mockFrame {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    z-index: -1;
+    background: var(--bg);
+    pointer-events: none;
+  }
+  
+  /* Landing page container */
+  #landingPage {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  
+  /* Writing Options Modal */
+  .writing-modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+    animation: fadeInOverlay 0.3s ease;
+  }
+  
+  .writing-modal-overlay.show {
+    display: flex;
+  }
+  
+  @keyframes fadeInOverlay {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  .writing-modal {
+    background: var(--card);
+    border: 2px solid var(--brand);
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.3s ease;
+  }
+  
+  @keyframes slideUp {
+    from { 
+      opacity: 0;
+      transform: translateY(30px) scale(0.95);
+    }
+    to { 
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  
+  .writing-modal h3 {
+    font-size: 24px;
+    color: var(--brand);
+    margin-bottom: 8px;
+  }
+  
+  .writing-modal p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+  
+  .writing-options {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .writing-option-btn {
+    flex: 1;
+    min-width: 140px;
+    padding: 20px 16px;
+    border: 2px solid var(--ring);
+    border-radius: 14px;
+    background: var(--card);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .writing-option-btn:hover {
+    border-color: var(--brand);
+    background: var(--brand-weak);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(17, 106, 96, 0.2);
+  }
+  
+  .writing-option-btn .option-icon {
+    font-size: 36px;
+    display: block;
+    margin-bottom: 10px;
+  }
+  
+  .writing-option-btn .option-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    display: block;
+    margin-bottom: 4px;
+  }
+  
+  .writing-option-btn .option-desc {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  
+  .writing-option-btn.ielts:hover {
+    border-color: #dc2626;
+    background: #fef2f2;
+  }
+  
+  .writing-option-btn.ielts:hover .option-title {
+    color: #dc2626;
+  }
+  
+  .writing-option-btn.cefr:hover .option-title {
+    color: var(--brand);
+  }
+  
+  /* Speaking Options Modal */
+  .speaking-modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+    animation: fadeInOverlay 0.3s ease;
+  }
+  
+  .speaking-modal-overlay.show {
+    display: flex;
+  }
+  
+  .speaking-modal {
+    background: var(--card);
+    border: 2px solid var(--purple);
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.3s ease;
+  }
+  
+  .speaking-modal h3 {
+    font-size: 24px;
+    color: var(--purple);
+    margin-bottom: 8px;
+  }
+  
+  .speaking-modal p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+  
+  .speaking-options {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .speaking-option-btn {
+    flex: 1;
+    min-width: 140px;
+    padding: 20px 16px;
+    border: 2px solid var(--ring);
+    border-radius: 14px;
+    background: var(--card);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .speaking-option-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.2);
+  }
+  
+  .speaking-option-btn .option-icon {
+    font-size: 36px;
+    display: block;
+    margin-bottom: 10px;
+  }
+  
+  .speaking-option-btn .option-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    display: block;
+    margin-bottom: 4px;
+  }
+  
+  .speaking-option-btn .option-desc {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  
+  .speaking-option-btn.ielts:hover {
+    border-color: #dc2626;
+    background: #fef2f2;
+  }
+  
+  .speaking-option-btn.ielts:hover .option-title {
+    color: #dc2626;
+  }
+  
+  .speaking-option-btn.cefr:hover {
+    border-color: var(--purple);
+    background: var(--purple-weak);
+  }
+  
+  .speaking-option-btn.cefr:hover .option-title {
+    color: var(--purple);
+  }
+  
+  .modal-close-btn {
+    margin-top: 20px;
+    padding: 10px 24px;
+    background: transparent;
+    border: 2px solid var(--ring);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  
+  .modal-close-btn:hover {
+    background: var(--ring);
+    color: var(--ink);
+  }
+  
+  /* ===== LOADING OVERLAY ===== */
+  .loading-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg);
+    z-index: 20000;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    animation: fadeInOverlay 0.3s ease;
+  }
+  
+  .loading-overlay.show {
+    display: flex;
+  }
+  
+  .loading-content {
+    text-align: center;
+    padding: 40px;
+    max-width: 400px;
+    width: 90%;
+  }
+  
+  .loading-icon {
+    font-size: 64px;
+    margin-bottom: 20px;
+    animation: bounce 1s ease infinite;
+  }
+  
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  .loading-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  
+  .loading-subtitle {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 30px;
+  }
+  
+  .progress-container {
+    width: 100%;
+    margin-bottom: 15px;
+  }
+  
+  .progress-bar-bg {
+    width: 100%;
+    height: 8px;
+    background: var(--ring);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  
+  .progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--brand) 0%, #0e8a7d 50%, var(--brand) 100%);
+    background-size: 200% 100%;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+    animation: progressShimmer 1.5s ease-in-out infinite;
+  }
+  
+  @keyframes progressShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+  
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+  }
+  
+  .progress-status {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  
+  .progress-percent {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--brand);
+  }
+  
+  .loading-steps {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    min-height: 16px;
+  }
+  
+  /* Speaking loading style */
+  .loading-overlay.speaking .loading-icon {
+    color: var(--purple);
+  }
+  
+  .loading-overlay.speaking .progress-bar-fill {
+    background: linear-gradient(90deg, var(--purple) 0%, #9333ea 50%, var(--purple) 100%);
+    background-size: 200% 100%;
+    animation: progressShimmer 1.5s ease-in-out infinite;
+  }
+  
+  .loading-overlay.speaking .progress-percent {
+    color: var(--purple);
+  }
+  
+  .loading-overlay.speaking .loading-title {
+    color: var(--purple);
+  }
+</style>
+</head>
+<body>
+  <!-- Load question files for logo/wording -->
+  <script src="questions S/questions.js"></script>
+  <script src="questions W/writing-questions.js"></script>
+  
+  <!-- Sidebar Overlay -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+  
+  <!-- Sidebar Menu -->
+  <nav class="sidebar-menu" id="sidebarMenu">
+    <h3>Menu</h3>
+    <ul>
+      <li><a href="landing.html"><span class="menu-icon">🏠</span> Home</a></li>
+      
+      <!-- CEFR Section -->
+      <li>
+        <div class="skill-section-title cefr">
+          <span>🎯</span> CEFR
+          <span class="section-badge">Uzbekistan</span>
+        </div>
+        <div class="skills-grid">
+          <a href="Speaking Mocks.html" class="skill-btn">
+            <span class="skill-icon">🎤</span>
+            <span class="skill-name">Speaking</span>
+          </a>
+          <a href="Writing Mocks.html" class="skill-btn">
+            <span class="skill-icon">✍️</span>
+            <span class="skill-name">Writing</span>
+          </a>
+          <div class="skill-btn disabled">
+            <span class="soon-badge">Soon</span>
+            <span class="skill-icon">🎧</span>
+            <span class="skill-name">Listening</span>
+          </div>
+          <div class="skill-btn disabled">
+            <span class="soon-badge">Soon</span>
+            <span class="skill-icon">📖</span>
+            <span class="skill-name">Reading</span>
+          </div>
+        </div>
+      </li>
+      
+      <!-- IELTS Section -->
+      <li>
+        <div class="skill-section-title ielts">
+          <span>🌍</span> IELTS
+          <span class="section-badge">International</span>
+        </div>
+        <div class="skills-grid">
+          <a href="Speaking IELTS Booking.html" class="skill-btn">
+            <span class="skill-icon">🎤</span>
+            <span class="skill-name">Speaking</span>
+          </a>
+          <a href="Writing IELTS Mock.html" class="skill-btn">
+            <span class="skill-icon">✍️</span>
+            <span class="skill-name">Writing</span>
+          </a>
+          <div class="skill-btn disabled">
+            <span class="soon-badge">Soon</span>
+            <span class="skill-icon">🎧</span>
+            <span class="skill-name">Listening</span>
+          </div>
+          <a href="IELTS Reading Mocks.html" class="skill-btn">
+            <span class="skill-icon">📖</span>
+            <span class="skill-name">Reading</span>
+          </a>
+        </div>
+      </li>
+      
+      <li class="has-submenu" id="grammarSubmenu">
+        <a href="javascript:void(0)" onclick="toggleSubmenu('grammarSubmenu')">
+          <span><span class="menu-icon">📖</span> Grammar</span>
+          <span class="arrow">▼</span>
+        </a>
+        <ul class="submenu" id="grammarSubmenuList">
+          <!-- Will be populated dynamically -->
+        </ul>
+      </li>
+      <li class="has-submenu" id="vocabSubmenu">
+        <a href="javascript:void(0)" onclick="toggleSubmenu('vocabSubmenu')">
+          <span><span class="menu-icon">📚</span> Vocabulary</span>
+          <span class="arrow">▼</span>
+        </a>
+        <ul class="submenu" id="vocabSubmenuList">
+          <!-- Will be populated dynamically -->
+        </ul>
+      </li>
+      <li class="has-submenu" id="flashcardsSubmenu">
+        <a href="javascript:void(0)" onclick="toggleSubmenu('flashcardsSubmenu')">
+          <span><span class="menu-icon">🃏</span> Flashcards</span>
+          <span class="arrow">▼</span>
+        </a>
+        <ul class="submenu" id="flashcardsSubmenuList">
+          <!-- Dynamically populated -->
+        </ul>
+      </li>
+      
+      <!-- VIP Client Menu Item -->
+      <li class="vip-menu-item">
+        <a href="javascript:void(0)" onclick="openSuperCodeModal(); toggleSidebar();" id="vipMenuItem">
+          <span class="menu-icon vip-star">⭐</span> VIP Client
+          <span class="vip-status-badge" id="vipStatusBadge"></span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Landing Page Container -->
+  <div id="landingPage">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <div class="logo-section">
+          <!-- Hamburger Menu -->
+          <div class="hamburger-menu" id="hamburgerBtn" onclick="toggleSidebar()">
+            <div class="bars-container">
+              <div class="bar"></div>
+              <div class="bar"></div>
+              <div class="bar"></div>
+            </div>
+          </div>
+          <img id="headerLogo" src="https://i.ibb.co/WN0XY5Lv/logo.png" alt="Logo" class="logo">
+          <div class="logo-text">
+            <h1 id="headerTitle">Mock Stream Exams</h1>
+            <p id="headerSubtitle">Bilim va malakalarni baholash agentligi namunasida</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="container">
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+          <h2>Choose Your Mock Exam</h2>
+          <p>Select the exam type you want to practice</p>
+        </div>
+
+        <!-- Exam Cards -->
+        <div class="cards-grid">
+          <!-- Speaking Mock -->
+          <div class="exam-card speaking" onclick="showSpeakingOptions()">
+            <span class="exam-icon">🎤</span>
+            <h3>Speaking Mock</h3>
+            <p>Practice your speaking skills with interactive mock exams. Choose between IELTS or CEFR format.</p>
+            <button class="exam-btn">Start Speaking Mock</button>
+          </div>
+
+          <!-- Writing Mock -->
+          <div class="exam-card writing" onclick="showWritingOptions()">
+            <span class="exam-icon">✍️</span>
+            <h3>Writing Mock</h3>
+            <p>Test your writing abilities with comprehensive writing tasks. Choose between IELTS or CEFR format.</p>
+            <button class="exam-btn">Start Writing Mock</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p id="footerText">&copy; 2025 Mock Stream. All rights reserved.</p>
+    </footer>
+  </div>
+  
+  <!-- Writing Options Modal -->
+  <div class="writing-modal-overlay" id="writingModal" onclick="closeWritingModal(event)">
+    <div class="writing-modal" onclick="event.stopPropagation()">
+      <h3>✍️ Writing Mock</h3>
+      <p>Select your exam format</p>
+      <div class="writing-options">
+        <button class="writing-option-btn ielts" onclick="selectWritingType('ielts')">
+          <span class="option-icon">🌍</span>
+          <span class="option-title">IELTS</span>
+          <span class="option-desc">International English</span>
+        </button>
+        <button class="writing-option-btn cefr" onclick="selectWritingType('cefr')">
+          <img src="https://flagcdn.com/48x36/uz.png" alt="UZ" style="width:36px;height:27px;margin-bottom:10px;">
+          <span class="option-title">CEFR</span>
+          <span class="option-desc">European Framework</span>
+        </button>
+      </div>
+      <button class="modal-close-btn" onclick="closeWritingModal()">Cancel</button>
+    </div>
+  </div>
+  
+  <!-- Speaking Options Modal -->
+  <div class="speaking-modal-overlay" id="speakingModal" onclick="closeSpeakingModal(event)">
+    <div class="speaking-modal" onclick="event.stopPropagation()">
+      <h3>🎤 Speaking Mock</h3>
+      <p>Select your exam format</p>
+      <div class="speaking-options">
+        <button class="speaking-option-btn ielts" onclick="selectSpeakingType('ielts')">
+          <span class="option-icon">🌍</span>
+          <span class="option-title">IELTS</span>
+          <span class="option-desc">Schedule Video Call</span>
+        </button>
+        <button class="speaking-option-btn cefr" onclick="selectSpeakingType('cefr')">
+          <img src="https://flagcdn.com/48x36/uz.png" alt="UZ" style="width:36px;height:27px;margin-bottom:10px;">
+          <span class="option-title">CEFR</span>
+          <span class="option-desc">Practice Platform</span>
+        </button>
+      </div>
+      <button class="modal-close-btn" onclick="closeSpeakingModal()">Cancel</button>
+    </div>
+  </div>
+  
+  <!-- Super Code Modal Overlay -->
+  <div class="super-code-overlay" id="superCodeOverlay" onclick="closeSuperCodeModal()">
+    <div class="super-code-modal" onclick="event.stopPropagation()">
+      <h3><span class="vip-star">⭐</span> VIP Access</h3>
+      <p>Enter your super code to unlock all premium features</p>
+      <div class="input-group">
+        <input type="text" id="superCodeInput" placeholder="Enter super code" autocomplete="off">
+        <button class="verify-btn" id="superCodeBtn" onclick="validateSuperCode()">Verify</button>
+      </div>
+      <div class="status-text" id="superCodeStatus"></div>
+      <button class="close-btn" onclick="closeSuperCodeModal()">Cancel</button>
+    </div>
+  </div>
+  
+  <!-- Iframe for loading mocks (stays in same page, keeps fullscreen) -->
+  <iframe id="mockFrame" allowfullscreen></iframe>
+  
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-content">
+      <span class="loading-icon" id="loadingIcon">📝</span>
+      <h3 class="loading-title" id="loadingTitle">Loading...</h3>
+      <p class="loading-subtitle" id="loadingSubtitle">Preparing your exam environment</p>
+      <div class="progress-container">
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-info">
+          <span class="progress-status" id="progressStatus">Initializing...</span>
+          <span class="progress-percent" id="progressPercent">0%</span>
+        </div>
+        <div class="loading-steps" id="loadingSteps"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== SIDEBAR MENU TOGGLE =====
+    function toggleSidebar() {
+      const hamburger = document.getElementById('hamburgerBtn');
+      const sidebar = document.getElementById('sidebarMenu');
+      const overlay = document.getElementById('sidebarOverlay');
+      
+      hamburger.classList.toggle('active');
+      sidebar.classList.toggle('active');
+      overlay.classList.toggle('active');
+    }
+
+    // ===== SUBMENU TOGGLE =====
+    function toggleSubmenu(id) {
+      const submenu = document.getElementById(id);
+      submenu.classList.toggle('open');
+    }
+
+    // ===== DYNAMIC GRAMMAR MENU =====
+    // ✏️ TO ADD A NEW GRAMMAR TEST: Just add a new line
+    const grammarTests = [
+      { file: 'test.html?test=subjunctive-mood01&type=grammar', name: 'Subjunctive Mood', icon: '📝' }
+      // Add more grammar tests here
+    ];
+
+    function loadGrammarMenu() {
+      const submenuList = document.getElementById('grammarSubmenuList');
+      if (!submenuList) return;
+
+      const defaultIcon = '📖';
+      if (grammarTests.length === 0) {
+        submenuList.innerHTML = `
+          <li class="empty-state-container">
+            <div class="empty-state">
+              <span class="empty-icon">🔜</span>
+              <span class="empty-text">Coming Soon</span>
+            </div>
+          </li>`;
+        return;
+      }
+
+      const header = `<li class="submenu-header">Grammar Tests <span class="count-badge">${grammarTests.length}</span></li>`;
+      const items = grammarTests.map(test => {
+        const icon = test.icon || defaultIcon;
+        return `<li><a href="${test.file}">
+          <span class="menu-icon">${icon}</span>
+          <span class="item-text"><span class="item-title">${test.name}</span></span>
+          <span class="item-badge">Start</span>
+        </a></li>`;
+      }).join('');
+      
+      submenuList.innerHTML = header + items;
+    }
+
+    // ===== DYNAMIC VOCABULARY MENU =====
+    // ✏️ TO ADD A NEW VOCABULARY TEST: Just add a new line
+    const vocabTests = [
+      { file: 'test.html?test=mixed-vocab01&type=vocabulary', name: 'Mixed Vocabulary', icon: '🔤' }
+      // Add more vocabulary tests here
+    ];
+
+    function loadVocabMenu() {
+      const submenuList = document.getElementById('vocabSubmenuList');
+      if (!submenuList) return;
+
+      const defaultIcon = '📚';
+      if (vocabTests.length === 0) {
+        submenuList.innerHTML = `
+          <li class="empty-state-container">
+            <div class="empty-state">
+              <span class="empty-icon">🔜</span>
+              <span class="empty-text">Coming Soon</span>
+            </div>
+          </li>`;
+        return;
+      }
+
+      const header = `<li class="submenu-header">Vocabulary Tests <span class="count-badge">${vocabTests.length}</span></li>`;
+      const items = vocabTests.map(test => {
+        const icon = test.icon || defaultIcon;
+        return `<li><a href="${test.file}">
+          <span class="menu-icon">${icon}</span>
+          <span class="item-text"><span class="item-title">${test.name}</span></span>
+          <span class="item-badge">Start</span>
+        </a></li>`;
+      }).join('');
+      
+      submenuList.innerHTML = header + items;
+    }
+
+    // ===== DYNAMIC FLASHCARDS MENU =====
+    // ✏️ TO ADD A NEW FLASHCARD TOPIC:
+    // Just add a new line like: { file: 'your-file.js', name: 'Display Name' }
+    // Icon is OPTIONAL - if not provided, 📚 will be used as default
+    const flashcardTopics = [
+      { file: 'idioms01.js', name: 'Idioms', icon: '💬' },
+      { file: 'animals-kingdom01.js', name: 'Animals Kingdom', icon: '🦁' }
+      // Examples:
+      // { file: 'phrasal-verbs01.js', name: 'Phrasal Verbs', icon: '🔤' },
+      // { file: 'business01.js', name: 'Business Vocab' },  // ← no icon = uses default 📚
+    ];
+
+    function loadFlashcardsMenu() {
+      const submenuList = document.getElementById('flashcardsSubmenuList');
+      if (!submenuList) return;
+
+      const defaultIcon = '📚';  // Default icon if none specified
+      
+      if (flashcardTopics.length === 0) {
+        submenuList.innerHTML = `
+          <li class="empty-state-container">
+            <div class="empty-state">
+              <span class="empty-icon">🔜</span>
+              <span class="empty-text">Coming Soon</span>
+            </div>
+          </li>`;
+        return;
+      }
+
+      const header = `<li class="submenu-header">Flashcard Decks <span class="count-badge">${flashcardTopics.length}</span></li>`;
+      const items = flashcardTopics.map(topic => {
+        const baseName = topic.file.replace('.js', '');
+        const icon = topic.icon || defaultIcon;
+        return `<li><a href="flashcards.html?topic=${baseName}">
+          <span class="menu-icon">${icon}</span>
+          <span class="item-text"><span class="item-title">${topic.name}</span></span>
+          <span class="item-badge">Study</span>
+        </a></li>`;
+      }).join('');
+      
+      submenuList.innerHTML = header + items;
+    }
+
+    // Load all menus on page ready
+    loadGrammarMenu();
+    loadVocabMenu();
+    loadFlashcardsMenu();
+    
+    // Auto System Theme Detection
+    const html = document.documentElement;
+    
+    function applySystemTheme() {
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      html.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+    }
+    
+    // Apply on load
+    applySystemTheme();
+    
+    // Listen for system theme changes
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applySystemTheme);
+    
+    // Lock to portrait orientation on mobile
+    function lockPortrait() {
+      if (screen.orientation && screen.orientation.lock) {
+        screen.orientation.lock('portrait').catch(() => {});
+      }
+    }
+    
+    // Fullscreen function
+    function enterFullscreen() {
+      const elem = document.documentElement;
+      if (elem.requestFullscreen) {
+        elem.requestFullscreen().then(lockPortrait).catch(() => {});
+      } else if (elem.webkitRequestFullscreen) {
+        elem.webkitRequestFullscreen();
+        lockPortrait();
+      } else if (elem.msRequestFullscreen) {
+        elem.msRequestFullscreen();
+        lockPortrait();
+      }
+    }
+    
+    // Exit fullscreen function
+    function exitFullscreen() {
+      if (document.exitFullscreen) {
+        document.exitFullscreen();
+      } else if (document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+      } else if (document.msExitFullscreen) {
+        document.msExitFullscreen();
+      }
+    }
+    
+    // Make exitFullscreen globally available
+    window.exitFullscreenForDownload = exitFullscreen;
+    
+    // Check if click target should NOT trigger fullscreen
+    function shouldSkipFullscreen(target) {
+      // Skip if clicking on interactive elements
+      if (target.closest('button, a, input, select, textarea, [role="button"], .card, label, [onclick]')) {
+        return true;
+      }
+      return false;
+    }
+    
+    // Universal fullscreen - tap anywhere to enter fullscreen (but not on interactive elements)
+    document.addEventListener('click', function(e) {
+      if (!document.fullscreenElement && !shouldSkipFullscreen(e.target)) {
+        enterFullscreen();
+      }
+    });
+    
+    // Also handle touch for mobile devices
+    document.addEventListener('touchstart', function(e) {
+      if (!document.fullscreenElement && !shouldSkipFullscreen(e.target)) {
+        enterFullscreen();
+      }
+    }, { passive: true });
+    
+    // ========== IFRAME MOCK LOADING ==========
+    const landingPage = document.getElementById('landingPage');
+    let mockFrame = document.getElementById('mockFrame');
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    const progressFill = document.getElementById('progressFill');
+    const progressPercent = document.getElementById('progressPercent');
+    const progressStatus = document.getElementById('progressStatus');
+    const loadingSteps = document.getElementById('loadingSteps');
+    const loadingIcon = document.getElementById('loadingIcon');
+    const loadingTitle = document.getElementById('loadingTitle');
+    const loadingSubtitle = document.getElementById('loadingSubtitle');
+    
+    // Loading steps with messages
+    const loadingStepsData = [
+      { percent: 0, status: 'Initializing...', step: 'Starting up' },
+      { percent: 12, status: 'Loading resources...', step: 'Fetching core assets' },
+      { percent: 25, status: 'Loading resources...', step: 'Downloading stylesheets' },
+      { percent: 38, status: 'Preparing interface...', step: 'Building UI components' },
+      { percent: 50, status: 'Loading mock data...', step: 'Importing question banks' },
+      { percent: 62, status: 'Loading mock data...', step: 'Parsing exam content' },
+      { percent: 75, status: 'Configuring settings...', step: 'Applying preferences' },
+      { percent: 88, status: 'Almost ready...', step: 'Final preparations' },
+      { percent: 100, status: 'Ready!', step: 'Launching exam...' }
+    ];
+    
+    let isLoadingMock = false;
+    let currentLoadingType = '';
+    
+    // Animate progress bar
+    function animateProgress(onComplete) {
+      let currentStep = 0;
+      const totalDuration = 3000; // 3 seconds total
+      const stepDuration = totalDuration / loadingStepsData.length;
+      
+      function updateProgress() {
+        if (currentStep >= loadingStepsData.length) {
+          if (onComplete) onComplete();
+          return;
+        }
+        
+        const step = loadingStepsData[currentStep];
+        progressFill.style.width = step.percent + '%';
+        progressPercent.textContent = step.percent + '%';
+        progressStatus.textContent = step.status;
+        loadingSteps.textContent = step.step;
+        
+        currentStep++;
+        
+        // Add some randomness to feel more natural (±50ms)
+        const variance = Math.random() * 100 - 50;
+        const delay = stepDuration + variance;
+        
+        setTimeout(updateProgress, Math.max(150, delay));
+      }
+      
+      updateProgress();
+    }
+    
+    // Reset loading state
+    function resetLoadingState() {
+      progressFill.style.width = '0%';
+      progressPercent.textContent = '0%';
+      progressStatus.textContent = 'Initializing...';
+      loadingSteps.textContent = '';
+      isLoadingMock = false;
+    }
+    
+    // Load mock in iframe with loading screen
+    function loadMock(page, type) {
+      if (isLoadingMock) return;
+      isLoadingMock = true;
+      currentLoadingType = type || 'writing';
+      
+      // Configure loading screen based on type
+      if (currentLoadingType === 'speaking') {
+        loadingOverlay.classList.add('speaking');
+        loadingIcon.textContent = '🎤';
+        loadingTitle.textContent = 'Loading Speaking Mock';
+      } else {
+        loadingOverlay.classList.remove('speaking');
+        loadingIcon.textContent = '✍️';
+        loadingTitle.textContent = 'Loading Writing Mock';
+      }
+      loadingSubtitle.textContent = 'Preparing your exam environment';
+      
+      // Hide modals and show loading
+      writingModal.classList.remove('show');
+      speakingModal.classList.remove('show');
+      loadingOverlay.classList.add('show');
+      
+      // Reset and start progress animation
+      resetLoadingState();
+      isLoadingMock = true;
+      
+      // Start loading iframe in background
+      mockFrame.src = page;
+      
+      let iframeReady = false;
+      let progressDone = false;
+      
+      const tryShowMock = () => {
+        if (iframeReady && progressDone) {
+          // Small delay for smooth transition
+          setTimeout(() => {
+            loadingOverlay.classList.remove('show');
+            loadingOverlay.classList.remove('speaking');
+            landingPage.style.display = 'none';
+            mockFrame.style.display = 'block';
+            mockFrame.style.zIndex = '9999';
+            mockFrame.style.pointerEvents = 'auto';
+            resetLoadingState();
+          }, 200);
+        }
+      };
+      
+      // Mark iframe as ready when loaded
+      mockFrame.onload = () => {
+        iframeReady = true;
+        tryShowMock();
+      };
+      
+      // Start progress animation
+      animateProgress(() => {
+        progressDone = true;
+        tryShowMock();
+      });
+    }
+    
+    // Return to landing page
+    function returnToLanding() {
+      // Completely remove old iframe and create new one
+      mockFrame.remove();
+      
+      // Create fresh iframe
+      const newFrame = document.createElement('iframe');
+      newFrame.id = 'mockFrame';
+      newFrame.setAttribute('allowfullscreen', '');
+      newFrame.style.cssText = 'display:none;position:fixed;top:0;left:0;width:100%;height:100%;border:none;z-index:-1;background:#f3f9f7;pointer-events:none;';
+      document.body.appendChild(newFrame);
+      mockFrame = newFrame;
+      
+      // Show landing page
+      landingPage.style.display = 'flex';
+    }
+    
+    // Make returnToLanding available globally (for iframe to call)
+    window.returnToLanding = returnToLanding;
+    
+    // ========== WRITING OPTIONS MODAL ==========
+    const writingModal = document.getElementById('writingModal');
+    
+    function showWritingOptions() {
+      writingModal.classList.add('show');
+    }
+    
+    function closeWritingModal(event) {
+      if (!event || event.target === writingModal) {
+        writingModal.classList.remove('show');
+      }
+    }
+    
+    function selectWritingType(type) {
+      closeWritingModal();
+      if (type === 'ielts') {
+        loadMock('Writing IELTS Mock.html', 'writing');
+      } else {
+        loadMock('Writing Mocks.html', 'writing');
+      }
+    }
+    
+    // ========== SPEAKING OPTIONS MODAL ==========
+    const speakingModal = document.getElementById('speakingModal');
+    
+    function showSpeakingOptions() {
+      speakingModal.classList.add('show');
+    }
+    
+    function closeSpeakingModal(event) {
+      if (!event || event.target === speakingModal) {
+        speakingModal.classList.remove('show');
+      }
+    }
+    
+    function selectSpeakingType(type) {
+      closeSpeakingModal();
+      if (type === 'ielts') {
+        loadMock('Speaking IELTS Booking.html', 'speaking');
+      } else {
+        loadMock('Speaking Mocks.html', 'speaking');
+      }
+    }
+    
+    // Close modal with Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        if (writingModal.classList.contains('show')) {
+          closeWritingModal();
+        }
+        if (speakingModal.classList.contains('show')) {
+          closeSpeakingModal();
+        }
+      }
+    });
+    
+    // Listen for messages from iframe (for back button - works with file:// protocol)
+    window.addEventListener('message', function(event) {
+      if (event.data === 'returnToLanding') {
+        returnToLanding();
+      }
+    });
+    
+    // ========== BROWSER HISTORY MANAGEMENT ==========
+    // Track current navigation state
+    let currentView = 'landing'; // 'landing' or 'mock'
+    
+    // Handle browser back button (from parent index.html)
+    window.addEventListener('message', function(event) {
+      if (event.data === 'browserBack') {
+        handleBackNavigation();
+      }
+    });
+    
+    // Also handle back button directly if not in iframe
+    window.addEventListener('popstate', function(event) {
+      handleBackNavigation();
+    });
+    
+    // Handle back navigation logic
+    function handleBackNavigation() {
+      if (currentView === 'mock' && mockFrame.style.display === 'block') {
+        // If viewing a mock, go back to landing page
+        returnToLanding();
+        currentView = 'landing';
+      }
+      // If already on landing, the parent (index.html) handles it
+    }
+    
+    // Update loadMock to track state
+    const originalLoadMock = loadMock;
+    loadMock = function(page, type) {
+      currentView = 'mock';
+      originalLoadMock(page, type);
+    };
+    
+    // Update returnToLanding to track state
+    const originalReturnToLanding = returnToLanding;
+    returnToLanding = function() {
+      currentView = 'landing';
+      originalReturnToLanding();
+    };
+    window.returnToLanding = returnToLanding;
+    
+    // Keyboard shortcuts for navigation
+    document.addEventListener('keydown', (e) => {
+      // Only work when on landing page
+      if (!landingPage.classList.contains('hidden')) {
+        if (e.key === '1') {
+          loadMock('Speaking Mocks.html', 'speaking');
+        } else if (e.key === '2') {
+          loadMock('Writing Mocks.html', 'writing');
+        }
+      }
+    });
+
+    // ===== SECURITY: Disable right-click and developer shortcuts =====
+    let adminModeEnabled = false;
+
+    // Admin mode toggle: Ctrl+Shift+Alt+K
+    document.addEventListener('keydown', function(e) {
+      if (e.ctrlKey && e.shiftKey && e.altKey && (e.key === 'K' || e.key === 'k' || e.keyCode === 75)) {
+        e.preventDefault();
+        adminModeEnabled = !adminModeEnabled;
+        if (adminModeEnabled) {
+          alert('🔓 ADMIN MODE ENABLED\n\nAll restrictions disabled:\n• DevTools (F12, Ctrl+Shift+I)\n• View Source (Ctrl+U)\n• Right-click\n• Save Page (Ctrl+S)\n• Print (Ctrl+P)');
+        } else {
+          alert('🔒 ADMIN MODE DISABLED\n\nAll restrictions re-enabled.');
+        }
+        return false;
+      }
+    });
+
+    // Disable right-click context menu
+    document.addEventListener('contextmenu', function(e) {
+      if (!adminModeEnabled) {
+        e.preventDefault();
+        return false;
+      }
+    });
+
+    // Disable developer tools shortcuts
+    document.addEventListener('keydown', function(e) {
+      if (adminModeEnabled) return; // Skip if admin mode is active
+      
+      // F12 - Developer Tools
+      if (e.key === 'F12' || e.keyCode === 123) {
+        e.preventDefault();
+        return false;
+      }
+      // Ctrl+Shift+I - DevTools/Inspector
+      if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.keyCode === 73)) {
+        e.preventDefault();
+        return false;
+      }
+      // Ctrl+Shift+J - Console
+      if (e.ctrlKey && e.shiftKey && (e.key === 'J' || e.key === 'j' || e.keyCode === 74)) {
+        e.preventDefault();
+        return false;
+      }
+      // Ctrl+Shift+C - Element picker
+      if (e.ctrlKey && e.shiftKey && (e.key === 'C' || e.key === 'c' || e.keyCode === 67)) {
+        e.preventDefault();
+        return false;
+      }
+      // Ctrl+U - View page source
+      if (e.ctrlKey && (e.key === 'U' || e.key === 'u' || e.keyCode === 85)) {
+        e.preventDefault();
+        return false;
+      }
+      // Ctrl+S - Save page
+      if (e.ctrlKey && (e.key === 'S' || e.key === 's' || e.keyCode === 83)) {
+        e.preventDefault();
+        return false;
+      }
+      // Ctrl+P - Print
+      if (e.ctrlKey && (e.key === 'P' || e.key === 'p' || e.keyCode === 80)) {
+        e.preventDefault();
+        return false;
+      }
+    });
+    
+    // Add hover effect enhancement
+    const cards = document.querySelectorAll('.exam-card');
+    cards.forEach(card => {
+      card.addEventListener('mouseenter', () => {
+        card.style.transform = 'translateY(-4px) scale(1.02)';
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'translateY(0) scale(1)';
+      });
+    });
+
+    // Load logo and wording from question files
+    function updateHeaderFromQuestionFiles() {
+      // Try Speaking test data first (primary)
+      if (window.SPEAKING_TEST_DATA && window.SPEAKING_TEST_DATA.settings) {
+        const settings = window.SPEAKING_TEST_DATA.settings;
+        if (settings.logoUrl) {
+          document.getElementById('headerLogo').src = settings.logoUrl;
+        }
+        if (settings.logoWording) {
+          document.getElementById('headerTitle').textContent = settings.logoWording + ' Exams';
+          // Footer copyright always stays as Mock Stream - the true owner
+        }
+        // Subtitle is hardcoded - do not change it
+      }
+    }
+    
+    // Run after page loads
+    updateHeaderFromQuestionFiles();
+    
+    // ===== SUPER CODE FUNCTIONALITY =====
+    // Using sessionStorage - clears when browser/tab is closed (more secure than localStorage)
+    const SUPER_ACCESS_KEY = 'vipSessionAccess';
+    
+    // Check if super access is already unlocked on page load
+    function checkSuperAccessStatus() {
+      const isUnlocked = sessionStorage.getItem(SUPER_ACCESS_KEY) === 'true';
+      
+      if (isUnlocked) {
+        showSuperUnlockedState();
+        return true;
+      }
+      return false;
+    }
+    
+    function showSuperUnlockedState() {
+      // Update VIP menu item in sidebar
+      const vipMenuItem = document.getElementById('vipMenuItem');
+      const vipStatusBadge = document.getElementById('vipStatusBadge');
+      
+      if (vipMenuItem) {
+        vipMenuItem.classList.add('unlocked');
+        vipMenuItem.innerHTML = '<span class="menu-icon vip-star">✅</span> VIP Client <span class="vip-status-badge active" id="vipStatusBadge">Active</span>';
+      }
+    }
+    
+    function openSuperCodeModal() {
+      // If already unlocked, just show a message
+      if (sessionStorage.getItem(SUPER_ACCESS_KEY) === 'true') {
+        alert('✅ VIP Access is already active for this session!');
+        return;
+      }
+      
+      const overlay = document.getElementById('superCodeOverlay');
+      if (overlay) {
+        overlay.classList.add('visible');
+        setTimeout(() => {
+          document.getElementById('superCodeInput')?.focus();
+        }, 100);
+      }
+    }
+    
+    function closeSuperCodeModal() {
+      const overlay = document.getElementById('superCodeOverlay');
+      if (overlay) {
+        overlay.classList.remove('visible');
+      }
+    }
+    
+    async function validateSuperCode() {
+      const input = document.getElementById('superCodeInput');
+      const btn = document.getElementById('superCodeBtn');
+      const status = document.getElementById('superCodeStatus');
+      
+      const code = input.value.trim();
+      
+      if (!code) {
+        status.className = 'status-text error';
+        status.textContent = 'Please enter a code';
+        return;
+      }
+      
+      // Validate that code is a number
+      const passcodeInt = parseInt(code, 10);
+      if (isNaN(passcodeInt)) {
+        status.className = 'status-text error';
+        status.textContent = 'Code must be a number';
+        return;
+      }
+      
+      // Disable button and show loading
+      btn.disabled = true;
+      btn.textContent = '⏳';
+      status.className = 'status-text loading';
+      status.textContent = 'Verifying...';
+      
+      try {
+        // Verify with admin0709 backend
+        const response = await fetch('https://admin0709.alwaysdata.net/verify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ passcode: passcodeInt })
+        });
+        
+        if (!response.ok) {
+          throw new Error('Server error');
+        }
+        
+        const data = await response.json();
+        
+        if (data.access) {
+          // Success! Store super access in sessionStorage (clears when tab/browser closes)
+          sessionStorage.setItem(SUPER_ACCESS_KEY, 'true');
+          
+          status.className = 'status-text success';
+          status.textContent = '✅ ' + (data.message || 'All features unlocked!');
+          
+          // Show unlocked state and close modal
+          setTimeout(() => {
+            showSuperUnlockedState();
+            closeSuperCodeModal();
+          }, 1000);
+        } else {
+          throw new Error('Invalid code');
+        }
+      } catch (error) {
+        status.className = 'status-text error';
+        status.textContent = '❌ Invalid or expired code';
+        btn.disabled = false;
+        btn.textContent = 'Verify';
+      }
+    }
+    
+    // Allow Enter key to submit
+    document.getElementById('superCodeInput')?.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        validateSuperCode();
+      }
+    });
+    
+    // Check super access status on page load
+    checkSuperAccessStatus();
+    
+    // Global function to check if super access is unlocked (for other pages to use)
+    window.isSuperAccessUnlocked = function() {
+      return sessionStorage.getItem(SUPER_ACCESS_KEY) === 'true';
+    };
+  </script>
+</body>
+</html>

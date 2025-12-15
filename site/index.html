@@ -1,0 +1,2170 @@
+<!DOCTYPE html>
+<html data-theme="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<link rel="shortcut icon" href="https://i.ibb.co/WN0XY5Lv/logo.png">
+<title>Mock Stream</title>
+<style>
+  :root{
+    --brand:#116a60;
+    --brand-glow:rgba(17, 106, 96, 0.3);
+    --ink:#0e141b;
+    --muted:#5a6a75;
+    --bg:#f3f9f7;
+    --card:#ffffff;
+  }
+  [data-theme="dark"]{
+    --brand:#5fd6c1;
+    --brand-glow:rgba(95, 214, 193, 0.3);
+    --ink:#e6f1ef;
+    --muted:#a8b5b2;
+    --bg:#0b1211;
+    --card:#0f1716;
+  }
+  
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+  
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  
+  /* ===== ADMIN PANEL STYLES (Light Theme) ===== */
+  .admin-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 10000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(8px);
+  }
+  
+  .admin-modal-overlay.show {
+    display: flex;
+  }
+  
+  .admin-passcode-modal {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 32px;
+    max-width: 380px;
+    width: 90%;
+    text-align: center;
+    animation: adminSlideIn 0.3s ease;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+  }
+  
+  @keyframes adminSlideIn {
+    from { transform: scale(0.9) translateY(-20px); opacity: 0; }
+    to { transform: scale(1) translateY(0); opacity: 1; }
+  }
+  
+  .admin-passcode-modal h2 {
+    color: #f59e0b;
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+  
+  .admin-passcode-modal p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+  
+  .admin-passcode-input {
+    width: 100%;
+    padding: 14px 18px;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    color: #1e293b;
+    font-size: 18px;
+    text-align: center;
+    letter-spacing: 4px;
+    font-family: 'Consolas', monospace;
+    margin-bottom: 16px;
+  }
+  
+  .admin-passcode-input:focus {
+    outline: none;
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+  }
+  
+  .admin-passcode-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 12px;
+    transition: all 0.2s;
+  }
+  
+  .admin-passcode-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+  }
+  
+  .admin-cancel-btn {
+    background: #e2e8f0;
+    color: #475569;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  
+  .admin-error {
+    color: #ef4444;
+    font-size: 13px;
+    margin-top: 8px;
+  }
+  
+  /* Admin Panel */
+  .admin-panel {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    max-width: 1100px;
+    width: 98%;
+    max-height: 95vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    animation: adminSlideIn 0.3s ease;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+  }
+  
+  .admin-panel-header {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .admin-panel-header h2 {
+    color: white;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .admin-close-btn {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  
+  .admin-close-btn:hover {
+    background: rgba(255,255,255,0.3);
+  }
+  
+  .admin-panel-body {
+    padding: 16px;
+    overflow-y: auto;
+    flex: 1;
+    background: #f8fafc;
+  }
+  
+  /* One-Time Passcode Section */
+  .otp-section {
+    background: linear-gradient(135deg, #059669, #047857);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+  }
+  
+  .otp-section h3 {
+    color: white;
+    font-size: 13px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .otp-input-row {
+    display: flex;
+    gap: 10px;
+  }
+  
+  .otp-input {
+    flex: 1;
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.95);
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 8px;
+    color: #1e293b;
+    font-size: 15px;
+    font-family: 'Consolas', monospace;
+  }
+  
+  .otp-input::placeholder {
+    color: #94a3b8;
+  }
+  
+  .otp-input:focus {
+    outline: none;
+    border-color: white;
+  }
+  
+  .otp-apply-btn {
+    padding: 10px 20px;
+    background: white;
+    border: none;
+    border-radius: 8px;
+    color: #047857;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  
+  .otp-status {
+    color: rgba(255,255,255,0.9);
+    font-size: 12px;
+    margin-top: 8px;
+  }
+  
+  /* Two Column Layout */
+  .admin-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    height: calc(100% - 120px);
+    min-height: 400px;
+  }
+  
+  @media (max-width: 700px) {
+    .admin-columns {
+      grid-template-columns: 1fr;
+      height: auto;
+    }
+    .admin-column {
+      max-height: 350px;
+    }
+  }
+  
+  .admin-column {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+  
+  .column-header {
+    padding: 12px 16px;
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    flex-shrink: 0;
+  }
+  
+  .column-header.speaking {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+  }
+  
+  .column-header.writing {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  }
+  
+  .column-header .header-icon {
+    font-size: 20px;
+  }
+  
+  .column-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    background: #f8fafc;
+  }
+  
+  /* Mock Row */
+  .mock-row {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  }
+  
+  .mock-row:hover {
+    border-color: #10b981;
+    background: #ecfdf5;
+    box-shadow: 0 2px 4px rgba(16, 185, 129, 0.15);
+  }
+  
+  .mock-row.copied {
+    border-color: #10b981;
+    background: #d1fae5;
+  }
+  
+  .mock-row-header {
+    font-size: 11px;
+    color: #64748b;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  
+  .mock-row-content {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 13px;
+    color: #1e293b;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  
+  .mock-row-content .promo-code {
+    color: #d97706;
+    font-weight: 700;
+  }
+  
+  .mock-row-content .ai-code {
+    color: #059669;
+    font-weight: 700;
+  }
+  
+  .mock-row-content .separator {
+    color: #94a3b8;
+  }
+  
+  .mock-row-hint {
+    font-size: 9px;
+    color: #94a3b8;
+    margin-top: 2px;
+  }
+  
+  /* No OTP placeholder */
+  .no-otp-hint {
+    color: #64748b;
+    font-size: 12px;
+    text-align: center;
+    padding: 20px;
+  }
+  
+  .code-item-ready {
+    color: #10b981;
+    font-size: 9px;
+    margin-top: 4px;
+  }
+  
+  /* Ready credentials */
+  .ready-credential {
+    background: linear-gradient(135deg, #10b981, #059669);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  
+  .ready-credential:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+  }
+  
+  .ready-credential.copied {
+    background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+  }
+  
+  .ready-credential-label {
+    color: rgba(255,255,255,0.8);
+    font-size: 11px;
+  }
+  
+  .ready-credential-value {
+    color: white;
+    font-family: 'Consolas', monospace;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  
+  .ready-credential-hint {
+    color: rgba(255,255,255,0.7);
+    font-size: 11px;
+  }
+  
+  /* Scrollbar */
+  .admin-panel-body::-webkit-scrollbar,
+  .column-body::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .admin-panel-body::-webkit-scrollbar-track,
+  .column-body::-webkit-scrollbar-track {
+    background: #f1f5f9;
+  }
+  
+  .admin-panel-body::-webkit-scrollbar-thumb,
+  .column-body::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+  }
+  
+  /* Toast notification */
+  .admin-toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #10b981;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-weight: 600;
+    z-index: 10001;
+    transition: transform 0.3s ease;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+  }
+  
+  .admin-toast.show {
+    transform: translateX(-50%) translateY(0);
+  }
+  
+  /* Browser Recommendation Notice */
+  .browser-notice-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: fadeIn 0.3s ease;
+  }
+  
+  .browser-notice {
+    background: white;
+    border-radius: 24px;
+    padding: 28px 24px;
+    max-width: 360px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    animation: popIn 0.3s ease;
+  }
+  
+  .browser-notice-icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 16px;
+    background: linear-gradient(135deg, #4285f4, #34a853, #fbbc05, #ea4335);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+  }
+  
+  .browser-notice h3 {
+    color: #1e293b;
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+  
+  .browser-notice p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+  
+  .browser-notice-highlight {
+    color: #4285f4;
+    font-weight: 600;
+  }
+  
+  .browser-notice-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .browser-notice-btn {
+    padding: 14px 20px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  
+  .browser-notice-btn.primary {
+    background: linear-gradient(135deg, #4285f4, #1a73e8);
+    color: white;
+  }
+  
+  .browser-notice-btn.primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(66, 133, 244, 0.4);
+  }
+  
+  .browser-notice-btn.secondary {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+  }
+  
+  .browser-notice-btn.secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+  }
+  
+  .browser-notice-btn img {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .browser-notice-footer {
+    margin-top: 16px;
+    font-size: 12px;
+    color: #94a3b8;
+  }
+
+  /* Copy Menu Popup */
+  .copy-menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.3);
+    z-index: 10002;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.15s ease;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  .copy-menu {
+    background: white;
+    border-radius: 16px;
+    padding: 16px;
+    min-width: 280px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    animation: popIn 0.2s ease;
+  }
+  
+  @keyframes popIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  
+  .copy-menu-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  
+  .copy-menu-btn {
+    width: 100%;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 8px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .copy-menu-btn:last-child {
+    margin-bottom: 0;
+  }
+  
+  .copy-menu-btn.entry {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+  }
+  
+  .copy-menu-btn.entry:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+  }
+  
+  .copy-menu-btn.ai {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+  }
+  
+  .copy-menu-btn.ai:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+  }
+  
+  .copy-menu-btn.both {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    color: white;
+  }
+  
+  .copy-menu-btn.both:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+  }
+  
+  .copy-menu-btn.cancel {
+    background: #e2e8f0;
+    color: #64748b;
+  }
+  
+  .copy-menu-btn.cancel:hover {
+    background: #cbd5e1;
+  }
+  
+  .copy-menu-btn .btn-icon {
+    font-size: 16px;
+  }
+  
+  .copy-menu-code {
+    font-family: 'Consolas', monospace;
+    font-size: 11px;
+    opacity: 0.9;
+    margin-left: auto;
+  }
+
+  /* Welcome Screen */
+  #welcomeScreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    background: var(--bg);
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+  }
+  
+  #welcomeScreen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  
+  /* Animated Background */
+  .bg-pattern {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+      radial-gradient(circle at 20% 80%, var(--brand-glow) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, var(--brand-glow) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(17, 106, 96, 0.05) 0%, transparent 70%);
+    z-index: 0;
+    animation: bgPulse 8s ease-in-out infinite;
+  }
+
+  @keyframes bgPulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+
+  /* Floating particles */
+  .particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .particle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: var(--brand);
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: float 15s infinite;
+  }
+
+  .particle:nth-child(1) { left: 10%; animation-delay: 0s; animation-duration: 12s; }
+  .particle:nth-child(2) { left: 20%; animation-delay: 2s; animation-duration: 14s; }
+  .particle:nth-child(3) { left: 30%; animation-delay: 4s; animation-duration: 11s; }
+  .particle:nth-child(4) { left: 40%; animation-delay: 1s; animation-duration: 16s; }
+  .particle:nth-child(5) { left: 50%; animation-delay: 3s; animation-duration: 13s; }
+  .particle:nth-child(6) { left: 60%; animation-delay: 5s; animation-duration: 15s; }
+  .particle:nth-child(7) { left: 70%; animation-delay: 2s; animation-duration: 12s; }
+  .particle:nth-child(8) { left: 80%; animation-delay: 4s; animation-duration: 14s; }
+  .particle:nth-child(9) { left: 90%; animation-delay: 1s; animation-duration: 11s; }
+
+  @keyframes float {
+    0% {
+      transform: translateY(100vh) scale(0);
+      opacity: 0;
+    }
+    10% {
+      opacity: 0.3;
+    }
+    90% {
+      opacity: 0.3;
+    }
+    100% {
+      transform: translateY(-100vh) scale(1);
+      opacity: 0;
+    }
+  }
+
+  /* Main Content */
+  .content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+    animation: fadeInUp 1s ease-out;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Logo Container */
+  .logo-container {
+    position: relative;
+    margin-bottom: 30px;
+    animation: logoFloat 4s ease-in-out infinite;
+  }
+  
+  @keyframes logoFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .logo-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    height: 200px;
+    background: var(--brand);
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.4;
+    animation: logoGlow 3s ease-in-out infinite;
+  }
+
+  @keyframes logoGlow {
+    0%, 100% { 
+      opacity: 0.3;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    50% { 
+      opacity: 0.5;
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+  }
+
+  .logo {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 10px 30px var(--brand-glow));
+    border-radius: 50%;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  /* Logo Ring Animation */
+  .logo-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 180px;
+    height: 180px;
+    border: 3px solid var(--brand);
+    border-radius: 50%;
+    opacity: 0;
+    animation: ringPulse 2s ease-out infinite;
+  }
+
+  .logo-ring:nth-child(2) {
+    animation-delay: 0.5s;
+  }
+
+  .logo-ring:nth-child(3) {
+    animation-delay: 1s;
+  }
+
+  @keyframes ringPulse {
+    0% {
+      transform: translate(-50%, -50%) scale(0.8);
+      opacity: 0.8;
+    }
+    100% {
+      transform: translate(-50%, -50%) scale(1.5);
+      opacity: 0;
+    }
+  }
+
+  /* Title */
+  .title {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--brand);
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+
+  .subtitle {
+    font-size: 16px;
+    color: var(--muted);
+    margin-bottom: 40px;
+    max-width: 300px;
+    line-height: 1.5;
+  }
+
+  /* Continue Button */
+  .continue-btn {
+    position: relative;
+    padding: 18px 60px;
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    background: linear-gradient(135deg, var(--brand) 0%, #0e5950 100%);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 30px var(--brand-glow);
+  }
+
+  .continue-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s ease;
+  }
+
+  .continue-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 40px var(--brand-glow);
+  }
+
+  .continue-btn:hover::before {
+    left: 100%;
+  }
+
+  .continue-btn:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .btn-arrow {
+    display: inline-block;
+    margin-left: 10px;
+    transition: transform 0.3s ease;
+  }
+
+  .continue-btn:hover .btn-arrow {
+    transform: translateX(5px);
+  }
+
+  /* Footer */
+  .footer {
+    position: fixed;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    z-index: 1;
+  }
+
+  .footer p {
+    font-size: 12px;
+    color: var(--muted);
+    opacity: 0.7;
+  }
+
+  /* Responsive */
+  @media (max-width: 480px) {
+    .logo {
+      width: 120px;
+      height: 120px;
+    }
+    
+    .logo-glow {
+      width: 150px;
+      height: 150px;
+    }
+    
+    .logo-ring {
+      width: 140px;
+      height: 140px;
+    }
+    
+    .title {
+      font-size: 28px;
+    }
+    
+    .subtitle {
+      font-size: 14px;
+      padding: 0 20px;
+    }
+    
+    .continue-btn {
+      padding: 16px 50px;
+      font-size: 16px;
+    }
+    
+    .progress-container {
+      width: 240px;
+    }
+    
+    .progress-label {
+      font-size: 12px;
+    }
+    
+    .progress-steps {
+      font-size: 10px;
+    }
+    
+    /* Reduce particle count on mobile for performance */
+    .particle:nth-child(n+6) {
+      display: none;
+    }
+  }
+  
+  /* Reduce motion for users who prefer it */
+  @media (prefers-reduced-motion: reduce) {
+    .logo, .logo-glow, .logo-ring, .particle, .bg-pattern {
+      animation: none !important;
+    }
+    
+    .progress-fill {
+      animation: none !important;
+    }
+    
+    .logo {
+      transform: none;
+    }
+    
+    .logo-ring {
+      display: none;
+    }
+  }
+  
+  /* Touch device optimizations */
+  @media (hover: none) and (pointer: coarse) {
+    .continue-btn:hover {
+      transform: none;
+    }
+    
+    .continue-btn:active {
+      transform: scale(0.95);
+      background: linear-gradient(135deg, #0e5950 0%, var(--brand) 100%);
+    }
+  }
+
+  /* Loading state */
+  .loading .continue-btn {
+    pointer-events: none;
+  }
+
+  .loading .continue-btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 24px;
+    height: 24px;
+    border: 3px solid rgba(255,255,255,0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+  
+  /* ===== PROGRESS BAR ===== */
+  .progress-container {
+    width: 280px;
+    margin-top: 30px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.4s ease;
+  }
+  
+  .progress-container.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  
+  .progress-status {
+    font-weight: 500;
+    color: var(--ink);
+  }
+  
+  .progress-percent {
+    font-weight: 700;
+    color: var(--brand);
+  }
+  
+  .progress-bar {
+    width: 100%;
+    height: 8px;
+    background: var(--ring, #cfe1dd);
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+  }
+  
+  [data-theme="dark"] .progress-bar {
+    background: rgba(95, 214, 193, 0.2);
+  }
+  
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--brand) 0%, #0e8a7d 50%, var(--brand) 100%);
+    background-size: 200% 100%;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+    animation: progressShimmer 1.5s ease-in-out infinite;
+  }
+  
+  @keyframes progressShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+  
+  .progress-steps {
+    margin-top: 15px;
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+    min-height: 16px;
+  }
+  
+  /* ===== IFRAME CONTAINER ===== */
+  #appFrame {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    z-index: 50;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+    background: var(--bg);
+  }
+  
+  #appFrame.active {
+    opacity: 1;
+    visibility: visible;
+  }
+</style>
+</head>
+<body>
+  <!-- Browser Recommendation Notice -->
+  <div class="browser-notice-overlay" id="browserNotice" style="display:none;">
+    <div class="browser-notice">
+      <div class="browser-notice-icon" id="browserNoticeIcon" style="background:none;padding:0;">
+        <img src="https://www.google.com/chrome/static/images/chrome-logo-m100.svg" alt="Chrome" style="width:72px;height:72px;" onerror="this.parentElement.innerHTML='🌐';this.parentElement.style.background='linear-gradient(135deg, #4285f4, #34a853, #fbbc05, #ea4335)';">
+      </div>
+      <h3 id="browserNoticeTitle">Best Experience on Chrome</h3>
+      <p id="browserNoticeText">For the best testing experience, we recommend using <span class="browser-notice-highlight">Google Chrome</span>. Some features may not work properly in other browsers.<br><br><em style="color:#94a3b8;font-size:12px;">Already using Chrome? Just tap "Continue" below.</em></p>
+      <div class="browser-notice-buttons">
+        <a href="#" id="chromeDownloadBtn" class="browser-notice-btn primary" target="_blank">
+          <img src="https://www.google.com/chrome/static/images/chrome-logo-m100.svg" alt="Chrome" onerror="this.style.display='none'">
+          Download Chrome
+        </a>
+        <button class="browser-notice-btn secondary" onclick="dismissBrowserNotice()">
+          Continue Anyway
+        </button>
+      </div>
+      <div class="browser-notice-footer" id="browserNoticeFooter">You can always change browsers later</div>
+    </div>
+  </div>
+
+  <!-- Hamburger Menu Button -->
+  <div class="hamburger-menu" id="hamburgerBtn" onclick="toggleSidebar()">
+    <div class="bar"></div>
+    <div class="bar"></div>
+    <div class="bar"></div>
+  </div>
+  
+  <!-- Sidebar Overlay -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+  
+  <!-- Sidebar Menu -->
+  <nav class="sidebar-menu" id="sidebarMenu">
+    <h3>Menu</h3>
+    <ul>
+      <li><a href="landing.html" target="_self"><span class="menu-icon">🏠</span> Home</a></li>
+      <li><a href="Speaking Mocks.html" target="_self"><span class="menu-icon">🎤</span> Speaking Mocks</a></li>
+      <li><a href="Writing Mocks.html" target="_self"><span class="menu-icon">✍️</span> Writing Mocks</a></li>
+      <li><a href="Speaking IELTS Booking.html" target="_self"><span class="menu-icon">📅</span> IELTS Speaking</a></li>
+      <li><a href="Writing IELTS Mock.html" target="_self"><span class="menu-icon">📝</span> IELTS Writing</a></li>
+    </ul>
+  </nav>
+  
+  <!-- Welcome Screen (shown initially) -->
+  <div id="welcomeScreen">
+    <!-- Animated Background -->
+    <div class="bg-pattern"></div>
+    
+    <!-- Floating Particles -->
+    <div class="particles">
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="content">
+      <div class="logo-container">
+        <div class="logo-glow"></div>
+        <div class="logo-ring"></div>
+        <div class="logo-ring"></div>
+        <div class="logo-ring"></div>
+        <img id="logo" src="https://i.ibb.co/WN0XY5Lv/logo.png" alt="Mock Stream Logo" class="logo">
+      </div>
+      
+      <h1 class="title" id="brandTitle">Mock Stream</h1>
+      <p class="subtitle">Your gateway to exam success. Practice makes perfect.</p>
+      
+      <button class="continue-btn" id="continueBtn" onclick="enterAndContinue()">
+        Continue
+        <span class="btn-arrow">→</span>
+      </button>
+      
+      <!-- Progress Bar (shown during loading) -->
+      <div class="progress-container" id="progressContainer">
+        <div class="progress-label">
+          <span class="progress-status" id="progressStatus">Initializing...</span>
+          <span class="progress-percent" id="progressPercent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-steps" id="progressSteps"></div>
+      </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+      <p>© 2025 Mock Stream. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <!-- App iframe (loads landing.html and all other pages) -->
+  <iframe id="appFrame" src="about:blank" allow="fullscreen; microphone; camera"></iframe>
+
+  <!-- Admin Passcode Modal -->
+  <div class="admin-modal-overlay" id="adminPasscodeModal">
+    <div class="admin-passcode-modal">
+      <h2>🔐 Admin Access</h2>
+      <p>Enter the admin passcode to continue</p>
+      <input type="password" class="admin-passcode-input" id="adminPasscodeInput" placeholder="••••••••" maxlength="20">
+      <div class="admin-error" id="adminPasscodeError"></div>
+      <button class="admin-passcode-btn" id="adminPasscodeSubmit">Unlock Admin Panel</button>
+      <button class="admin-cancel-btn" onclick="closeAdminModal()">Cancel</button>
+    </div>
+  </div>
+  
+  <!-- Admin Panel Modal -->
+  <div class="admin-modal-overlay" id="adminPanelModal">
+    <div class="admin-panel">
+      <div class="admin-panel-header">
+        <h2>🛠️ Admin Panel</h2>
+        <button class="admin-close-btn" onclick="closeAdminPanel()">×</button>
+      </div>
+      <div class="admin-panel-body">
+        <!-- One-Time Passcode Input -->
+        <div class="otp-section">
+          <h3>🔑 Universal One-Time Passcode</h3>
+          <div class="otp-input-row">
+            <input type="text" class="otp-input" id="otpInput" placeholder="Enter OTP (e.g., 202512345678m)" oninput="autoApplyOTP()">
+            <button class="otp-apply-btn" onclick="applyOTP()">Apply</button>
+          </div>
+          <div class="otp-status" id="otpStatus">Enter OTP to auto-generate all ready credentials</div>
+        </div>
+        
+        <!-- Two Column Layout -->
+        <div class="admin-columns">
+          <!-- Speaking Column (Left) -->
+          <div class="admin-column">
+            <div class="column-header speaking">
+              <span class="header-icon">🎤</span>
+              <span>Speaking Mocks</span>
+            </div>
+            <div class="column-body" id="speakingColumnBody">
+              <div class="no-otp-hint">Enter OTP above to see ready credentials</div>
+            </div>
+          </div>
+          
+          <!-- Writing Column (Right) -->
+          <div class="admin-column">
+            <div class="column-header writing">
+              <span class="header-icon">✍️</span>
+              <span>Writing Mocks</span>
+            </div>
+            <div class="column-body" id="writingColumnBody">
+              <div class="no-otp-hint">Enter OTP above to see ready credentials</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Toast Notification -->
+  <div class="admin-toast" id="adminToast">Copied!</div>
+
+<!-- Load promocode files for admin panel -->
+<script src="speaking-promocodes.js"></script>
+<script src="writing-promocodes.js"></script>
+<script src="speaking-mock-codes.js"></script>
+<script src="writing-mock-codes.js"></script>
+
+<script>
+  // ===== BROWSER RECOMMENDATION NOTICE =====
+  (function checkBrowserRecommendation() {
+    // Skip if already dismissed or came from "Open in Chrome"
+    if (sessionStorage.getItem('browserNoticeIgnored')) return;
+    
+    // Check if URL has the "inChrome" parameter (meaning user clicked "Open in Chrome")
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has('inChrome')) {
+      // Remove the parameter from URL without reload (cleaner URL)
+      urlParams.delete('inChrome');
+      const newUrl = window.location.pathname + (urlParams.toString() ? '?' + urlParams.toString() : '') + window.location.hash;
+      window.history.replaceState({}, '', newUrl);
+      // Mark as ignored for this session
+      sessionStorage.setItem('browserNoticeIgnored', 'true');
+      return;
+    }
+    
+    const ua = navigator.userAgent.toLowerCase();
+    
+    // Show notice to everyone
+    setTimeout(() => {
+      const notice = document.getElementById('browserNotice');
+      if (notice) {
+        notice.style.display = 'flex';
+        
+        // Set appropriate action based on OS
+        const downloadBtn = document.getElementById('chromeDownloadBtn');
+        const isAndroid = /android/i.test(ua);
+        const isIOS = /iphone|ipad|ipod/i.test(ua);
+        
+        // Build current URL with inChrome parameter
+        const currentUrl = window.location.href;
+        const separator = currentUrl.includes('?') ? '&' : '?';
+        const chromeTargetUrl = currentUrl + separator + 'inChrome=1';
+        
+        if (isAndroid) {
+          // Android: Try to open in Chrome app, fallback to Play Store
+          downloadBtn.innerHTML = '<img src="https://www.google.com/chrome/static/images/chrome-logo-m100.svg" alt="Chrome" onerror="this.style.display=\'none\'"> Open in Chrome';
+          const intentUrl = 'intent://' + chromeTargetUrl.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end';
+          downloadBtn.href = intentUrl;
+          downloadBtn.onclick = function(e) {
+            // Try intent first, if fails after timeout, go to Play Store
+            setTimeout(() => {
+              window.location.href = 'https://play.google.com/store/apps/details?id=com.android.chrome';
+            }, 2000);
+          };
+        } else if (isIOS) {
+          // iOS: Use Chrome's custom URL scheme
+          downloadBtn.innerHTML = '<img src="https://www.google.com/chrome/static/images/chrome-logo-m100.svg" alt="Chrome" onerror="this.style.display=\'none\'"> Open in Chrome';
+          const chromeUrl = chromeTargetUrl.replace(/^https:\/\//, 'googlechromes://').replace(/^http:\/\//, 'googlechrome://');
+          downloadBtn.href = chromeUrl;
+          downloadBtn.onclick = function(e) {
+            e.preventDefault();
+            window.location.href = chromeUrl;
+            // If Chrome not installed, redirect to App Store after delay
+            setTimeout(() => {
+              window.location.href = 'https://apps.apple.com/app/google-chrome/id535886823';
+            }, 2500);
+          };
+        } else {
+          // Desktop: Can't open in Chrome directly, offer download
+          downloadBtn.href = 'https://www.google.com/chrome/';
+          downloadBtn.innerHTML = '<img src="https://www.google.com/chrome/static/images/chrome-logo-m100.svg" alt="Chrome" onerror="this.style.display=\'none\'"> Download Chrome';
+        }
+      }
+    }, 500);
+  })();
+  
+  function dismissBrowserNotice() {
+    const notice = document.getElementById('browserNotice');
+    if (notice) {
+      notice.style.display = 'none';
+      // Remember that user dismissed for this session
+      sessionStorage.setItem('browserNoticeIgnored', 'true');
+    }
+  }
+
+  // ===== ADMIN PANEL FUNCTIONALITY =====
+  const ADMIN_PASSCODE = '0423102628141203';
+  let logoTapCount = 0;
+  let logoTapTimer = null;
+  
+  // Logo tap detection (5 taps to open admin)
+  document.addEventListener('DOMContentLoaded', function() {
+    const logo = document.getElementById('logo');
+    if (logo) {
+      logo.addEventListener('click', function(e) {
+        e.stopPropagation();
+        logoTapCount++;
+        
+        // Reset counter after 2 seconds of no taps
+        clearTimeout(logoTapTimer);
+        logoTapTimer = setTimeout(() => {
+          logoTapCount = 0;
+        }, 2000);
+        
+        // Open admin modal after 5 taps
+        if (logoTapCount >= 5) {
+          logoTapCount = 0;
+          openAdminPasscodeModal();
+        }
+      });
+    }
+  });
+  
+  function openAdminPasscodeModal() {
+    const modal = document.getElementById('adminPasscodeModal');
+    modal.classList.add('show');
+    document.getElementById('adminPasscodeInput').value = '';
+    document.getElementById('adminPasscodeError').textContent = '';
+    document.getElementById('adminPasscodeInput').focus();
+  }
+  
+  function closeAdminModal() {
+    document.getElementById('adminPasscodeModal').classList.remove('show');
+  }
+  
+  function closeAdminPanel() {
+    document.getElementById('adminPanelModal').classList.remove('show');
+  }
+  
+  // Admin passcode verification
+  document.addEventListener('DOMContentLoaded', function() {
+    const submitBtn = document.getElementById('adminPasscodeSubmit');
+    const input = document.getElementById('adminPasscodeInput');
+    
+    if (submitBtn) {
+      submitBtn.addEventListener('click', verifyAdminPasscode);
+    }
+    
+    if (input) {
+      input.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') verifyAdminPasscode();
+      });
+    }
+  });
+  
+  function verifyAdminPasscode() {
+    const input = document.getElementById('adminPasscodeInput');
+    const error = document.getElementById('adminPasscodeError');
+    const enteredCode = input.value.trim();
+    
+    if (enteredCode === ADMIN_PASSCODE) {
+      closeAdminModal();
+      openAdminPanel();
+    } else {
+      error.textContent = '❌ Incorrect passcode';
+      input.value = '';
+      input.focus();
+    }
+  }
+  
+  function openAdminPanel() {
+    document.getElementById('adminPanelModal').classList.add('show');
+    // Initial load with no OTP
+    renderCredentials();
+  }
+  
+  let currentOTP = '';
+  let autoApplyTimeout = null;
+  
+  // Auto-apply OTP as user types
+  function autoApplyOTP() {
+    clearTimeout(autoApplyTimeout);
+    autoApplyTimeout = setTimeout(() => {
+      applyOTP();
+    }, 300);
+  }
+  
+  // Apply One-Time Passcode
+  function applyOTP() {
+    const input = document.getElementById('otpInput');
+    const status = document.getElementById('otpStatus');
+    currentOTP = input.value.trim();
+    
+    if (!currentOTP) {
+      status.textContent = 'Enter OTP to auto-generate all ready credentials';
+      status.style.color = 'rgba(255,255,255,0.9)';
+      renderCredentials();
+      return;
+    }
+    
+    status.textContent = '✅ OTP applied! Tap any row to copy all credentials.';
+    status.style.color = '#a7f3d0';
+    
+    renderCredentials();
+  }
+  
+  function renderCredentials() {
+    renderColumn('speaking', window.SPEAKING_MOCK_PROMOCODES, window.SPEAKING_MOCK_CODES);
+    renderColumn('writing', window.WRITING_MOCK_CODES ? window.WRITING_MOCK_PROMOCODES : null, window.WRITING_MOCK_CODES);
+  }
+  
+  function renderColumn(type, promocodes, aiCodes) {
+    const body = document.getElementById(type + 'ColumnBody');
+    if (!body) return;
+    
+    // Get the correct data
+    const promos = type === 'speaking' ? window.SPEAKING_MOCK_PROMOCODES : window.WRITING_MOCK_PROMOCODES;
+    const ais = type === 'speaking' ? window.SPEAKING_MOCK_CODES : window.WRITING_MOCK_CODES;
+    
+    if (!promos || !ais) {
+      body.innerHTML = '<div class="no-otp-hint">Code files not loaded</div>';
+      return;
+    }
+    
+    if (!currentOTP) {
+      body.innerHTML = '<div class="no-otp-hint">Enter OTP above to see ready credentials</div>';
+      return;
+    }
+    
+    body.innerHTML = '';
+    
+    // Get all mock numbers - normalize to integers to avoid duplicates
+    // Promocodes use "01", "02" strings, AI codes use 1, 2 numbers
+    const allKeys = [...Object.keys(promos), ...Object.keys(ais)];
+    const normalizedKeys = allKeys.map(k => parseInt(k));
+    const uniqueMockNumbers = [...new Set(normalizedKeys)].filter(n => !isNaN(n));
+    const sortedMocks = uniqueMockNumbers.sort((a, b) => a - b);
+    
+    for (const mockNum of sortedMocks) {
+      // Try both padded string key and numeric key
+      const paddedKey = String(mockNum).padStart(2, '0');
+      const promo = promos[paddedKey] || promos[String(mockNum)] || promos[mockNum] || '??';
+      const aiCode = ais[mockNum] || ais[paddedKey] || ais[String(mockNum)] || '????';
+      
+      // Generate full credentials
+      // Entry: promo + OTP (e.g., K7-202565126512)
+      const fullEntry = promo + '-' + currentOTP;
+      
+      // AI Score: Remove the year (first 4 digits) from OTP
+      // e.g., if OTP is "202565126512m", we use "65126512m" (without 2025)
+      const otpWithoutYear = currentOTP.substring(4); // Skip first 4 chars (year)
+      const fullAi = aiCode + '-' + otpWithoutYear;
+      
+      // Combined copy string
+      const combinedCopy = fullEntry + '\n' + fullAi;
+      
+      const mockLabel = String(mockNum).padStart(2, '0');
+      const rowId = type + '-row-' + mockNum;
+      
+      const row = document.createElement('div');
+      row.className = 'mock-row';
+      row.id = rowId;
+      row.innerHTML = `
+        <div class="mock-row-header">Mock ${mockLabel}</div>
+        <div class="mock-row-content">
+          <span class="promo-code">${fullEntry}</span>
+          <span class="separator">—</span>
+          <span class="ai-code">${fullAi}</span>
+        </div>
+        <div class="mock-row-hint">Tap to copy</div>
+      `;
+      
+      row.onclick = () => {
+        showCopyMenu(mockLabel, fullEntry, fullAi, combinedCopy, row);
+      };
+      
+      body.appendChild(row);
+    }
+  }
+  
+  // Show copy selection menu
+  function showCopyMenu(mockLabel, entryCode, aiCode, bothCodes, rowElement) {
+    // Create overlay
+    const overlay = document.createElement('div');
+    overlay.className = 'copy-menu-overlay';
+    overlay.onclick = (e) => {
+      if (e.target === overlay) {
+        overlay.remove();
+      }
+    };
+    
+    // Create menu
+    const menu = document.createElement('div');
+    menu.className = 'copy-menu';
+    menu.innerHTML = `
+      <div class="copy-menu-title">📋 Copy Mock ${mockLabel}</div>
+      <button class="copy-menu-btn entry" data-copy="entry">
+        <span class="btn-icon">🎟️</span>
+        <span>Entry Code</span>
+        <span class="copy-menu-code">${entryCode}</span>
+      </button>
+      <button class="copy-menu-btn ai" data-copy="ai">
+        <span class="btn-icon">🤖</span>
+        <span>AI Score Code</span>
+        <span class="copy-menu-code">${aiCode}</span>
+      </button>
+      <button class="copy-menu-btn both" data-copy="both">
+        <span class="btn-icon">📑</span>
+        <span>Copy Both</span>
+      </button>
+      <button class="copy-menu-btn cancel" data-copy="cancel">
+        <span>Cancel</span>
+      </button>
+    `;
+    
+    // Handle button clicks
+    menu.querySelectorAll('.copy-menu-btn').forEach(btn => {
+      btn.onclick = () => {
+        const action = btn.dataset.copy;
+        let textToCopy = '';
+        let message = '';
+        
+        switch(action) {
+          case 'entry':
+            textToCopy = entryCode;
+            message = 'Entry code copied!';
+            break;
+          case 'ai':
+            textToCopy = aiCode;
+            message = 'AI score code copied!';
+            break;
+          case 'both':
+            textToCopy = bothCodes;
+            message = 'Both codes copied!';
+            break;
+          case 'cancel':
+            overlay.remove();
+            return;
+        }
+        
+        navigator.clipboard.writeText(textToCopy).then(() => {
+          showToast(message);
+          rowElement.classList.add('copied');
+          setTimeout(() => rowElement.classList.remove('copied'), 1000);
+          overlay.remove();
+        });
+      };
+    });
+    
+    overlay.appendChild(menu);
+    document.body.appendChild(overlay);
+  }
+  
+  function copyCode(code, elementId) {
+    navigator.clipboard.writeText(code).then(() => {
+      showToast('Copied: ' + code);
+      
+      // Visual feedback
+      const el = document.getElementById(elementId);
+      if (el) {
+        el.classList.add('copied');
+        setTimeout(() => el.classList.remove('copied'), 1000);
+      }
+    });
+  }
+  
+  function showToast(message) {
+    const toast = document.getElementById('adminToast');
+    toast.textContent = message;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2000);
+  }
+  
+  // Load question files for logo/wording (optional)
+  const script = document.createElement('script');
+  script.src = 'questions S/questions.js';
+  script.onload = function() {
+    if (window.SPEAKING_TEST_DATA && window.SPEAKING_TEST_DATA.settings) {
+      const settings = window.SPEAKING_TEST_DATA.settings;
+      if (settings.logoUrl) {
+        document.getElementById('logo').src = settings.logoUrl;
+      }
+      if (settings.logoWording) {
+        document.getElementById('brandTitle').textContent = settings.logoWording;
+      }
+    }
+  };
+  document.head.appendChild(script);
+  
+  // Auto System Theme Detection
+  const html = document.documentElement;
+  function applySystemTheme() {
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    html.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+  }
+  applySystemTheme();
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applySystemTheme);
+  
+  const welcomeScreen = document.getElementById('welcomeScreen');
+  const appFrame = document.getElementById('appFrame');
+  const progressContainer = document.getElementById('progressContainer');
+  const progressFill = document.getElementById('progressFill');
+  const progressPercent = document.getElementById('progressPercent');
+  const progressStatus = document.getElementById('progressStatus');
+  const progressSteps = document.getElementById('progressSteps');
+  
+  let isLoading = false;
+  
+  // Loading steps with messages
+  const loadingSteps = [
+    { percent: 0, status: 'Initializing...', step: 'Starting up' },
+    { percent: 8, status: 'Loading resources...', step: 'Fetching core assets' },
+    { percent: 18, status: 'Loading resources...', step: 'Downloading stylesheets' },
+    { percent: 28, status: 'Preparing interface...', step: 'Building UI components' },
+    { percent: 38, status: 'Preparing interface...', step: 'Rendering elements' },
+    { percent: 48, status: 'Loading mock data...', step: 'Importing question banks' },
+    { percent: 58, status: 'Loading mock data...', step: 'Parsing exam content' },
+    { percent: 68, status: 'Configuring settings...', step: 'Applying preferences' },
+    { percent: 78, status: 'Configuring settings...', step: 'Initializing modules' },
+    { percent: 86, status: 'Almost ready...', step: 'Final preparations' },
+    { percent: 94, status: 'Finalizing...', step: 'Verifying integrity' },
+    { percent: 100, status: 'Ready!', step: 'Launching application...' }
+  ];
+  
+  // Animate progress bar
+  function animateProgress(onComplete) {
+    let currentStep = 0;
+    const totalDuration = 12000; // 12 seconds total for more official feel
+    const stepDuration = totalDuration / loadingSteps.length;
+    
+    function updateProgress() {
+      if (currentStep >= loadingSteps.length) {
+        if (onComplete) onComplete();
+        return;
+      }
+      
+      const step = loadingSteps[currentStep];
+      progressFill.style.width = step.percent + '%';
+      progressPercent.textContent = step.percent + '%';
+      progressStatus.textContent = step.status;
+      progressSteps.textContent = step.step;
+      
+      currentStep++;
+      
+      // Add some randomness to feel more natural (±200ms)
+      const variance = Math.random() * 400 - 200;
+      const delay = stepDuration + variance;
+      
+      setTimeout(updateProgress, Math.max(300, delay));
+    }
+    
+    updateProgress();
+  }
+  
+  // Enter fullscreen and show app in iframe
+  function enterAndContinue() {
+    if (isLoading) return;
+    isLoading = true;
+    
+    const btn = document.getElementById('continueBtn');
+    btn.style.opacity = '0';
+    btn.style.transform = 'scale(0.9)';
+    btn.style.pointerEvents = 'none';
+    
+    // Show progress bar
+    setTimeout(() => {
+      btn.style.display = 'none';
+      progressContainer.classList.add('visible');
+    }, 300);
+    
+    // Request fullscreen on the whole document
+    const elem = document.documentElement;
+    
+    const startLoading = () => {
+      // Start preloading iframe in background
+      appFrame.src = 'landing.html';
+      
+      let iframeReady = false;
+      let progressDone = false;
+      
+      const tryShowApp = () => {
+        if (iframeReady && progressDone) {
+          // Small delay for smooth transition
+          setTimeout(() => {
+            welcomeScreen.classList.add('hidden');
+            appFrame.classList.add('active');
+            // Push history state so back button works properly
+            history.pushState({ page: 'app' }, '', '');
+          }, 300);
+        }
+      };
+      
+      // Mark iframe as ready when loaded
+      appFrame.onload = () => {
+        iframeReady = true;
+        tryShowApp();
+      };
+      
+      // Start progress animation
+      animateProgress(() => {
+        progressDone = true;
+        tryShowApp();
+      });
+    };
+    
+    // Lock to portrait orientation on mobile
+    function lockPortrait() {
+      if (screen.orientation && screen.orientation.lock) {
+        screen.orientation.lock('portrait').catch(() => {});
+      }
+    }
+    
+    if (elem.requestFullscreen) {
+      elem.requestFullscreen().then(() => {
+        lockPortrait();
+        startLoading();
+      }).catch(startLoading);
+    } else if (elem.webkitRequestFullscreen) {
+      elem.webkitRequestFullscreen();
+      lockPortrait();
+      startLoading();
+    } else if (elem.msRequestFullscreen) {
+      elem.msRequestFullscreen();
+      lockPortrait();
+      startLoading();
+    } else {
+      startLoading();
+    }
+  }
+  
+  // Reset welcome screen to initial state
+  function resetWelcomeScreen() {
+    welcomeScreen.classList.remove('hidden');
+    appFrame.classList.remove('active');
+    appFrame.src = 'about:blank';
+    
+    // Reset button
+    const btn = document.getElementById('continueBtn');
+    btn.innerHTML = 'Continue <span class="btn-arrow">→</span>';
+    btn.style.display = '';
+    btn.style.opacity = '1';
+    btn.style.transform = '';
+    btn.style.pointerEvents = '';
+    document.body.classList.remove('loading');
+    
+    // Reset progress bar
+    progressContainer.classList.remove('visible');
+    progressFill.style.width = '0%';
+    progressPercent.textContent = '0%';
+    progressStatus.textContent = 'Initializing...';
+    progressSteps.textContent = '';
+    
+    isLoading = false;
+  }
+  
+  // Listen for messages from iframe to navigate back to welcome or landing
+  window.addEventListener('message', function(event) {
+    if (event.data === 'showWelcome') {
+      resetWelcomeScreen();
+      // Clear history state when going to welcome
+      history.replaceState({ page: 'welcome' }, '', '');
+    } else if (event.data === 'returnToLanding') {
+      // Navigate iframe back to landing page (stay in fullscreen)
+      appFrame.src = 'landing.html';
+    }
+  });
+  
+  // ========== BROWSER HISTORY MANAGEMENT ==========
+  // Push state when entering the app
+  function pushAppState() {
+    history.pushState({ page: 'app' }, '', '');
+  }
+  
+  // Handle browser back button
+  window.addEventListener('popstate', function(event) {
+    // If we're in the app (iframe showing), go back to landing or handle iframe navigation
+    if (appFrame.classList.contains('active')) {
+      // Send message to iframe to handle back navigation
+      try {
+        appFrame.contentWindow.postMessage('browserBack', '*');
+      } catch(e) {
+        // If iframe can't receive message, just prevent going back to welcome
+      }
+      // Push state again to prevent exiting the app
+      // The iframe will handle its own back navigation
+      history.pushState({ page: 'app' }, '', '');
+    }
+  });
+  
+  // Initialize history state
+  history.replaceState({ page: 'welcome' }, '', '');
+  
+  // Note: Exiting fullscreen no longer resets to welcome screen
+  // Users can tap/click anywhere to re-enter fullscreen
+  
+  // Also allow Enter key to continue
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && !welcomeScreen.classList.contains('hidden')) {
+      enterAndContinue();
+    }
+  });
+
+  // ========== ANTI-CHEAT & DEV TOOLS PROTECTION ==========
+  let adminModeActive = false;
+  
+  // Prevent right-click context menu
+  document.addEventListener('contextmenu', function(e) {
+    if (adminModeActive) return true;
+    e.preventDefault();
+    return false;
+  });
+
+  // Block all keyboard shortcuts that could reveal source/devtools
+  document.addEventListener('keydown', function(e) {
+    // Admin bypass shortcut: Shift+Ctrl+Alt+K
+    if (e.shiftKey && e.ctrlKey && e.altKey && e.keyCode === 75) {
+      e.preventDefault();
+      activateAdminMode();
+      return false;
+    }
+    
+    // If admin mode is active, allow all shortcuts
+    if (adminModeActive) return true;
+    
+    // Block F keys
+    const blockedFKeys = [
+      112, // F1 - Help
+      113, // F2
+      114, // F3 - Find
+      115, // F4
+      116, // F5 - Refresh (allow with limitation)
+      117, // F6
+      118, // F7
+      119, // F8
+      120, // F9
+      121, // F10 - Menu
+      122, // F11 - Fullscreen
+      123  // F12 - DevTools
+    ];
+    
+    // Block F12 always
+    if (e.keyCode === 123) {
+      e.preventDefault();
+      return false;
+    }
+    
+    // Block other F keys except F5 (refresh) and F11 (fullscreen)
+    if (blockedFKeys.includes(e.keyCode) && ![116, 122].includes(e.keyCode)) {
+      e.preventDefault();
+      return false;
+    }
+    
+    // Block Ctrl combinations
+    if (e.ctrlKey) {
+      const blockedCtrl = [
+        85,  // U - View source
+        83,  // S - Save
+        80,  // P - Print
+        71,  // G - Find next
+        70,  // F - Find
+        72,  // H - History
+        74,  // J - Downloads
+        68   // D - Bookmark
+      ];
+      
+      if (blockedCtrl.includes(e.keyCode)) {
+        e.preventDefault();
+        return false;
+      }
+    }
+    
+    // Block Ctrl+Shift combinations
+    if (e.ctrlKey && e.shiftKey) {
+      const blockedCtrlShift = [
+        73,  // I - DevTools Inspector
+        74,  // J - Console
+        67,  // C - Element picker
+        75,  // K - Firefox Console
+        69,  // E - Network panel
+        77,  // M - Responsive mode
+        83,  // S - Save As
+        46,  // Delete - Clear data
+        80,  // P - Print preview
+        68   // D - Bookmark all
+      ];
+      
+      if (blockedCtrlShift.includes(e.keyCode)) {
+        e.preventDefault();
+        return false;
+      }
+    }
+    
+    // Block Alt combinations
+    if (e.altKey) {
+      const blockedAlt = [
+        115, // F4 - Close window
+        68,  // D - Address bar
+        69,  // E - Edit menu
+        70,  // F - File menu
+        72,  // H - Help menu
+        84,  // T - Tools menu
+        86   // V - View menu
+      ];
+      
+      if (blockedAlt.includes(e.keyCode)) {
+        e.preventDefault();
+        return false;
+      }
+    }
+    
+    // Block Ctrl+Alt combinations
+    if (e.ctrlKey && e.altKey && !e.shiftKey) {
+      e.preventDefault();
+      return false;
+    }
+  });
+
+  // Admin mode activation function
+  function activateAdminMode() {
+    if (adminModeActive) {
+      console.log('Admin mode already active');
+      return;
+    }
+    
+    adminModeActive = true;
+    
+    console.log('%c🔓 ADMIN MODE ACTIVATED', 'color: #10b981; font-size: 20px; font-weight: bold;');
+    console.log('%c- All shortcuts unlocked', 'color: #60a5fa;');
+    console.log('%c- Right-click enabled', 'color: #60a5fa;');
+    console.log('%c- DevTools accessible', 'color: #60a5fa;');
+    console.log('%c- Console logging restored', 'color: #60a5fa;');
+    
+    // Stop clearing console
+    clearInterval(consoleClearInterval);
+    
+    // Visual notification
+    const notification = document.createElement('div');
+    notification.innerHTML = '🔓 Admin Mode Active';
+    notification.style.cssText = `
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      z-index: 999999;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      animation: slideIn 0.3s ease;
+      font-family: system-ui, -apple-system, sans-serif;
+    `;
+    document.body.appendChild(notification);
+    
+    // Remove notification after 3 seconds
+    setTimeout(() => {
+      notification.style.transition = 'opacity 0.3s ease';
+      notification.style.opacity = '0';
+      setTimeout(() => notification.remove(), 300);
+    }, 3000);
+  }
+
+  // Detect DevTools opening via debugger
+  (function detectDevTools() {
+    const threshold = 160;
+    let devtoolsOpen = false;
+    
+    const emitEvent = (isOpen) => {
+      if (adminModeActive) return; // Skip if admin mode
+      if (isOpen !== devtoolsOpen) {
+        devtoolsOpen = isOpen;
+        if (isOpen) {
+          // DevTools detected - you could take action here
+          console.clear();
+          console.log('%c⚠️ Developer Tools Detected', 'color: red; font-size: 24px; font-weight: bold;');
+          console.log('%cThis area is protected. Please close Developer Tools.', 'color: orange; font-size: 14px;');
+        }
+      }
+    };
+    
+    // Check window size difference (devtools docked)
+    setInterval(() => {
+      if (!adminModeActive) {
+        const widthThreshold = window.outerWidth - window.innerWidth > threshold;
+        const heightThreshold = window.outerHeight - window.innerHeight > threshold;
+        emitEvent(widthThreshold || heightThreshold);
+      }
+    }, 1000);
+    
+    // Debugger detection
+    const detectDebugger = () => {
+      const start = performance.now();
+      debugger;
+      const end = performance.now();
+      if (end - start > 100) {
+        emitEvent(true);
+      }
+    };
+    
+    // Uncomment below to enable debugger detection (can be annoying)
+    // setInterval(detectDebugger, 3000);
+  })();
+
+  // Disable text selection on the page
+  document.addEventListener('selectstart', function(e) {
+    if (adminModeActive) return true;
+    // Allow selection only in input fields
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+      return true;
+    }
+    e.preventDefault();
+    return false;
+  });
+
+  // Disable drag and drop
+  document.addEventListener('dragstart', function(e) {
+    if (adminModeActive) return true;
+    e.preventDefault();
+    return false;
+  });
+
+  // Clear console periodically to prevent snooping
+  let consoleClearInterval = setInterval(() => {
+    if (!adminModeActive) {
+      console.clear();
+    }
+  }, 2000);
+
+  // Disable copy
+  document.addEventListener('copy', function(e) {
+    if (adminModeActive) return true;
+    // Allow copy only from input fields
+    if (document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+      e.preventDefault();
+      return false;
+    }
+  });
+
+  // Override console methods to prevent code inspection
+  (function() {
+    const noop = () => {};
+    const methods = ['log', 'debug', 'info', 'warn', 'error', 'table', 'trace', 'dir', 'dirxml', 'group', 'groupCollapsed', 'groupEnd', 'time', 'timeEnd', 'profile', 'profileEnd', 'count'];
+    
+    // Store original for admin toast functionality
+    window._originalConsoleLog = console.log;
+    
+    // Don't completely disable - just clear periodically instead
+    // This keeps the admin panel functional while still protecting
+  })();
+</script>
+</body>
+</html>
